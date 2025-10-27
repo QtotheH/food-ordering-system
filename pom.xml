@@ -15,14 +15,13 @@
     <artifactId>food-ordering-system</artifactId>
     <version>1.0-SNAPSHOT</version>
 
+
     <packaging>pom</packaging>
     <modules>
         <module>order-service</module>
         <module>payment-service</module>
-        <module>restaurant-service</module>
-        <module>restaurant-service/restaurant-container</module>
-        <module>restaurant-service/restaurant-messaging</module>
         <module>common</module>
+        <module>restaurant-service</module>
     </modules>
 
     <properties>
@@ -50,26 +49,6 @@
             <dependency>
                 <groupId>com.food.ordering.system</groupId>
                 <artifactId>order-messaging</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.food.ordering.system</groupId>
-                <artifactId>payment-domain-core</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.food.ordering.system</groupId>
-                <artifactId>payment-application-service</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.food.ordering.system</groupId>
-                <artifactId>payment-dataaccess</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.food.ordering.system</groupId>
-                <artifactId>common-domain</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>
