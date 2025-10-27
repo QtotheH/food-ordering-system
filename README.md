@@ -1,2 +1,2 @@
-# author
-Hương Nguyễn
+# Software Architecture
+Assingment 2
