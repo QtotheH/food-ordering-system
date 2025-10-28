@@ -1,0 +1,23 @@
+package com.food.ordering.system.mapper;
+
+import com.food.ordering.system.entity.CreditEntry;
+import com.food.ordering.system.entity.CreditEntryEntity;
+import com.food.ordering.system.valueobject.Money;
+
+public class CreditEntryDataAccessMapper {
+    public CreditEntry creditEntryEntityToCreditEntry(CreditEntryEntity creditEntryEntity) {
+        return CreditEntry.builder()
+                .creditEntryId(creditEntryEntity.getId())
+                .customerId(creditEntryEntity.getCustomerId())
+                .totalCreditAmount(new Money(creditEntryEntity.getTotalCreditAmount()))
+                .build();
+    }
+
+    public CreditEntryEntity creditEntryToCreditEntryEntity(CreditEntry creditEntry) {
+        return CreditEntryEntity.builder()
+                .id(creditEntry.getCreditEntryId())
+                .customerId(creditEntry.getCustomerId())
+                .totalCreditAmount(creditEntry.getTotalCreditAmount().getAmount())
+                .build();
+    }
+}

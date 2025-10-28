@@ -1,4 +1,4 @@
-package system.kafka_event;
+package com.food.ordering.system.kafka_event;
 
 import lombok.Getter;
 

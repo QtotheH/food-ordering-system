@@ -1,4 +1,4 @@
-package system.valueobject;
+package com.food.ordering.system.valueobject;
 
 public enum PaymentStatus {
     COMPLETED,
