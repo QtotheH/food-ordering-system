@@ -1,6 +1,8 @@
 package com.food.ordering.system.entity;
 
 import com.food.ordering.system.valueobject.PaymentStatus;
+import jakarta.persistence.*;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.ZonedDateTime;
