@@ -5,10 +5,11 @@ import lombok.Builder;
 import lombok.Getter;
 
 import java.time.Instant;
+import java.time.ZonedDateTime;
 
 @Getter
 @Builder
 public class OrderCreatedEvent {
     private final Order order;
-    private final Instant createdAt;
+    private final ZonedDateTime createdAt;
 }

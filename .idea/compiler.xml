@@ -2,6 +2,7 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -14,18 +15,20 @@
         <module name="order-messaging" />
         <module name="payment-application-service" />
         <module name="common" />
-        <module name="restaurant-dataaccess" />
         <module name="payment-container" />
-        <module name="restaurant-domain-core" />
         <module name="payment-domain-core" />
         <module name="order-domain-core" />
-        <module name="restaurant-application-service" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="common-domain" target="17" />
+      <module name="restaurant-application-service" target="17" />
       <module name="restaurant-container" target="17" />
+      <module name="restaurant-dataaccess" target="17" />
+      <module name="restaurant-domain" target="17" />
+      <module name="restaurant-domain-core" target="17" />
       <module name="restaurant-messaging" target="17" />
+      <module name="restaurant-service" target="17" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">

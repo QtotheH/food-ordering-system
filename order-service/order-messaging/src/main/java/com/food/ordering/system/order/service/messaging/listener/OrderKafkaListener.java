@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @Slf4j
-public class PaymentResponseKafkaListener {
+public class OrderKafkaListener {
     @KafkaListener(topics = {"payment-topic"}, groupId = "payment-topic")
     public void consume(Object obj) {
         log.info(String.format("Received: " + obj));

@@ -12,6 +12,11 @@ spring:
       hibernate:
         format_sql: true
 
+  kafka:
+    bootstrap-servers: 127.0.0.1:9092
+    topics:
+      payment-request: payment.request
+
 # ========== Profile LOCAL (chạy trong IDE) ==========
 ---
 spring:
@@ -27,6 +32,8 @@ spring:
     driver-class-name: org.postgresql.Driver
 
   kafka:
+    topics:
+      payment-request: payment.request
     # Kafka phải publish port 9092 ra host nếu muốn IDE kết nối
     bootstrap-servers: 127.0.0.1:9092
 
@@ -45,5 +52,7 @@ spring:
     driver-class-name: org.postgresql.Driver
 
   kafka:
+    topics:
+      payment-request: payment.request
     # Kafka trong Docker network
     bootstrap-servers: broker:9092

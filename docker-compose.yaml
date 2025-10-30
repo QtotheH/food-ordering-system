@@ -1,3 +1,5 @@
+version: "3.9"
+
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:7.6.1
@@ -27,8 +29,9 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+    # Bỏ comment nếu bạn cần connect Kafka từ host
     # ports:
-    #   - "9092:9092"   # mở nếu cần truy cập Kafka từ host
+    #   - "9092:9092"
 
   postgres:
     image: postgres:16
@@ -39,7 +42,7 @@ services:
       POSTGRES_PASSWORD: "thaovy03072004."
       POSTGRES_DB: order_management
     ports:
-      - "5433:5432"
+      - "5433:5432" # host:container
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -51,7 +54,7 @@ services:
   payment-service-container:
     build:
       context: .
-      dockerfile: payment-service/payment-container/Dockerfile   # <-- CHỈ RÕ FILE
+      dockerfile: payment-service/payment-container/Dockerfile
     restart: on-failure
     environment:
       SPRING_PROFILES_ACTIVE: docker
@@ -65,12 +68,12 @@ services:
       broker:
         condition: service_healthy
     ports:
-      - "8082:8082"   # khớp với server.port của payment
+      - "8082:8082"
 
   order-service-container:
     build:
       context: .
-      dockerfile: order-service/order-container/Dockerfile     # <-- CHỈ RÕ FILE
+      dockerfile: order-service/order-container/Dockerfile
     restart: on-failure
     environment:
       SPRING_PROFILES_ACTIVE: docker
@@ -84,7 +87,7 @@ services:
       broker:
         condition: service_healthy
     ports:
-      - "8081:8081"   # khớp với server.port của order
+      - "8081:8081"
 
 volumes:
   postgres_data:

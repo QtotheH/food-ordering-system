@@ -1,31 +1,30 @@
-# ---------- Build stage ----------
+# syntax=docker/dockerfile:1.6
 FROM maven:3.9.9-eclipse-temurin-17 AS builder
 WORKDIR /build
 
-# Sao chép POM cha và các POM con (cache dependency)
-COPY payment-service/pom.xml                                   payment-service/pom.xml
-COPY payment-service/payment-domain/pom.xml                    payment-service/payment-domain/pom.xml
-COPY payment-service/payment-domain/payment-application-service/pom.xml  payment-service/payment-domain/payment-application-service/pom.xml
-COPY payment-service/payment-domain/payment-domain-core/pom.xml          payment-service/payment-domain/payment-domain-core/pom.xml
-COPY payment-service/payment-dataaccess/pom.xml                payment-service/payment-dataaccess/pom.xml
-COPY payment-service/payment-messaging/pom.xml                 payment-service/payment-messaging/pom.xml
-COPY payment-service/payment-container/pom.xml                 payment-service/payment-container/pom.xml
-
-# Tải dependency trước (tận dụng cache)
-RUN mvn -q -DskipTests dependency:go-offline
-
-# Copy toàn bộ source code (toàn repo, vì context là '.')
+# ------------------------------
+# 1️⃣ Copy toàn bộ source để Maven có parent + common + các module
+# ------------------------------
 COPY . .
 
-# Build module container và các module phụ thuộc
-RUN mvn -q -DskipTests -pl payment-service/payment-container -am package
+# ------------------------------
+# 2️⃣ Cài parent và module common (install toàn project vào local Maven repo)
+# ------------------------------
+RUN --mount=type=cache,target=/root/.m2 mvn -q -DskipTests install -f pom.xml
 
-# ---------- Runtime stage ----------
+# ------------------------------
+# 3️⃣ Build module container của payment-service
+# ------------------------------
+RUN --mount=type=cache,target=/root/.m2 mvn -q -DskipTests \
+    -Dmaven.wagon.http.retryHandler.count=5 \
+    -Dmaven.wagon.httpconnectionManager.ttlSeconds=60 \
+    -f payment-service/pom.xml -pl payment-container -am package
+
+# ------------------------------
+# 4️⃣ Runtime image
+# ------------------------------
 FROM eclipse-temurin:17-jre
 WORKDIR /app
-
-# Copy fat-jar vừa build
 COPY --from=builder /build/payment-service/payment-container/target/payment-container-1.0-SNAPSHOT.jar /app/app.jar
-
-EXPOSE 8082
+EXPOSE 8083
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

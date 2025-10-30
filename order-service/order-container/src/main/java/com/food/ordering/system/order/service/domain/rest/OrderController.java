@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping(value = "/orders", produces = "application/vnd.api.v1+json")
 @Slf4j
-
 public class OrderController {
     private final OrderApplicationService orderApplicationService;
 
