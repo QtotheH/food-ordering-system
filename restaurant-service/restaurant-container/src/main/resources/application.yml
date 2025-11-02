@@ -1,0 +1,34 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: restaurant-service
+
+  jpa:
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+docker:
+  compose:
+    enabled: false
+
+# ========== Profile LOCAL (chạy trong IDE) ==========
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+
+  datasource:
+    # PostgreSQL trong Docker map ra host: 5432
+    url: jdbc:postgresql://127.0.0.1:5432/restaurant_management
+    username: postgres
+    password: "postgres"
+    driver-class-name: org.postgresql.Driver
+
+  kafka:
+    bootstrap-servers: 127.0.0.1:9092
