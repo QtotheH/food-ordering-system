@@ -1,0 +1,15 @@
+package com.food.ordering.system.restaurant.service.domain.dto.create;
+
+import lombok.Builder;
+import lombok.Getter;
+
+import java.math.BigDecimal;
+
+@Builder
+@Getter
+public class CreateMenuItemResponse {
+    private String name;
+    private BigDecimal price;
+    private int quantity;
+    private String message;
+}
