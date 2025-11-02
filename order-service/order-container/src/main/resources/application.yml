@@ -30,7 +30,7 @@ spring:
     # Kafka phải publish port 9092 ra host nếu muốn IDE kết nối
     bootstrap-servers: 127.0.0.1:9092
 
-# ========== Profile DOCKER (chạy trong container) ==========
+# ========== Profile DOCKER (chạy trong container) =========
 ---
 spring:
   config:
