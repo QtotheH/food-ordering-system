@@ -90,12 +90,10 @@ spring:
     listener:
       concurrency: 3
       ack-mode: record
-
-kafka:
-  topics:
-    order-created: order.created
-    payment-request: payment.request
-    payment-response: payment.response
+    topics:
+      order-created: order.created
+      payment-request: payment.request
+      payment-response: payment.response
 
 logging:
   level:

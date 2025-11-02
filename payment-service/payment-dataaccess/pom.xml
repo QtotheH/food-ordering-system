@@ -12,54 +12,28 @@
 
     <artifactId>payment-dataaccess</artifactId>
 
-    <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
-
     <dependencies>
-        <!-- ✅ Sử dụng starter chuẩn -->
+        <dependency>
+            <groupId>com.food.ordering.system</groupId>
+            <artifactId>payment-application-service</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-        <!-- ✅ Domain (entities, value objects, domain rules) -->
-        <dependency>
-            <groupId>com.food.ordering.system</groupId>
-            <artifactId>payment-domain-core</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-
-        <!-- ✅ Nếu bạn có module `payment-application` chỉ chứa ports (interfaces) -->
-        <!-- (Bỏ nếu chưa tách riêng, KHÔNG nên dùng `payment-application-service`) -->
-        <!--
-        <dependency>
-            <groupId>com.food.ordering.system</groupId>
-            <artifactId>payment-application</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        -->
-
-        <!-- ✅ Lombok -->
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <scope>provided</scope>
-        </dependency>
-
-        <!-- ✅ Driver DB (hoặc để ở container tuỳ cách bạn tổ chức) -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
+
         <dependency>
-            <groupId>com.food.ordering.system</groupId>
-            <artifactId>payment-application-service</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>compile</scope>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 </project>
