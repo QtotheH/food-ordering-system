@@ -2,7 +2,7 @@ package com.food.ordering.system.restaurant.service.domain.handler;
 
 import com.food.ordering.system.restaurant.service.domain.dto.RestaurantApprovalReq;
 import com.food.ordering.system.restaurant.service.domain.mapper.RestaurantDataMapper;
-import com.food.ordering.system.restaurant.service.domain.port.output.repository.RestaurantRepository;
+import com.food.ordering.system.restaurant.service.domain.ports.output.repository.RestaurantRepository;
 import com.food.ordering.system.restaurant.service.domain.entity.Restaurant;
 import com.food.ordering.system.restaurant.service.domain.event.OrderApprovalEvent;
 import com.food.ordering.system.restaurant.service.domain.exception.RestaurantNotFoundException;
