@@ -9,9 +9,15 @@
         <outputRelativeToContentRoot value="true" />
         <module name="restaurant-container" />
         <module name="order-messaging" />
+        <module name="payment-application-service" />
         <module name="common" />
         <module name="restaurant-dataaccess" />
         <module name="order-application-service" />
+        <module name="payment-container" />
+        <module name="payment-messaging" />
+        <module name="order-domain-core" />
+        <module name="payment-dataaccess" />
+        <module name="payment-domain-core" />
         <module name="restaurant-domain-core" />
         <module name="order-domain-core" />
         <module name="restaurant-application-service" />
@@ -22,6 +28,13 @@
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="common-domain" target="17" />
+      <module name="restaurant-application-service" target="17" />
+      <module name="restaurant-container" target="17" />
+      <module name="restaurant-dataaccess" target="17" />
+      <module name="restaurant-domain" target="17" />
+      <module name="restaurant-domain-core" target="17" />
+      <module name="restaurant-messaging" target="17" />
+      <module name="restaurant-service" target="17" />
       <module name="payment-application-service" target="17" />
       <module name="payment-container" target="17" />
       <module name="payment-dataaccess" target="17" />

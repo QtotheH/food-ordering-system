@@ -71,23 +71,23 @@ services:
       retries: 20
     networks: [app-net]
 
-#  postgres-payment:
-#    image: postgres:16
-#    environment:
-#      POSTGRES_DB: ${PAYMENT_DB}
-#      POSTGRES_USER: ${PG_USER}
-#      POSTGRES_PASSWORD: ${PG_PASSWORD}
-#    ports:
-#      - "${PAYMENT_DB_PORT}:5432"
-#    volumes:
-#      - pg_payment_data:/var/lib/postgresql/data
-#      - ./db/payment/init:/docker-entrypoint-initdb.d:ro
-#    healthcheck:
-#      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PAYMENT_DB}"]
-#      interval: 5s
-#      timeout: 5s
-#      retries: 20
-#    networks: [app-net]
+  postgres-payment:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${PAYMENT_DB}
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+    ports:
+      - "${PAYMENT_DB_PORT}:5432"
+    volumes:
+      - pg_payment_data:/var/lib/postgresql/data
+      - ./payment-service/payment-container/src/main/resources/payment-schema.sql:/docker-entrypoint-initdb.d/payment-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PAYMENT_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [app-net]
 
   # -------------- Application services ----------------
   order-service:
@@ -119,26 +119,26 @@ services:
     ports:
       - "8081:8080"
 
-#  payment-service:
-#    build:
-#      context: ./payment-service
-#      dockerfile: ./payment-container/Dockerfile
-#    image: huonglamcoder/payment-service:latest
-#    depends_on:
-#      postgres-payment:
-#        condition: service_healthy
-#      broker:
-#        condition: service_healthy
-#    environment:
-#      SPRING_PROFILES_ACTIVE: docker
-#
-#      PAYMENT_DB_HOST: postgres-payment
-#      PAYMENT_DB_PORT: 5432
-#      PAYMENT_DB_NAME: ${PAYMENT_DB}
-#      PAYMENT_DB_USER: ${PG_USER}
-#      PAYMENT_DB_PASS: ${PG_PASSWORD}
-#
-#      KAFKA_BOOTSTRAP_SERVERS: broker:9092
-#    networks: [app-net]
-    # ports:
-    #   - "8082:8080"
+  payment-service:
+    build:
+      context: .
+      dockerfile: payment-service/payment-container/Dockerfile
+    image: food-ordering-system/payment-service:dev
+    depends_on:
+      postgres-payment:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+      PAYMENT_DB_HOST: postgres-payment
+      PAYMENT_DB_PORT: 5432
+      PAYMENT_DB_NAME: ${PAYMENT_DB}
+      PAYMENT_DB_USER: ${PG_USER}
+      PAYMENT_DB_PASS: ${PG_PASSWORD}
+
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    networks: [app-net]
+    ports:
+       - "8082:8080"

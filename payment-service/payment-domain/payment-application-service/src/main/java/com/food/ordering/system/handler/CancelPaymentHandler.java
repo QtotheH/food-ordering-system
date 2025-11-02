@@ -12,7 +12,7 @@ import com.food.ordering.system.ports.output.repository.CreditHistoryRepository;
 import com.food.ordering.system.ports.output.repository.PaymentRepository;
 import com.food.ordering.system.service.PaymentDomainService;
 import com.food.ordering.system.valueobject.TransactionType;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
