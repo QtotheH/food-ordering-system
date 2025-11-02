@@ -6,15 +6,27 @@ import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuI
 import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemResponse;
 import com.food.ordering.system.restaurant.service.domain.ports.input.RestaurantApplicationService;
 import org.springframework.stereotype.Service;
+import com.food.ordering.system.restaurant.service.domain.dto.RestaurantApprovalRequest;
+import com.food.ordering.system.restaurant.service.domain.ports.input.RestaurantApplicationService;
+import com.food.ordering.system.restaurant.service.domain.event.OrderApprovalEvent;
 
 @Service
 public class RestaurantApplicationServiceImpl implements RestaurantApplicationService {
     private final CreateMenuItemHandler createMenuItemHandler;
     private final UpdateMenuItemHandler updateMenuItemHandler;
+  
+    private final OrderApprovalHandler orderApprovalHander;
 
-    private RestaurantApplicationServiceImpl(CreateMenuItemHandler createMenuItemHandler, UpdateMenuItemHandler updateMenuItemHandler) {
+    private RestaurantApplicationServiceImpl(CreateMenuItemHandler createMenuItemHandler, UpdateMenuItemHandler updateMenuItemHandler, OrderApprovalHandler orderApprovalHander) {
         this.createMenuItemHandler = createMenuItemHandler;
         this.updateMenuItemHandler = updateMenuItemHandler;
+        this.orderApprovalHander = orderApprovalHander;
+    }
+  
+    @Override
+    public void approveOrder(RestaurantApprovalRequest request) {
+        OrderApprovalEvent orderApprovalEvent =  orderApprovalHander.approveOrder(request);
+//        publisher.send("restaurant-response", orderApprovalEvent);
     }
 
     @Override
@@ -26,4 +38,6 @@ public class RestaurantApplicationServiceImpl implements RestaurantApplicationSe
     public UpdateMenuItemResponse updateMenuItem (UpdateMenuItemCommand command) {
         return updateMenuItemHandler.updateMenuItem(command);
     }
+    
+    
 }
