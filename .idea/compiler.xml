@@ -17,6 +17,7 @@
         <module name="restaurant-application-service" />
         <module name="order-container" />
         <module name="order-dataaccess" />
+        <module name="restaurant-messaging" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
