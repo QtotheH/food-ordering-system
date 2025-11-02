@@ -12,6 +12,11 @@ spring:
       hibernate:
         format_sql: true
 
+  kafka:
+    bootstrap-servers: 127.0.0.1:9092
+    topics:
+      payment-request: payment.request
+
 # ========== Profile LOCAL (chạy trong IDE) ==========
 ---
 spring:

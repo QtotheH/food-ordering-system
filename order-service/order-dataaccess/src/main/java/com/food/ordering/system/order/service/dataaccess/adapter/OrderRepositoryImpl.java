@@ -4,7 +4,7 @@ import com.food.ordering.system.order.service.dataaccess.entity.OrderEntity;
 import com.food.ordering.system.order.service.dataaccess.mapper.OrderJpaMapper;
 import com.food.ordering.system.order.service.dataaccess.repository.OrderJpaRepository;
 import com.food.ordering.system.order.service.domain.entity.Order;
-import com.food.ordering.system.order.service.domain.ports.output.OrderRepository;
+import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;

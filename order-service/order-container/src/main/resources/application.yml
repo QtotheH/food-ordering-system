@@ -1,5 +1,5 @@
 server:
-  port: 8081
+  port: 8080
 
 spring:
   application:
@@ -8,11 +8,14 @@ spring:
   jpa:
     open-in-view: false
     show-sql: true
+    hibernate:
+      ddl-auto: none
     properties:
-      hibernate:
-        format_sql: true
+      hibernate.format_sql: true
 
-# ========== Profile LOCAL (chạy trong IDE) ==========
+# =========================================================
+# PROFILE: local (chạy từ IDE)
+# =========================================================
 ---
 spring:
   config:
@@ -20,17 +23,45 @@ spring:
       on-profile: local
 
   datasource:
-    # PostgreSQL chạy trong Docker map ra host: 5433
-    url: jdbc:postgresql://127.0.0.1:5433/order_management
-    username: postgres
-    password: "thaovy03072004."
+    # PostgreSQL trong Docker (đã map ra host:5433)
+    url: jdbc:postgresql://127.0.0.1:${ORDER_DB_PORT:5433}/${ORDER_DB:order_db}
+    username: ${PG_USER:app}
+    password: ${PG_PASSWORD:appsecret}
     driver-class-name: org.postgresql.Driver
 
   kafka:
-    # Kafka phải publish port 9092 ra host nếu muốn IDE kết nối
-    bootstrap-servers: 127.0.0.1:9092
+    # IDE kết nối Kafka publish ra host port 29092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:127.0.0.1:29092}
+    consumer:
+      group-id: order-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    listener:
+      concurrency: 3
+      ack-mode: record
 
-# ========== Profile DOCKER (chạy trong container) ==========
+kafka:
+  topics:
+    order-created: order.created
+    payment-request: payment.request
+    payment-response: payment.response
+
+logging:
+  level:
+    root: info
+    org.springframework.kafka: info
+    org.hibernate.SQL: debug
+
+
+# =========================================================
+# PROFILE: docker (chạy trong container)
+# =========================================================
 ---
 spring:
   config:
@@ -38,12 +69,36 @@ spring:
       on-profile: docker
 
   datasource:
-    # Gọi PostgreSQL qua service name trong Docker network
-    url: jdbc:postgresql://postgres:5432/order_management
-    username: postgres
-    password: "thaovy03072004."
+    # container truy cập qua network nội bộ (service name)
+    url: jdbc:postgresql://${ORDER_DB_HOST:postgres-order}:${ORDER_DB_PORT:5432}/${ORDER_DB:order_db}
+    username: ${ORDER_DB_USER:app}
+    password: ${ORDER_DB_PASS:appsecret}
     driver-class-name: org.postgresql.Driver
 
   kafka:
-    # Kafka trong Docker network
-    bootstrap-servers: broker:9092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    consumer:
+      group-id: order-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    listener:
+      concurrency: 3
+      ack-mode: record
+
+kafka:
+  topics:
+    order-created: order.created
+    payment-request: payment.request
+    payment-response: payment.response
+
+logging:
+  level:
+    root: info
+    org.springframework.kafka: info
+    org.hibernate.SQL: debug

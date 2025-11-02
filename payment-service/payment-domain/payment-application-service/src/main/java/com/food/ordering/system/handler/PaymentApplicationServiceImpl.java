@@ -3,15 +3,15 @@ package com.food.ordering.system.handler;
 import com.food.ordering.system.dto.PaymentRequest;
 import com.food.ordering.system.event.PaymentEvent;
 import com.food.ordering.system.ports.input.PaymentApplicationService;
-import com.food.ordering.system.ports.output.publisher.PaymentEventKafkaPublisher;
+import com.food.ordering.system.ports.output.publisher.PaymentKafkaPublisher;
 
 public class PaymentApplicationServiceImpl implements PaymentApplicationService {
 
     private final CompletePaymentHandler completePaymentHandler;
-    private final PaymentEventKafkaPublisher publisher;
+    private final PaymentKafkaPublisher publisher;
     private final CancelPaymentHandler cancelPaymentHandler;
 
-    public PaymentApplicationServiceImpl(CompletePaymentHandler completePaymentHandler, PaymentEventKafkaPublisher publisher, CancelPaymentHandler cancelPaymentHandler) {
+    public PaymentApplicationServiceImpl(CompletePaymentHandler completePaymentHandler, PaymentKafkaPublisher publisher, CancelPaymentHandler cancelPaymentHandler) {
         this.completePaymentHandler = completePaymentHandler;
         this.publisher = publisher;
         this.cancelPaymentHandler = cancelPaymentHandler;

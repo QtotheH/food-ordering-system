@@ -2,7 +2,7 @@ package com.food.ordering.system.order.service.domain.handler;
 
 import com.food.ordering.system.order.service.domain.dto.statistics.StatisticsResponse;
 import com.food.ordering.system.order.service.domain.mapper.OrderDataMapper;
-import com.food.ordering.system.order.service.domain.ports.output.OrderRepository;
+import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
