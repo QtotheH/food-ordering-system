@@ -8,7 +8,6 @@
     <artifactId>order-application-service</artifactId>
 
     <dependencies>
-        <!-- Application phụ thuộc Domain -->
         <dependency>
             <groupId>com.food.ordering.system</groupId>
             <artifactId>order-domain-core</artifactId>

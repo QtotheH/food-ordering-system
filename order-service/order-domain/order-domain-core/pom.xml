@@ -14,14 +14,12 @@
     <artifactId>order-domain-core</artifactId>
 
     <dependencies>
-        <!-- Lombok (tuỳ chọn). Nếu muốn domain "thuần", bạn có thể bỏ. -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
 
-        <!-- Common nội bộ (utils, base types…) -->
         <dependency>
             <groupId>com.food.ordering.system</groupId>
             <artifactId>common</artifactId>

@@ -35,6 +35,7 @@ public class OrderCreatedPublisherImpl implements OrderCreatedPublisher {
             } else {
                 future.complete(sendResult);
             }
+
             log.info(String.format("Payment request send to Kafka topic : %s, Object: ", topicName)+ message);
         });
     }

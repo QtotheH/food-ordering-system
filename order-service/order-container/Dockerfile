@@ -1,40 +1,48 @@
-# syntax=docker/dockerfile:1.6
+# ---------- Stage 1: Build ----------
 FROM maven:3.9.9-eclipse-temurin-17 AS builder
 WORKDIR /build
 
-# 0) CÀI PARENT vào ~/.m2 để các module con resolve parent OK
-COPY pom.xml pom.xml
+# Copy root pom.xml (parent của mọi module)
+COPY pom.xml .
+
+# Cài parent POM để Maven nhận diện project
 RUN mvn -q -N -f pom.xml install
 
-# 1) CÀI common (vì các service phụ thuộc)
-COPY common/ common/
-RUN --mount=type=cache,target=/root/.m2 mvn -q -DskipTests -f common/pom.xml install
-
-# 2) Cài order service
+# Copy các pom.xml của module để cache dependency trước
+COPY common/pom.xml common/pom.xml
 COPY order-service/pom.xml order-service/pom.xml
-COPY order-service/order-container/pom.xml order-service/order-container/pom.xml
-COPY order-service/order-dataaccess/pom.xml order-service/order-dataaccess/pom.xml
 COPY order-service/order-domain/pom.xml order-service/order-domain/pom.xml
-COPY order-service/order-domain/order-application-service/pom.xml order-service/order-domain/order-application-service/pom.xml
 COPY order-service/order-domain/order-domain-core/pom.xml order-service/order-domain/order-domain-core/pom.xml
+COPY order-service/order-domain/order-application-service/pom.xml order-service/order-domain/order-application-service/pom.xml
+COPY order-service/order-dataaccess/pom.xml order-service/order-dataaccess/pom.xml
 COPY order-service/order-messaging/pom.xml order-service/order-messaging/pom.xml
+COPY order-service/order-container/pom.xml order-service/order-container/pom.xml
 
-# 3) Copy toàn bộ và build module container
+# Tải toàn bộ dependencies về cache (để build sau nhanh hơn)
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn -q -f pom.xml dependency:go-offline -DskipTests
+
+# Copy toàn bộ source code (lúc này Maven đã cache đủ)
 COPY . .
-RUN --mount=type=cache,target=/root/.m2 mvn -q -DskipTests \
-    -Dmaven.wagon.http.retryHandler.count=5 \
-    -Dmaven.wagon.httpconnectionManager.ttlSeconds=60 \
-    -f order-service/pom.xml -pl order-container -am package
 
-# ---------- Runtime ----------
+# Build toàn bộ dự án và install module common trước
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn -q -DskipTests -f pom.xml clean install
+
+# ---------- Stage 2: Runtime ----------
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 
-COPY --from=builder /build/order-service/order-container/target/order-container-1.0-SNAPSHOT.jar /app/app.jar
+# Tạo user không root để chạy an toàn
+RUN useradd -r -u 1001 spring && chown -R spring:spring /app
+USER spring
 
-EXPOSE 8081
+# Copy fat jar (Spring Boot)
+COPY --from=builder /build/order-service/order-container/target/*.jar /app/app.jar
 
-# 👇 Thêm dòng này để kích hoạt profile docker
+# Cho phép truyền JVM flags & profile
+ENV JAVA_OPTS=""
 ENV SPRING_PROFILES_ACTIVE=docker
 
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+EXPOSE 8080
+ENTRYPOINT ["bash","-lc","exec java $JAVA_OPTS -jar /app/app.jar"]

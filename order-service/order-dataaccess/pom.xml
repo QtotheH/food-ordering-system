@@ -8,33 +8,28 @@
         <groupId>com.food.ordering.system</groupId>
         <artifactId>order-service</artifactId>
         <version>1.0-SNAPSHOT</version>
-        <!-- <relativePath>../pom.xml</relativePath> -->
     </parent>
 
     <artifactId>order-dataaccess</artifactId>
 
     <dependencies>
-        <!-- Implement repository ports khai ở application-service -->
         <dependency>
             <groupId>com.food.ordering.system</groupId>
             <artifactId>order-application-service</artifactId>
             <version>${project.version}</version>
         </dependency>
 
-        <!-- JPA stack (đã bao gồm jakarta.persistence + spring-data-jpa qua BOM) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-        <!-- Driver DB chỉ cần lúc runtime -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Lombok (nếu dùng) -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -42,5 +37,4 @@
         </dependency>
     </dependencies>
 
-    <!-- Không cần spring-boot-maven-plugin ở dataaccess (module không executable) -->
 </project>
