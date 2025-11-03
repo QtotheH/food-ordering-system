@@ -13,14 +13,16 @@ public class OrderApproval {
     private final UUID id;
     private final UUID restaurantId;
     private final UUID orderId;
-    private OrderApprovalStatus orderApprovalStatus;
+    private final OrderDetail orderDetail;
+
+    private OrderApprovalStatus status;
 
     public void approve() {
-        this.orderApprovalStatus = OrderApprovalStatus.APPROVED;
+        this.status = OrderApprovalStatus.APPROVED;
     }
 
     public void reject() {
-        this.orderApprovalStatus = OrderApprovalStatus.REJECTED;
+        this.status = OrderApprovalStatus.REJECTED;
     }
 
 }

@@ -18,4 +18,14 @@ public class OrderDetail {
 
     // Mutable fields
     private UUID orderId;
+    public void validateOrderProductsInMenu(List<MenuItem> menuItems, List<String> failureMessages) {
+        this.products.forEach(product -> {
+            boolean exists = menuItems.stream()
+                    .anyMatch(menu -> menu.getId().equals(product.getId()));
+            if (!exists) {
+                failureMessages.add("Product with id: " + product.getId() + " is not in the menu");
+            }
+        });
+    }
+
 }

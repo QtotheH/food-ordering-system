@@ -1,4 +1,4 @@
-package com.food.ordering.system.restaurant.service.domain.dto;
+package com.food.ordering.system.restaurant.service.domain.dto.approveOrder;
 
 import com.food.ordering.system.restaurant.service.domain.entity.Product;
 import com.food.ordering.system.valueobject.OrderStatus;
@@ -9,7 +9,7 @@ import java.util.List;
 
 @Getter
 @Builder
-public class RestaurantApprovalRequest {
+public class OrderApprovalCommand {
     private String id;
     private String restaurantId;
     private String orderId;

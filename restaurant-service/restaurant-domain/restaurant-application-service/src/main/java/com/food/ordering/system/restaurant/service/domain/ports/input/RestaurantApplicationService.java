@@ -4,7 +4,7 @@ import com.food.ordering.system.restaurant.service.domain.dto.create.CreateMenuI
 import com.food.ordering.system.restaurant.service.domain.dto.create.CreateMenuItemResponse;
 import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemCommand;
 import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemResponse;
-import com.food.ordering.system.restaurant.service.domain.dto.RestaurantApprovalRequest;
+import com.food.ordering.system.restaurant.service.domain.dto.approveOrder.OrderApprovalCommand;
 
 public interface RestaurantApplicationService {
     // use-case: create menu item
@@ -12,5 +12,5 @@ public interface RestaurantApplicationService {
     // use-case: update menu item
     UpdateMenuItemResponse updateMenuItem (UpdateMenuItemCommand command);
     
-    public void approveOrder(RestaurantApprovalRequest request);
+    public void approveOrder(OrderApprovalCommand command);
 }

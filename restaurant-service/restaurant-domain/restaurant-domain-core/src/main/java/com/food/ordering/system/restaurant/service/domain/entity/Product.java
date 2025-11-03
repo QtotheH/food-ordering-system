@@ -1,5 +1,6 @@
 package com.food.ordering.system.restaurant.service.domain.entity;
 
+import com.food.ordering.system.restaurant.service.domain.exception.RestaurantDomainException;
 import com.food.ordering.system.valueobject.Money;
 import lombok.Builder;
 import lombok.Getter;
@@ -24,12 +25,12 @@ public class Product {
         this.available = available;
     }
 
-//    public void validateQuantity() {
-//        if (this.quantity < 0) throw new RestaurantDomainException("Product quantity is not valid");
-//    }
-//
-//    public void validateUnitPrice() {
-//        if (!this.unitPrice.isGreaterThanZero()) throw new RestaurantDomainException("Unit price is not valid");
-//    }
+    public void validateQuantity() {
+        if (this.quantity < 0) throw new RestaurantDomainException("Product quantity is not valid");
+    }
+
+    public void validateUnitPrice() {
+        if (!this.unitPrice.isGreaterThanZero()) throw new RestaurantDomainException("Unit price is not valid");
+    }
 
 }

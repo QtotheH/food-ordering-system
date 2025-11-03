@@ -2,6 +2,7 @@ package com.food.ordering.system.restaurant.service.dataaccess.mapper;
 
 import com.food.ordering.system.restaurant.service.dataaccess.entity.MenuItemEntity;
 import com.food.ordering.system.restaurant.service.domain.entity.MenuItem;
+import lombok.Builder;
 import org.springframework.stereotype.Service;
 
 @Service
