@@ -14,24 +14,27 @@ import java.util.UUID;
 public class Restaurant {
     // Immutable fields
     private final UUID id;
-    private final OrderDetail orderDetail;
 
     // Mutable fields
     @Setter
     private boolean active;
-
+    @Setter
     private OrderApproval orderApproval;
 
-    public void validateOrder(List<String> failureMessages) {
+    public void validateRestaurant(List<String> failureMessages) {
         if (!this.active) {
             failureMessages.add("Restaurant is inactive!");
         }
+    }
 
-        if (orderDetail.getOrderStatus() != OrderStatus.PAID) {
-            failureMessages.add("Payment is not completed for order: " + orderDetail.getOrderId());
+    public void validateOrder(List<String> failureMessages) {
+        if (this.orderApproval.getOrderDetail().getOrderStatus() != OrderStatus.PAID) {
+            failureMessages.add("Payment is not completed for order: " + this.orderApproval.getOrderDetail().getOrderId());
         }
 
-        Money totalAmount = orderDetail.getProducts().stream().map(product -> {
+        Money totalAmount = this.orderApproval.getOrderDetail().getProducts().stream().map(product -> {
+            product.validateQuantity();
+            product.validateUnitPrice();
             if (!product.isAvailable()) {
                 failureMessages.add("Product with id: " + product.getId()
                         + " is not available");
@@ -39,8 +42,8 @@ public class Restaurant {
             return product.getUnitPrice().multiply(product.getQuantity());
         }).reduce(Money.ZERO, Money::add);
 
-        if (!totalAmount.equals(orderDetail.getPrice())) {
-            failureMessages.add("Price total is not correct for order: " + orderDetail.getOrderId());
+        if (!totalAmount.equals(this.orderApproval.getOrderDetail().getPrice())) {
+            failureMessages.add("Price total is not correct for order: " + this.orderApproval.getOrderDetail().getOrderId());
         }
     }
 
@@ -50,14 +53,6 @@ public class Restaurant {
 
     public void rejectOrder() {
         this.orderApproval.reject();
-    }
-
-    public void initializeOrderApproval() {
-        this.orderApproval = OrderApproval.builder()
-                .id(UUID.randomUUID())
-                .restaurantId(this.id)
-                .orderId(this.getOrderDetail().getOrderId())
-                .build();
     }
 
 }

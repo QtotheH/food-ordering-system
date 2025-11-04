@@ -7,8 +7,10 @@ import com.food.ordering.system.restaurant.service.domain.entity.MenuItem;
 import com.food.ordering.system.restaurant.service.domain.ports.output.MenuItemRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Repository
 public class MenuItemsRepositoryImpl implements MenuItemRepository {
@@ -45,6 +47,22 @@ public class MenuItemsRepositoryImpl implements MenuItemRepository {
         }
 
         return null;
+    }
+
+    @Override
+    public Optional<List<MenuItem>> findByRestaurantId(UUID restaurantId) {
+        List<MenuItemEntity> menuItemEntityList = menuItemsJpaRepository
+                .findByRestaurantId(restaurantId);
+
+        if (menuItemEntityList.isEmpty()) {
+            return Optional.empty();
+        }
+
+        List<MenuItem> menuItems = menuItemEntityList.stream()
+                .map(mapper::menuItemEntityToMenuItem)
+                .collect(Collectors.toList());
+
+        return Optional.of(menuItems);
     }
 
     @Override

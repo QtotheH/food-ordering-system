@@ -1,6 +1,10 @@
 package com.food.ordering.system.restaurant.service.domain.entity;
 
 import com.food.ordering.system.restaurant.service.domain.exception.MenuItemDomainException;
+import com.food.ordering.system.restaurant.service.domain.exception.RestaurantDomainException;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -20,8 +24,8 @@ public class MenuItem {
     }
 
     private void validateMenuItem (){
-        isQuantityValid();
-        validateMenuItemPrice();
+        if (!isQuantityValid()) throw new RestaurantDomainException("Item quantity is invalid");
+        if (!validateMenuItemPrice()) throw new RestaurantDomainException("Item price is invalid");
     }
 
     private boolean validateMenuItemPrice(){

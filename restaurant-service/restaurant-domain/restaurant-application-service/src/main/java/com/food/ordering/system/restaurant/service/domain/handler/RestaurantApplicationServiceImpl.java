@@ -6,8 +6,7 @@ import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuI
 import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemResponse;
 import com.food.ordering.system.restaurant.service.domain.ports.input.RestaurantApplicationService;
 import org.springframework.stereotype.Service;
-import com.food.ordering.system.restaurant.service.domain.dto.RestaurantApprovalRequest;
-import com.food.ordering.system.restaurant.service.domain.ports.input.RestaurantApplicationService;
+import com.food.ordering.system.restaurant.service.domain.dto.approveOrder.OrderApprovalCommand;
 import com.food.ordering.system.restaurant.service.domain.event.OrderApprovalEvent;
 
 @Service
@@ -24,8 +23,8 @@ public class RestaurantApplicationServiceImpl implements RestaurantApplicationSe
     }
   
     @Override
-    public void approveOrder(RestaurantApprovalRequest request) {
-        OrderApprovalEvent orderApprovalEvent =  orderApprovalHander.approveOrder(request);
+    public void approveOrder(OrderApprovalCommand command) {
+        OrderApprovalEvent orderApprovalEvent =  orderApprovalHander.approveOrder(command);
 //        publisher.send("restaurant-response", orderApprovalEvent);
     }
 
