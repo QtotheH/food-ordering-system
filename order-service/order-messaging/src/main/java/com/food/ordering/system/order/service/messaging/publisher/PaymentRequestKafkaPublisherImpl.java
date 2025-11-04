@@ -1,28 +1,28 @@
 package com.food.ordering.system.order.service.messaging.publisher;
 
-import com.food.ordering.system.kafka_event.BaseEvent;
-import com.food.ordering.system.kafka_event.PaymentRequestMessage;
+import com.food.ordering.system.kafka_model.BaseMessage;
+import com.food.ordering.system.kafka_model.PaymentRequestMessage;
 import com.food.ordering.system.order.service.domain.event.OrderCreatedEvent;
-import com.food.ordering.system.order.service.domain.ports.output.publisher.OrderCreatedPublisher;
+import com.food.ordering.system.order.service.domain.ports.output.publisher.PaymentRequestMessagePublisher;
 import com.food.ordering.system.order.service.messaging.mapper.OrderMessagingMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @Slf4j
-public class OrderCreatedPublisherImpl implements OrderCreatedPublisher {
+public class PaymentRequestKafkaPublisherImpl implements PaymentRequestMessagePublisher {
     @Value("${spring.kafka.topics.payment-request}")
     private String topicName;
 
     private final OrderMessagingMapper mapper;
 
     @Autowired
-    KafkaTemplate<String, BaseEvent> kafkaTemplate;
+    KafkaTemplate<String, BaseMessage> kafkaTemplate;
 
-    public OrderCreatedPublisherImpl(OrderMessagingMapper mapper) {
+    public PaymentRequestKafkaPublisherImpl(OrderMessagingMapper mapper) {
         this.mapper = mapper;
     }
 

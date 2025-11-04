@@ -7,41 +7,26 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="order-application-service" />
+        <module name="payment-messaging" />
+        <module name="payment-dataaccess" />
+        <module name="order-container" />
+        <module name="order-dataaccess" />
         <module name="restaurant-container" />
         <module name="order-messaging" />
         <module name="payment-application-service" />
         <module name="common" />
         <module name="restaurant-dataaccess" />
-        <module name="order-application-service" />
         <module name="payment-container" />
-        <module name="payment-messaging" />
-        <module name="order-domain-core" />
-        <module name="payment-dataaccess" />
-        <module name="payment-domain-core" />
         <module name="restaurant-domain-core" />
         <module name="order-domain-core" />
+        <module name="payment-domain-core" />
         <module name="restaurant-application-service" />
-        <module name="order-container" />
-        <module name="order-dataaccess" />
         <module name="restaurant-messaging" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="common-domain" target="17" />
-      <module name="restaurant-application-service" target="17" />
-      <module name="restaurant-container" target="17" />
-      <module name="restaurant-dataaccess" target="17" />
-      <module name="restaurant-domain" target="17" />
-      <module name="restaurant-domain-core" target="17" />
-      <module name="restaurant-messaging" target="17" />
-      <module name="restaurant-service" target="17" />
-      <module name="payment-application-service" target="17" />
-      <module name="payment-container" target="17" />
-      <module name="payment-dataaccess" target="17" />
-      <module name="payment-domain" target="17" />
-      <module name="payment-domain-core" target="17" />
-      <module name="payment-messaging" target="17" />
-      <module name="payment-service" target="17" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">

@@ -1,6 +1,6 @@
 package com.food.ordering.system.config;
 
-import com.food.ordering.system.kafka_event.BaseEvent;
+import com.food.ordering.system.kafka_model.BaseMessage;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,7 +20,7 @@ public class KafkaProducerConfig {
     private String bootstrapServers;
 
     @Bean
-    public ProducerFactory<String, BaseEvent> producerFactory() {
+    public ProducerFactory<String, BaseMessage> producerFactory() {
         Map<String, Object> config = new HashMap<>();
         config.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         config.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, true);
@@ -30,7 +30,7 @@ public class KafkaProducerConfig {
     }
 
     @Bean
-    public KafkaTemplate<String, BaseEvent> kafkaTemplate() {
+    public KafkaTemplate<String, BaseMessage> kafkaTemplate() {
         return new KafkaTemplate<>(producerFactory());
     }
 }

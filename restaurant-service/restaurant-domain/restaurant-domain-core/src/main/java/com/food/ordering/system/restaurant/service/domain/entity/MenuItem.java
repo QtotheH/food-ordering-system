@@ -1,6 +1,9 @@
 package com.food.ordering.system.restaurant.service.domain.entity;
 
 import com.food.ordering.system.restaurant.service.domain.exception.MenuItemDomainException;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.UUID;

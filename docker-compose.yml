@@ -60,7 +60,7 @@ services:
       POSTGRES_USER: ${PG_USER}
       POSTGRES_PASSWORD: ${PG_PASSWORD}
     ports:
-      - "${ORDER_DB_PORT}:5432"
+      - "${ORDER_DB_PORT}:5433"
     volumes:
       - pg_order_data:/var/lib/postgresql/data
       - ./order-service/order-container/src/main/resources/order-schema.sql:/docker-entrypoint-initdb.d/order-schema.sql:ro
@@ -78,7 +78,7 @@ services:
       POSTGRES_USER: ${PG_USER}
       POSTGRES_PASSWORD: ${PG_PASSWORD}
     ports:
-      - "${PAYMENT_DB_PORT}:5432"
+      - "${PAYMENT_DB_PORT}:5434"
     volumes:
       - pg_payment_data:/var/lib/postgresql/data
       - ./payment-service/payment-container/src/main/resources/payment-schema.sql:/docker-entrypoint-initdb.d/payment-schema.sql:ro
@@ -88,6 +88,24 @@ services:
       timeout: 5s
       retries: 20
     networks: [app-net]
+
+  postgres-restaurant:
+      image: postgres:16
+      environment:
+        POSTGRES_DB: ${RESTAURANT_DB}
+        POSTGRES_USER: ${PG_USER}
+        POSTGRES_PASSWORD: ${PG_PASSWORD}
+      ports:
+        - "${RESTAURANT_DB_PORT}:5435"
+      volumes:
+        - pg_restaurant_data:/var/lib/postgresql/data
+        - ./restaurant-service/restaurant-container/src/main/resources/restaurant-schema.sql:/docker-entrypoint-initdb.d/restaurant-schema.sql:ro
+      healthcheck:
+        test: [ "CMD-SHELL", "pg_isready -U ${PG_USER} -d ${RESTAURANT_DB}" ]
+        interval: 5s
+        timeout: 5s
+        retries: 20
+      networks: [ app-net ]
 
   # -------------- Application services ----------------
   order-service:
@@ -107,7 +125,7 @@ services:
 
       # DB (docker profile)
       ORDER_DB_HOST: postgres-order
-      ORDER_DB_PORT: 5432
+      ORDER_DB_PORT: 5433
       ORDER_DB_NAME: ${ORDER_DB}
       ORDER_DB_USER: ${PG_USER}
       ORDER_DB_PASS: ${PG_PASSWORD}
@@ -133,7 +151,7 @@ services:
       SPRING_PROFILES_ACTIVE: docker
 
       PAYMENT_DB_HOST: postgres-payment
-      PAYMENT_DB_PORT: 5432
+      PAYMENT_DB_PORT: 5434
       PAYMENT_DB_NAME: ${PAYMENT_DB}
       PAYMENT_DB_USER: ${PG_USER}
       PAYMENT_DB_PASS: ${PG_PASSWORD}
@@ -142,3 +160,27 @@ services:
     networks: [app-net]
     ports:
        - "8082:8080"
+
+  restaurant-service:
+    build:
+      context: .
+      dockerfile: restaurant-service/restaurant-container/Dockerfile
+    image: food-ordering-system/restaurant-service:dev
+    depends_on:
+      postgres-restaurant:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+      RESTAURANT_DB_HOST: postgres-restaurant
+      RESTAURANT_DB_PORT: 5435
+      RESTAURANT_DB_NAME: ${RESTAURANT_DB}
+      RESTAURANT_DB_USER: ${PG_USER}
+      RESTAURANT_DB_PASS: ${PG_PASSWORD}
+
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    networks: [ app-net ]
+    ports:
+      - "8083:8080"

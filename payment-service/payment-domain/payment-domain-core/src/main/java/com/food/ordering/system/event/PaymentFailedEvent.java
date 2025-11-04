@@ -9,7 +9,7 @@ public class PaymentFailedEvent extends PaymentEvent {
 
     public PaymentFailedEvent(Payment payment,
                               ZonedDateTime createdAt,
-                              List<String> failureMessages) {
-        super(payment, createdAt, failureMessages);
+                              List<String> failureMessage) {
+        super(payment, createdAt, failureMessage);
     }
 }

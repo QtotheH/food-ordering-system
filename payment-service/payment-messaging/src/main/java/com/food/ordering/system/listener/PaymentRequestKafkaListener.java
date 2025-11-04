@@ -1,24 +1,28 @@
 package com.food.ordering.system.listener;
 
 import com.food.ordering.system.dto.PaymentRequest;
-import com.food.ordering.system.kafka_event.PaymentRequestMessage;
+import com.food.ordering.system.kafka_model.PaymentRequestMessage;
 import com.food.ordering.system.mapper.PaymentMessagingMapper;
-import com.food.ordering.system.ports.input.PaymentApplicationService;
+import com.food.ordering.system.ports.input.PaymentRequestMessageListener;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Component;
 
+@Component
+@Slf4j
 public class PaymentRequestKafkaListener {
-    private final PaymentApplicationService paymentApplicationService;
+    private final PaymentRequestMessageListener paymentRequestMessageListener;
     private final PaymentMessagingMapper mapper;
 
-    public PaymentRequestKafkaListener(PaymentApplicationService paymentApplicationService, PaymentMessagingMapper mapper) {
-        this.paymentApplicationService = paymentApplicationService;
+    public PaymentRequestKafkaListener(PaymentRequestMessageListener paymentRequestMessageListener, PaymentMessagingMapper mapper) {
+        this.paymentRequestMessageListener = paymentRequestMessageListener;
         this.mapper = mapper;
     }
 
-    @KafkaListener(topics = {"payment-request"}, groupId = "payment-request")
+    @KafkaListener(topics = "${spring.kafka.topics.payment-request}", groupId = "payment-service")
     public void consume(PaymentRequestMessage paymentRequestEvent) {
         PaymentRequest paymentRequest = mapper.paymentRequestMessageToPaymentRequest(paymentRequestEvent);
-        paymentApplicationService.completePayment(paymentRequest);
-//        log.info(String.format("Received: " + paymentRequestEvent));
+        paymentRequestMessageListener.completePayment(paymentRequest);
+        log.info(String.format("Received: " + paymentRequestEvent));
     }
 }

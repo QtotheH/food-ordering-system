@@ -1,10 +1,11 @@
-package com.food.ordering.system.kafka_event;
+package com.food.ordering.system.kafka_model;
 
 import com.food.ordering.system.valueobject.Money;
 import com.food.ordering.system.valueobject.OrderStatus;
 import lombok.Builder;
 import lombok.Getter;
 
+import java.util.List;
 import java.util.UUID;
 
 @Getter

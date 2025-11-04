@@ -2,16 +2,16 @@ package com.food.ordering.system.handler;
 
 import com.food.ordering.system.dto.PaymentRequest;
 import com.food.ordering.system.event.PaymentEvent;
-import com.food.ordering.system.ports.input.PaymentApplicationService;
-import com.food.ordering.system.ports.output.publisher.PaymentKafkaPublisher;
+import com.food.ordering.system.ports.input.PaymentRequestMessageListener;
+import com.food.ordering.system.ports.output.publisher.PaymentReponseMessagePublisher;
 
-public class PaymentApplicationServiceImpl implements PaymentApplicationService {
+public class PaymentRequestMessageListenerImpl implements PaymentRequestMessageListener {
 
     private final CompletePaymentHandler completePaymentHandler;
-    private final PaymentKafkaPublisher publisher;
+    private final PaymentReponseMessagePublisher publisher;
     private final CancelPaymentHandler cancelPaymentHandler;
 
-    public PaymentApplicationServiceImpl(CompletePaymentHandler completePaymentHandler, PaymentKafkaPublisher publisher, CancelPaymentHandler cancelPaymentHandler) {
+    public PaymentRequestMessageListenerImpl(CompletePaymentHandler completePaymentHandler, PaymentReponseMessagePublisher publisher, CancelPaymentHandler cancelPaymentHandler) {
         this.completePaymentHandler = completePaymentHandler;
         this.publisher = publisher;
         this.cancelPaymentHandler = cancelPaymentHandler;
@@ -24,13 +24,13 @@ public class PaymentApplicationServiceImpl implements PaymentApplicationService 
     @Override
     public void completePayment(PaymentRequest paymentRequest) {
         PaymentEvent paymentEvent = completePaymentHandler.completePayment(paymentRequest);
-        publisher.send("payment-response", paymentEvent);
+        publisher.send(paymentEvent);
     }
 
     @Override
     public void cancelPayment(PaymentRequest paymentRequest) {
         PaymentEvent paymentEvent = cancelPaymentHandler.cancelPayment(paymentRequest);
-        publisher.send("payment-response", paymentEvent);
+        publisher.send(paymentEvent);
     }
 }
 
