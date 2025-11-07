@@ -1,9 +1,10 @@
 package com.food.ordering.system.listener;
 
 import com.food.ordering.system.dto.PaymentRequest;
-import com.food.ordering.system.kafka_model.PaymentRequestMessage;
+import com.food.ordering.system.kafka.message.PaymentRequestMessage;
 import com.food.ordering.system.mapper.PaymentMessagingMapper;
 import com.food.ordering.system.ports.input.PaymentRequestMessageListener;
+import com.food.ordering.system.valueobject.OrderStatus;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
@@ -22,7 +23,10 @@ public class PaymentRequestKafkaListener {
     @KafkaListener(topics = "${spring.kafka.topics.payment-request}", groupId = "payment-service")
     public void consume(PaymentRequestMessage paymentRequestEvent) {
         PaymentRequest paymentRequest = mapper.paymentRequestMessageToPaymentRequest(paymentRequestEvent);
-        paymentRequestMessageListener.completePayment(paymentRequest);
+        if(paymentRequest.getOrderStatus() == OrderStatus.PENDING)
+            paymentRequestMessageListener.completePayment(paymentRequest);
+        else if(paymentRequest.getOrderStatus() == OrderStatus.CANCELLING)
+            paymentRequestMessageListener.cancelPayment(paymentRequest);
         log.info(String.format("Received: " + paymentRequestEvent));
     }
 }

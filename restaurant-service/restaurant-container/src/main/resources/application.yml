@@ -48,9 +48,10 @@ spring:
 
 kafka:
   topics:
-    order-created: order.created
     payment-request: payment.request
     payment-response: payment.response
+    restaurant-approve: restaurant.approve
+    restaurant-response: restaurant.response
 
 logging:
   level:

@@ -6,5 +6,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface RestaurantRepository {
-    public Optional<Restaurant> findRestaurantById(UUID restaurantId);
+    Optional<Restaurant> findRestaurantById(UUID restaurantId);
+    Restaurant save(Restaurant restaurant);
 }

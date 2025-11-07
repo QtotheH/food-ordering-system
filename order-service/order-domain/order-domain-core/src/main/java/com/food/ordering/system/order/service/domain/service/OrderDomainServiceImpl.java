@@ -1,16 +1,41 @@
 package com.food.ordering.system.order.service.domain.service;
 
 import com.food.ordering.system.order.service.domain.entity.Order;
+import com.food.ordering.system.order.service.domain.event.OrderCancellingEvent;
 import com.food.ordering.system.order.service.domain.event.OrderCreatedEvent;
+import com.food.ordering.system.order.service.domain.event.OrderPaidEvent;
+import lombok.extern.slf4j.Slf4j;
 
 import java.time.ZonedDateTime;
+import java.util.List;
 
-public class OrderDomainServiceImpl {
-    OrderCreatedEvent validateAndInitiateOrder(Order order){
-        order.initializeAndValidateOrder();
-        return OrderCreatedEvent.builder()
-                .order(order)
-                .createdAt(ZonedDateTime.now())
-                .build();
+@Slf4j
+public class OrderDomainServiceImpl implements OrderDomainService{
+    @Override
+    public OrderCreatedEvent validateAndInitiateOrder(Order order){
+        order.validateAndInitiateOrder();
+        return new OrderCreatedEvent(order, ZonedDateTime.now());
+    }
+
+    @Override
+    public OrderPaidEvent payOrder(Order order){
+        order.pay();
+        return new OrderPaidEvent(order, ZonedDateTime.now());
+    }
+
+    @Override
+    public void cancelOrder(Order order, List<String> failureMessages){
+        order.cancelOrder(failureMessages);
+    }
+
+    @Override
+    public void completedOrder(Order order) {
+        order.completedOrder();
+    }
+
+    @Override
+    public OrderCancellingEvent initCancelOrder(Order order, List<String> failureMessages) {
+        order.initCancel(failureMessages);
+        return new OrderCancellingEvent(order, ZonedDateTime.now());
     }
 }

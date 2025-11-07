@@ -2,9 +2,8 @@ package com.food.ordering.system.restaurant.service.domain.handler;
 
 import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemCommand;
 import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemResponse;
-import com.food.ordering.system.restaurant.service.domain.entity.MenuItem;
-import com.food.ordering.system.restaurant.service.domain.exception.MenuItemDomainException;
-import com.food.ordering.system.restaurant.service.domain.mapper.MenuItemDataMapper;
+import com.food.ordering.system.restaurant.service.domain.entity1.MenuItem;
+import com.food.ordering.system.restaurant.service.domain.mapper1.MenuItemDataMapper;
 import com.food.ordering.system.restaurant.service.domain.ports.output.MenuItemRepository;
 import org.springframework.stereotype.Service;
 

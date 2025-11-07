@@ -4,8 +4,27 @@ import com.food.ordering.system.order.service.domain.dto.message.PaymentResponse
 import com.food.ordering.system.order.service.domain.ports.input.listener.PaymentResponseMessageListener;
 
 public class PaymentResponseMessageListenerImpl implements PaymentResponseMessageListener {
+    private final PaymentCompletedHandler paymentCompletedHandler;
+    private final PaymentFailedHandler paymentFailedHandler;
+
+    public PaymentResponseMessageListenerImpl(PaymentCompletedHandler paymentCompletedHandler, PaymentFailedHandler paymentFailedHandler) {
+        this.paymentCompletedHandler = paymentCompletedHandler;
+        this.paymentFailedHandler = paymentFailedHandler;
+    }
+
     @Override
-    public void approveOrder(PaymentResponse paymentResponse){
+    public void paymentCompleted(PaymentResponse response){
+        paymentCompletedHandler.handleOrderPaymentCompleted(response);
+    }
+
+    @Override
+    public void paymentFailed(PaymentResponse response){
+        paymentFailedHandler.handleOrderPaymentFailed(response);
+    }
+
+    @Override
+    public void paymentCancelled(PaymentResponse paymentResponse) {
 
     }
 }
+

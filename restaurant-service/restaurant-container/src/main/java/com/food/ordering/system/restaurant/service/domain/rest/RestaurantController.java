@@ -7,7 +7,6 @@ import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuI
 import com.food.ordering.system.restaurant.service.domain.ports.input.RestaurantApplicationService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,16 +16,14 @@ import java.util.UUID;
 @RestController
 @RequestMapping(value = "/restaurants", produces = "application/vnd.api.v1+json")
 @Slf4j
-
 public class RestaurantController {
-    @Autowired
     private final RestaurantApplicationService restaurantApplicationService;
 
     public RestaurantController(RestaurantApplicationService restaurantApplicationService) {
         this.restaurantApplicationService = restaurantApplicationService;
     }
 
-    @PostMapping("/menuitem")
+    @PostMapping("/menu_item")
     public ResponseEntity<CreateMenuItemResponse> createMenuItem(@Valid @RequestBody CreateMenuItemCommand createMenuItemCommand) {
         // Log request
         log.info("Create menu item for restaurant: {}", createMenuItemCommand.getRestaurantId());
@@ -47,7 +44,7 @@ public class RestaurantController {
             @PathVariable("id") UUID id,
             @Valid @RequestBody UpdateMenuItemCommand updateMenuItemCommand) {
 
-        if (!id.equals(updateMenuItemCommand.getId())) {
+        if (id != updateMenuItemCommand.getId()) {
             log.error("Mismatch between path ID: {} and body ID: {}", id, updateMenuItemCommand.getId());
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }

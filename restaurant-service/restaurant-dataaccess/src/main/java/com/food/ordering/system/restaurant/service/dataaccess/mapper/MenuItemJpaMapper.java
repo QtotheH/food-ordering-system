@@ -1,7 +1,7 @@
 package com.food.ordering.system.restaurant.service.dataaccess.mapper;
 
-import com.food.ordering.system.restaurant.service.dataaccess.entity.MenuItemEntity;
-import com.food.ordering.system.restaurant.service.domain.entity.MenuItem;
+import com.food.ordering.system.restaurant.service.dataaccess.entity1.MenuItemEntity;
+import com.food.ordering.system.restaurant.service.domain.entity1.MenuItem;
 import org.springframework.stereotype.Service;
 
 @Service

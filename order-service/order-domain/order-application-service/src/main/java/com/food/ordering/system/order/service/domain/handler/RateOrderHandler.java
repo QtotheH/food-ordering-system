@@ -9,6 +9,7 @@ import com.food.ordering.system.order.service.domain.mapper.OrderDataMapper;
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
 import com.food.ordering.system.order.service.domain.valueobject.OrderRating;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class RateOrderHandler {
@@ -20,6 +21,7 @@ public class RateOrderHandler {
         this.repository = repository;
     }
 
+    @Transactional
     public RateOrderResponse rateOrder(RateOrderCommand command){
         // Find order by tracking_id
         Order order = repository.findByTrackingId(command.getTrackingId())
@@ -28,17 +30,14 @@ public class RateOrderHandler {
                 );
 
         // Business Logic
-        String message = "Rating order success!";
         OrderRating orderRating = mapper.ratingToOrderRating(command.getRating());
 
         order.validateAndInitializeRating(orderRating);
 
         Order orderSaved = repository.save(order);
-        if(orderSaved == null)
-            throw new OrderDomainException("Order rating can not be updated");
 
         // Return Response DTO
-        return mapper.toRateOrderResponse(orderSaved, "Rating successfully");
+        return mapper.ratingToRateOrderResponse(orderSaved, "Rating successfully");
     }
 }
 

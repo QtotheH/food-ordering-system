@@ -3,13 +3,10 @@ package com.food.ordering.system.mapper;
 import com.food.ordering.system.dto.PaymentRequest;
 import com.food.ordering.system.entity.Payment;
 import com.food.ordering.system.event.PaymentEvent;
-import com.food.ordering.system.event.PaymentFailedEvent;
-import com.food.ordering.system.kafka_model.PaymentRequestMessage;
-import com.food.ordering.system.kafka_model.PaymentResponseMessage;
-import com.food.ordering.system.kafka_model.PaymentResponsePayload;
+import com.food.ordering.system.kafka.message.PaymentRequestMessage;
+import com.food.ordering.system.kafka.message.PaymentResponseMessage;
+import com.food.ordering.system.kafka.message.PaymentResponsePayload;
 import org.springframework.stereotype.Component;
-
-import java.util.Collections;
 
 @Component
 public class PaymentMessagingMapper {
@@ -28,7 +25,7 @@ public class PaymentMessagingMapper {
                 .paymentId(payment.getPaymentId())
                 .orderId(payment.getOrderId())
                 .paymentStatus(payment.getPaymentStatus())
-                .failureMessage(paymentEvent.getFailureMessage())
+                .failureMessages(paymentEvent.getFailureMessage())
                 .build();
         return new PaymentResponseMessage(payload);
     }

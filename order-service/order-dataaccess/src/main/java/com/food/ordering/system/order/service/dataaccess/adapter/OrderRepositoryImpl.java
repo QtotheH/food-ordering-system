@@ -47,8 +47,7 @@ public class OrderRepositoryImpl implements OrderRepository {
     @Override
     public List<Order> getOrderByCustomerId(UUID customerId){
         List<OrderEntity> orderEntities = orderJpaRepository.findByCustomerId(customerId);
-        return orderEntities.stream().map(orderEntity ->
-                        mapper.orderEntityToOrder(orderEntity))
+        return orderEntities.stream().map(mapper::orderEntityToOrder)
                 .collect(Collectors.toList());
     }
 
@@ -66,13 +65,14 @@ public class OrderRepositoryImpl implements OrderRepository {
     public BigDecimal calculateAvgOrderValue(){
         return orderJpaRepository.calculateAvgOrderValue();
     }
-    //    @Override
-//    public Optional<Order>findById(OrderId orderId){
-//        return orderJpaRepository
-//                .findById(orderId.getValue())
-//                .map(orderDataAccessMapper::orderEntityToOrder);
-//    }
-//
+
+    @Override
+    public Optional<Order>findById(UUID orderId){
+        return orderJpaRepository
+                .findById(orderId)
+                .map(mapper::orderEntityToOrder);
+    }
+
     @Override
     public Optional<Order> findByTrackingId(UUID trackingId){
         return orderJpaRepository

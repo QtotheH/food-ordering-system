@@ -9,7 +9,8 @@ import java.time.ZonedDateTime;
 
 @Getter
 @Builder
-public class OrderCreatedEvent {
-    private final Order order;
-    private final ZonedDateTime createdAt;
+public class OrderCreatedEvent extends OrderEvent{
+    public OrderCreatedEvent(Order order, ZonedDateTime createdAt){
+        super(order, createdAt);
+    }
 }

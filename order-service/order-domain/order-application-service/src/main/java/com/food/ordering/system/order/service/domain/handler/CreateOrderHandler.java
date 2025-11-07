@@ -32,12 +32,14 @@ public class CreateOrderHandler {
 
         // Business Logic
         OrderCreatedEvent event = service.validateAndInitiateOrder(order);
+
         // Save to database
-        Order orderSaved = repository.save(order);
+        repository.save(order);
+
         // Publish message
         publisher.publish(event);
 
         // Return Response DTO
-        return mapper.orderToCreateOrderResponse(orderSaved, "Create order successfully!");
+        return mapper.orderToCreateOrderResponse(order, "Create order successfully!");
     }
 }

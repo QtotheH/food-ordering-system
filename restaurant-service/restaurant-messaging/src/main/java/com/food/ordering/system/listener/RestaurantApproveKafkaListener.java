@@ -1,0 +1,26 @@
+package com.food.ordering.system.listener;
+
+import com.food.ordering.system.kafka.message.RestaurantApproveMessage;
+import com.food.ordering.system.mapper.RestaurantMessagingMapper;
+import com.food.ordering.system.restaurant.service.domain.dto.message.OrderApprovalRequest;
+import com.food.ordering.system.restaurant.service.domain.ports.input.listener.RestaurantApproveMessageListener;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.kafka.annotation.KafkaListener;
+
+@Slf4j
+public class RestaurantApproveKafkaListener {
+    private final RestaurantApproveMessageListener listener;
+    private final RestaurantMessagingMapper mapper;
+
+    public RestaurantApproveKafkaListener(RestaurantApproveMessageListener listener, RestaurantMessagingMapper mapper) {
+        this.listener = listener;
+        this.mapper = mapper;
+    }
+
+    @KafkaListener(topics = "${spring.kafka.topics.restaurant-approve}", groupId = "restaurant-service")
+    public void consume(RestaurantApproveMessage message) {
+        OrderApprovalRequest command = mapper.restaurantApproveMessageToOrderApprovalCommand(message);
+        log.info(String.format("Received: " + command));
+        listener.approveOrder(command);
+    }
+}

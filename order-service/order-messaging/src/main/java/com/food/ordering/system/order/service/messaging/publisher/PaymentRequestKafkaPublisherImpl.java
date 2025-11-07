@@ -1,8 +1,8 @@
 package com.food.ordering.system.order.service.messaging.publisher;
 
-import com.food.ordering.system.kafka_model.BaseMessage;
-import com.food.ordering.system.kafka_model.PaymentRequestMessage;
-import com.food.ordering.system.order.service.domain.event.OrderCreatedEvent;
+import com.food.ordering.system.kafka.message.BaseMessage;
+import com.food.ordering.system.kafka.message.PaymentRequestMessage;
+import com.food.ordering.system.order.service.domain.event.OrderEvent;
 import com.food.ordering.system.order.service.domain.ports.output.publisher.PaymentRequestMessagePublisher;
 import com.food.ordering.system.order.service.messaging.mapper.OrderMessagingMapper;
 import lombok.extern.slf4j.Slf4j;
@@ -26,8 +26,8 @@ public class PaymentRequestKafkaPublisherImpl implements PaymentRequestMessagePu
         this.mapper = mapper;
     }
 
-    public void publish(OrderCreatedEvent event) {
-        PaymentRequestMessage message = mapper.orderCreatedEventToPaymentRequestMessage(event);
+    public void publish(OrderEvent event) {
+        PaymentRequestMessage message = mapper.orderEventToPaymentRequestMessage(event);
         var future = kafkaTemplate.send(topicName, message);
         future.whenComplete((sendResult, exception) -> {
             if (exception != null) {
@@ -39,5 +39,4 @@ public class PaymentRequestKafkaPublisherImpl implements PaymentRequestMessagePu
             log.info(String.format("Payment request send to Kafka topic : %s, Object: ", topicName)+ message);
         });
     }
-
 }

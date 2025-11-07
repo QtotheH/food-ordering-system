@@ -1,64 +1,31 @@
 package com.food.ordering.system.restaurant.service.domain.entity;
 
-import com.food.ordering.system.valueobject.Money;
-import com.food.ordering.system.valueobject.OrderStatus;
+
+import com.food.ordering.system.restaurant.service.domain.exception.RestaurantDomainException;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.List;
 import java.util.UUID;
 
-@Builder
 @Getter
+@Builder
 public class Restaurant {
-    // Immutable fields
-    private final UUID id;
-    private final OrderDetail orderDetail;
+    // mutable
+    private UUID id;
 
-    // Mutable fields
-    @Setter
-    private boolean active;
+    // immutable
+    private final List<Product> products;
 
-    private OrderApproval orderApproval;
-
-    public void validateOrder(List<String> failureMessages) {
-        if (!this.active) {
-            failureMessages.add("Restaurant is inactive!");
-        }
-
-        if (orderDetail.getOrderStatus() != OrderStatus.PAID) {
-            failureMessages.add("Payment is not completed for order: " + orderDetail.getOrderId());
-        }
-
-        Money totalAmount = orderDetail.getProducts().stream().map(product -> {
-            if (!product.isAvailable()) {
-                failureMessages.add("Product with id: " + product.getId()
-                        + " is not available");
-            }
-            return product.getUnitPrice().multiply(product.getQuantity());
-        }).reduce(Money.ZERO, Money::add);
-
-        if (!totalAmount.equals(orderDetail.getPrice())) {
-            failureMessages.add("Price total is not correct for order: " + orderDetail.getOrderId());
+    public void initializeAndValidateProduct(List<Product> products){
+        for(Product product : products) {
+            product.initializeProduct();
+            // quantity is valid
+            if(!product.isQuantityValid())
+                throw new RestaurantDomainException("Quantity is invalid");
+            // price is valid
+            if(!product.isPriceValid())
+                throw new RestaurantDomainException("Product price is invalid");
         }
     }
-
-    public void approveOrder() {
-        this.orderApproval.approve();
-    }
-
-    public void rejectOrder() {
-        this.orderApproval.reject();
-    }
-
-    public void initializeOrderApproval() {
-        this.orderApproval = OrderApproval.builder()
-                .id(UUID.randomUUID())
-                .restaurantId(this.id)
-                .orderId(this.getOrderDetail().getOrderId())
-                .build();
-    }
-
 }
-

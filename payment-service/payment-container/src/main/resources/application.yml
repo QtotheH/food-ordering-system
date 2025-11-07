@@ -48,9 +48,8 @@ spring:
 
 kafka:
   topics:
-    order-created: order.created
     payment-request: payment.request
-    payment-response: payment.response
+    payment-response: complete.payment.response
 
 logging:
   level:
@@ -91,7 +90,6 @@ spring:
       concurrency: 3
       ack-mode: record
     topics:
-      order-created: order.created
       payment-request: payment.request
       payment-response: payment.response
 

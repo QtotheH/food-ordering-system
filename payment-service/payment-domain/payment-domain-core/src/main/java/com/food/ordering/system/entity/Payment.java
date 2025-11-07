@@ -23,9 +23,9 @@ public class Payment {
     private PaymentStatus paymentStatus;
     private ZonedDateTime createdAt;
 
-    public void initializePayment() {
+    public void initiatePayment() {
         paymentId = UUID.randomUUID();
-        createdAt = ZonedDateTime.now(ZoneId.of("UTC"));
+        createdAt = ZonedDateTime.now();
     }
 
     //  Không dừng chương trình, chỉ ghi nhận lỗi. Khi muốn tổng hợp nhiều lỗi và trả ra kết quả xử lý tổng thể sau cùng.
