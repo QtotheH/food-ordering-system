@@ -8,6 +8,4 @@ import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuI
 public interface RestaurantApplicationService {
     // use-case: create menu item
     CreateMenuItemResponse createMenuItem(CreateMenuItemCommand command);
-    // use-case: update menu item
-    UpdateMenuItemResponse updateMenuItem (UpdateMenuItemCommand command);
 }

@@ -9,12 +9,14 @@ import com.food.ordering.system.restaurant.service.domain.ports.output.publisher
 import com.food.ordering.system.restaurant.service.domain.ports.output.repository.OrderApprovalRepository;
 import com.food.ordering.system.restaurant.service.domain.ports.output.repository.RestaurantRepository;
 import com.food.ordering.system.restaurant.service.domain.service.RestaurantDomainService;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class ApproveOrderHandler {
     private final RestaurantDataMapper mapper;
     private final RestaurantRepository restaurantRepository;

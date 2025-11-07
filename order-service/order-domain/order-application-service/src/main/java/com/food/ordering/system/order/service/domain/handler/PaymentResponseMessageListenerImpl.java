@@ -2,7 +2,9 @@ package com.food.ordering.system.order.service.domain.handler;
 
 import com.food.ordering.system.order.service.domain.dto.message.PaymentResponse;
 import com.food.ordering.system.order.service.domain.ports.input.listener.PaymentResponseMessageListener;
+import org.springframework.stereotype.Service;
 
+@Service
 public class PaymentResponseMessageListenerImpl implements PaymentResponseMessageListener {
     private final PaymentCompletedHandler paymentCompletedHandler;
     private final PaymentFailedHandler paymentFailedHandler;

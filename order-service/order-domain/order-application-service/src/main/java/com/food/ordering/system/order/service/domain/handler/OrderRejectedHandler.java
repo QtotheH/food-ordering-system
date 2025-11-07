@@ -7,7 +7,9 @@ import com.food.ordering.system.order.service.domain.exception.OrderNotFoundExce
 import com.food.ordering.system.order.service.domain.ports.output.publisher.PaymentRequestMessagePublisher;
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
 import com.food.ordering.system.order.service.domain.service.OrderDomainService;
+import org.springframework.stereotype.Service;
 
+@Service
 public class OrderRejectedHandler {
     private final OrderDomainService service;
     private final OrderRepository repository;

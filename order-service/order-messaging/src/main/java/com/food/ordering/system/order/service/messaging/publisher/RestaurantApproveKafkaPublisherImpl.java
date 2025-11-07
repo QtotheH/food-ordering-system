@@ -3,6 +3,7 @@ package com.food.ordering.system.order.service.messaging.publisher;
 import com.food.ordering.system.kafka.message.BaseMessage;
 import com.food.ordering.system.kafka.message.RestaurantApproveMessage;
 import com.food.ordering.system.order.service.domain.event.OrderPaidEvent;
+import com.food.ordering.system.order.service.domain.ports.output.publisher.RestaurantApproveMessagePublisher;
 import com.food.ordering.system.order.service.messaging.mapper.OrderMessagingMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +13,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Slf4j
-public class RestaurantApproveKafkaPublisherImpl {
+public class RestaurantApproveKafkaPublisherImpl implements RestaurantApproveMessagePublisher {
     @Value("${spring.kafka.topics.restaurant-approve}")
     private String topicName;
 

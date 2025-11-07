@@ -9,6 +9,7 @@ import com.food.ordering.system.event.PaymentFailedEvent;
 import com.food.ordering.system.valueobject.PaymentStatus;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.Nullable;
+import org.springframework.stereotype.Service;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Slf4j
+@Service
 public class PaymentDomainServiceImpl implements PaymentDomainService{
 
     @Override

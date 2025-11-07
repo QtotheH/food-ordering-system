@@ -2,17 +2,20 @@ package com.food.ordering.system.restaurant.service.dataaccess.adapter;
 
 import com.food.ordering.system.restaurant.service.dataaccess.entity.RestaurantEntity;
 import com.food.ordering.system.restaurant.service.dataaccess.mapper.RestaurantJpaMapper;
-import com.food.ordering.system.restaurant.service.dataaccess.repository.RestaurantRepository;
+import com.food.ordering.system.restaurant.service.dataaccess.repository.RestaurantJpaRepository;
 import com.food.ordering.system.restaurant.service.domain.entity.Restaurant;
+import com.food.ordering.system.restaurant.service.domain.ports.output.repository.RestaurantRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 import java.util.UUID;
 
-public class RestaurantRepositoryImpl implements com.food.ordering.system.restaurant.service.domain.ports.output.repository.RestaurantRepository {
-    private final RestaurantRepository repository;
+@Repository
+public class RestaurantRepositoryImpl implements RestaurantRepository {
+    private final RestaurantJpaRepository repository;
     private final RestaurantJpaMapper mapper;
 
-    public RestaurantRepositoryImpl(RestaurantRepository repository, RestaurantJpaMapper mapper) {
+    public RestaurantRepositoryImpl(RestaurantJpaRepository repository, RestaurantJpaMapper mapper) {
         this.repository = repository;
         this.mapper = mapper;
     }

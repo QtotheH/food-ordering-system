@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.time.ZonedDateTime;
 
 @Getter
-@Builder
 public class OrderCreatedEvent extends OrderEvent{
     public OrderCreatedEvent(Order order, ZonedDateTime createdAt){
         super(order, createdAt);

@@ -5,10 +5,12 @@ import com.food.ordering.system.restaurant.service.dataaccess.entity.RestaurantE
 import com.food.ordering.system.restaurant.service.domain.entity.Product;
 import com.food.ordering.system.restaurant.service.domain.entity.Restaurant;
 import com.food.ordering.system.valueobject.Money;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Component
 public class RestaurantJpaMapper {
     public Restaurant restaurantEntityToRestaurant(RestaurantEntity restaurantEntity){
         return Restaurant.builder()

@@ -9,10 +9,12 @@ import com.food.ordering.system.kafka.message.RestaurantApproveMessage;
 import com.food.ordering.system.kafka.message.RestaurantApprovePayload;
 import com.food.ordering.system.restaurant.service.domain.dto.message.Item;
 import com.food.ordering.system.restaurant.service.domain.dto.message.OrderApprovalRequest;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Component
 public class RestaurantMessagingMapper {
     public OrderApprovalRequest restaurantApproveMessageToOrderApprovalCommand(RestaurantApproveMessage message){
         RestaurantApprovePayload payload = message.getPayload();

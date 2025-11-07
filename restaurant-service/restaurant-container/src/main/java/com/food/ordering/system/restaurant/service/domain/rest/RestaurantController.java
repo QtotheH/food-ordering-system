@@ -30,33 +30,31 @@ public class RestaurantController {
         // Delegate to use case (Input Port)
         CreateMenuItemResponse response =
                 restaurantApplicationService.createMenuItem(createMenuItemCommand);
-        // Log success - bước này để kiểm tra thử thui
-        log.info("Menu item is created with name: {}",
-                response.getName());
+
         // Return HTTP 201 Created
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
 
-    @PutMapping("/menuitem/{id}")
-    public ResponseEntity<UpdateMenuItemResponse> updateMenuItem(
-            @PathVariable("id") UUID id,
-            @Valid @RequestBody UpdateMenuItemCommand updateMenuItemCommand) {
-
-        if (id != updateMenuItemCommand.getId()) {
-            log.error("Mismatch between path ID: {} and body ID: {}", id, updateMenuItemCommand.getId());
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
-
-        log.info("Update menu item with id: {} for restaurant: {}",
-                updateMenuItemCommand.getId(),
-                updateMenuItemCommand.getRestaurantId());
-
-        UpdateMenuItemResponse response = restaurantApplicationService.updateMenuItem(updateMenuItemCommand);
-
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .body(response);
-    }
+//    @PutMapping("/menuitem/{id}")
+//    public ResponseEntity<UpdateMenuItemResponse> updateMenuItem(
+//            @PathVariable("id") UUID id,
+//            @Valid @RequestBody UpdateMenuItemCommand updateMenuItemCommand) {
+//
+//        if (id != updateMenuItemCommand.getId()) {
+//            log.error("Mismatch between path ID: {} and body ID: {}", id, updateMenuItemCommand.getId());
+//            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+//        }
+//
+//        log.info("Update menu item with id: {} for restaurant: {}",
+//                updateMenuItemCommand.getId(),
+//                updateMenuItemCommand.getRestaurantId());
+//
+//        UpdateMenuItemResponse response = restaurantApplicationService.updateMenuItem(updateMenuItemCommand);
+//
+//        return ResponseEntity
+//                .status(HttpStatus.OK)
+//                .body(response);
+//    }
 }

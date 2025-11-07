@@ -1,13 +1,17 @@
 package com.food.ordering.system.restaurant.service.dataaccess.mapper;
 
-import com.food.ordering.system.restaurant.service.dataaccess.entity1.OrderApprovalEntity;
-import com.food.ordering.system.restaurant.service.domain.entity1.OrderApproval;
+import com.food.ordering.system.restaurant.service.dataaccess.entity.OrderApprovalEntity;
+import com.food.ordering.system.restaurant.service.domain.entity.OrderApproval;
+import org.springframework.stereotype.Component;
 
+@Component
 public class OrderApprovalJpaMapper {
     public OrderApprovalEntity orderApprovalToOrderApprovalEntity(OrderApproval orderApproval) {
         return OrderApprovalEntity.builder()
                 .restaurantId(orderApproval.getRestaurantId())
-                .status(orderApproval.getStatus())
+                .orderStatus(orderApproval.getOrderStatus())
+                .orderApprovalStatus(orderApproval.getOrderApprovalStatus())
+                .createdAt(orderApproval.getCreatedAt())
                 .id(orderApproval.getId())
                 .orderId(orderApproval.getOrderId())
                 .build();
@@ -18,7 +22,9 @@ public class OrderApprovalJpaMapper {
                 .id(orderApprovalEntity.getId())
                 .restaurantId(orderApprovalEntity.getRestaurantId())
                 .orderId(orderApprovalEntity.getOrderId())
-                .status(orderApprovalEntity.getStatus())
+                .orderApprovalStatus(orderApprovalEntity.getOrderApprovalStatus())
+                .orderStatus(orderApprovalEntity.getOrderStatus())
+                .createdAt(orderApprovalEntity.getCreatedAt())
                 .build();
     }
 }

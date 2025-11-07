@@ -5,7 +5,7 @@ import com.food.ordering.system.order.service.domain.entity.Order;
 import com.food.ordering.system.order.service.domain.event.OrderPaidEvent;
 import com.food.ordering.system.order.service.domain.exception.OrderNotFoundException;
 import com.food.ordering.system.order.service.domain.ports.output.publisher.PaymentRequestMessagePublisher;
-import com.food.ordering.system.order.service.domain.ports.output.publisher.RestaurantApproveMesssagePublisher;
+import com.food.ordering.system.order.service.domain.ports.output.publisher.RestaurantApproveMessagePublisher;
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
 import com.food.ordering.system.order.service.domain.service.OrderDomainService;
 import org.springframework.stereotype.Service;
@@ -18,9 +18,9 @@ import java.util.List;
 public class PaymentCompletedHandler {
     private final OrderRepository repository;
     private final OrderDomainService service;
-    private final RestaurantApproveMesssagePublisher restaurantPublisher;
+    private final RestaurantApproveMessagePublisher restaurantPublisher;
 
-    public PaymentCompletedHandler(OrderRepository repository, OrderDomainService service, RestaurantApproveMesssagePublisher restaurantPublisher, PaymentRequestMessagePublisher paymentPublisher) {
+    public PaymentCompletedHandler(OrderRepository repository, OrderDomainService service, RestaurantApproveMessagePublisher restaurantPublisher, PaymentRequestMessagePublisher paymentPublisher) {
         this.repository = repository;
         this.service = service;
         this.restaurantPublisher = restaurantPublisher;

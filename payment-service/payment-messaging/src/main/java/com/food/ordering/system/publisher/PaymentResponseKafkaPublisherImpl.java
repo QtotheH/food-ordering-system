@@ -4,7 +4,7 @@ import com.food.ordering.system.event.PaymentEvent;
 import com.food.ordering.system.kafka.message.BaseMessage;
 import com.food.ordering.system.kafka.message.PaymentResponseMessage;
 import com.food.ordering.system.mapper.PaymentMessagingMapper;
-import com.food.ordering.system.ports.output.publisher.CompletePaymentReponseMessagePublisher;
+import com.food.ordering.system.ports.output.publisher.PaymentReponseMessagePublisher;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @Slf4j
-public class CompletePaymentResponseKafkaPublisherImpl implements CompletePaymentReponseMessagePublisher {
+public class PaymentResponseKafkaPublisherImpl implements PaymentReponseMessagePublisher {
     @Value("${spring.kafka.topics.payment-response}")
     private String topicName;
 
@@ -22,7 +22,7 @@ public class CompletePaymentResponseKafkaPublisherImpl implements CompletePaymen
     @Autowired
     KafkaTemplate<String, BaseMessage> kafkaTemplate;
 
-    public CompletePaymentResponseKafkaPublisherImpl(PaymentMessagingMapper mapper) {
+    public PaymentResponseKafkaPublisherImpl(PaymentMessagingMapper mapper) {
         this.mapper = mapper;
     }
 

@@ -35,9 +35,6 @@ public class OrderApprovalEntity {
     @Column(name = "approval_status", nullable = false)
     private OrderApprovalStatus orderApprovalStatus;
 
-    @Column(name = "price", nullable = false, precision = 10, scale = 2)
-    private BigDecimal price;
-
     @Column(name = "created_at", nullable = false)
     private ZonedDateTime createdAt;
 

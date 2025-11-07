@@ -14,11 +14,13 @@ import com.food.ordering.system.restaurant.service.domain.ports.output.repositor
 import com.food.ordering.system.restaurant.service.domain.event.OrderApprovalEvent;
 import com.food.ordering.system.restaurant.service.domain.service.RestaurantDomainService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
 @Slf4j
+@Component
 public class RestaurantApproveMessageListenerImpl implements RestaurantApproveMessageListener {
     private final ApproveOrderHandler approveOrderHandler;
 

@@ -6,8 +6,10 @@ import com.food.ordering.system.restaurant.service.domain.dto.message.OrderAppro
 import com.food.ordering.system.restaurant.service.domain.ports.input.listener.RestaurantApproveMessageListener;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Component;
 
 @Slf4j
+@Component
 public class RestaurantApproveKafkaListener {
     private final RestaurantApproveMessageListener listener;
     private final RestaurantMessagingMapper mapper;
