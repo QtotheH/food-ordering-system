@@ -3,10 +3,8 @@ package com.food.ordering.system.restaurant.service.domain.handler;
 import com.food.ordering.system.restaurant.service.domain.dto.approveOrder.OrderApprovalCommand;
 import com.food.ordering.system.restaurant.service.domain.entity.MenuItem;
 import com.food.ordering.system.restaurant.service.domain.entity.OrderApproval;
-import com.food.ordering.system.restaurant.service.domain.entity.Product;
 import com.food.ordering.system.restaurant.service.domain.event.OrderApprovedEvent;
 import com.food.ordering.system.restaurant.service.domain.event.OrderRejectedEvent;
-import com.food.ordering.system.restaurant.service.domain.exception.RestaurantDomainException;
 import com.food.ordering.system.restaurant.service.domain.exception.RestaurantNotFoundException;
 import com.food.ordering.system.restaurant.service.domain.mapper.OrderApprovalDataMapper;
 import com.food.ordering.system.restaurant.service.domain.ports.output.MenuItemRepository;
@@ -14,7 +12,6 @@ import com.food.ordering.system.restaurant.service.domain.ports.output.repositor
 import com.food.ordering.system.restaurant.service.domain.ports.output.repository.RestaurantRepository;
 import com.food.ordering.system.restaurant.service.domain.entity.Restaurant;
 import com.food.ordering.system.restaurant.service.domain.event.OrderApprovalEvent;
-import com.food.ordering.system.restaurant.service.domain.service.RestaurantDomainService;
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.ZoneId;
@@ -31,7 +28,7 @@ public class OrderApprovalHandler {
     private final OrderApprovalRepository orderApprovalRepository;
     private final MenuItemRepository menuItemRepository;
 
-    public OrderApprovalHandler(OrderApprovalDataMapper orderApprovalDataMapper, RestaurantRepository repository, OrderApprovalRepository orderApprovalRepository, RestaurantDomainService restaurantDomainService, MenuItemRepository menuItemRepository) {
+    public OrderApprovalHandler(OrderApprovalDataMapper orderApprovalDataMapper, RestaurantRepository repository, OrderApprovalRepository orderApprovalRepository, MenuItemRepository menuItemRepository) {
         this.orderApprovalDataMapper = orderApprovalDataMapper;
         this.restaurantRepository = repository;
         this.orderApprovalRepository = orderApprovalRepository;
@@ -88,7 +85,6 @@ public class OrderApprovalHandler {
         }
 
         orderApprovalRepository.save(restaurant.getOrderApproval());
-
         return orderApprovalEvent;
     }
 }

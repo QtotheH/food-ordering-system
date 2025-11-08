@@ -17,13 +17,6 @@ public class Product {
     // Mutable fields
     private String name;
     private Money unitPrice;
-    private boolean available;
-
-    public void updateWithConfirmedNamePriceAndAvailability(String name, Money unitPrice, boolean available) {
-        this.name = name;
-        this.unitPrice = unitPrice;
-        this.available = available;
-    }
 
     public void validateQuantity() {
         if (this.quantity < 0) throw new RestaurantDomainException("Product quantity is not valid");

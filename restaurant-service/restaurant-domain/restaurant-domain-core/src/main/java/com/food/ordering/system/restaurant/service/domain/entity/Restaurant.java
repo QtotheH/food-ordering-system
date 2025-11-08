@@ -35,10 +35,6 @@ public class Restaurant {
         Money totalAmount = this.orderApproval.getOrderDetail().getProducts().stream().map(product -> {
             product.validateQuantity();
             product.validateUnitPrice();
-            if (!product.isAvailable()) {
-                failureMessages.add("Product with id: " + product.getId()
-                        + " is not available");
-            }
             return product.getUnitPrice().multiply(product.getQuantity());
         }).reduce(Money.ZERO, Money::add);
 

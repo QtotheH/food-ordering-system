@@ -1,9 +1,11 @@
 package com.food.ordering.system.restaurant.service.domain.rest;
 
+import com.food.ordering.system.restaurant.service.domain.dto.approveOrder.OrderApprovalCommand;
 import com.food.ordering.system.restaurant.service.domain.dto.create.CreateMenuItemCommand;
 import com.food.ordering.system.restaurant.service.domain.dto.create.CreateMenuItemResponse;
 import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemCommand;
 import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemResponse;
+import com.food.ordering.system.restaurant.service.domain.entity.OrderApproval;
 import com.food.ordering.system.restaurant.service.domain.ports.input.RestaurantApplicationService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -62,4 +64,5 @@ public class RestaurantController {
                 .status(HttpStatus.OK)
                 .body(response);
     }
+    
 }
