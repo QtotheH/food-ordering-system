@@ -5,10 +5,12 @@ import com.food.ordering.system.entity.PaymentEntity;
 import com.food.ordering.system.mapper.PaymentDataAccessMapper;
 import com.food.ordering.system.ports.output.repository.PaymentRepository;
 import com.food.ordering.system.repository.PaymentJpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 import java.util.UUID;
 
+@Repository
 public class PaymentRepositoryImpl implements PaymentRepository {
 
     private final PaymentJpaRepository paymentJpaRepository;

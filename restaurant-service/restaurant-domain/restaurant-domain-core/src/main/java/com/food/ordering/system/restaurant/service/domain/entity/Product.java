@@ -1,36 +1,34 @@
 package com.food.ordering.system.restaurant.service.domain.entity;
 
-import com.food.ordering.system.restaurant.service.domain.exception.RestaurantDomainException;
 import com.food.ordering.system.valueobject.Money;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.UUID;
 
 @Getter
 @Builder
 public class Product {
-    // Immutable fields
-    private final int quantity;
-    private final UUID id;
+    // mutual
+    private UUID id;
+    private Money price;
+    @Setter
+    private int quantity;
 
-    // Mutable fields
-    private String name;
-    private Money unitPrice;
-    private boolean available;
+    // immutual
+    private final String name;
+    private final UUID restaurantId;
 
-    public void updateWithConfirmedNamePriceAndAvailability(String name, Money unitPrice, boolean available) {
-        this.name = name;
-        this.unitPrice = unitPrice;
-        this.available = available;
+    public void initializeProduct(){
+        id = UUID.randomUUID();
     }
 
-    public void validateQuantity() {
-        if (this.quantity < 0) throw new RestaurantDomainException("Product quantity is not valid");
+    public boolean isQuantityValid(){
+        return quantity > 0;
     }
 
-    public void validateUnitPrice() {
-        if (!this.unitPrice.isGreaterThanZero()) throw new RestaurantDomainException("Unit price is not valid");
+    public boolean isPriceValid(){
+        return price != null && price.isGreaterThanZero();
     }
-
 }

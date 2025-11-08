@@ -4,9 +4,10 @@ import com.food.ordering.system.restaurant.service.dataaccess.entity.OrderApprov
 import com.food.ordering.system.restaurant.service.dataaccess.mapper.OrderApprovalJpaMapper;
 import com.food.ordering.system.restaurant.service.dataaccess.repository.OrderApprovalJpaRepository;
 import com.food.ordering.system.restaurant.service.domain.entity.OrderApproval;
-import com.food.ordering.system.restaurant.service.domain.ports.output.repository.OrderApprovalRepository;
+import org.springframework.stereotype.Repository;
 
-public class OrderApprovalRepositoryImpl implements OrderApprovalRepository {
+@Repository
+public class OrderApprovalRepositoryImpl implements com.food.ordering.system.restaurant.service.domain.ports.output.repository.OrderApprovalRepository {
     private final OrderApprovalJpaRepository repository;
     private final OrderApprovalJpaMapper mapper;
 

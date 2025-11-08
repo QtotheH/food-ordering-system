@@ -2,7 +2,7 @@ package com.food.ordering.system.order.service.domain.handler;
 
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderCommand;
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderResponse;
-import com.food.ordering.system.order.service.domain.dto.history.HistoryOrderResponse;
+import com.food.ordering.system.order.service.domain.dto.history.OrderHistoryResponse;
 import com.food.ordering.system.order.service.domain.dto.rating.RateOrderCommand;
 import com.food.ordering.system.order.service.domain.dto.rating.RateOrderResponse;
 import com.food.ordering.system.order.service.domain.dto.statistics.StatisticsResponse;
@@ -25,8 +25,6 @@ public class OrderApplicationServiceImpl implements OrderApplicationService {
         this.statisticsHandler = statisticsHandler;
         this.rateOrderHandler = rateOrderHandler;
     }
-//    private final TrackOrderHandler trackOrderHandler;
-//    private final CancelOrderHandler cancelOrderHandler;
 
     // Use Case: Create order
     @Override
@@ -36,7 +34,7 @@ public class OrderApplicationServiceImpl implements OrderApplicationService {
 
     // Use Case: getOrderByCustomerId
     @Override
-    public List<HistoryOrderResponse> getOrderByCustomerId(UUID customerId){
+    public List<OrderHistoryResponse> getOrderHistoryByCustomerId(UUID customerId){
         return historyOrderHandler.getOrderByCustomerId(customerId);
     }
 
@@ -52,14 +50,4 @@ public class OrderApplicationServiceImpl implements OrderApplicationService {
         return rateOrderHandler.rateOrder(command);
     }
 
-    // Use Case: Track order
-//    @Override
-//    TrackOrderResponse trackOrder(TrackOrderQuery query){
-//
-//    }
-//    // Use Case: Cancel order
-//    @Override
-//    CancelOrderResponse cancelOrder(CancelOrderCommand command){
-//
-//    }
 }

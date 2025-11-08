@@ -4,6 +4,7 @@ import com.food.ordering.system.order.service.domain.dto.statistics.StatisticsRe
 import com.food.ordering.system.order.service.domain.mapper.OrderDataMapper;
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 
@@ -17,7 +18,9 @@ public class StatisticsHandler {
         this.repository = repository;
     }
 
+    @Transactional
     public StatisticsResponse getStatistics(){
+
         // get total orders
         long totalOrders = repository.getTotalOrders();
         // get total revenue
@@ -25,11 +28,7 @@ public class StatisticsHandler {
         // get average order value
         BigDecimal avgOrderValue = repository.calculateAvgOrderValue();
 
-        return StatisticsResponse.builder()
-                .totalOrders(totalOrders)
-                .totalRevenue(totalRevenue)
-                .avgOrderValue(avgOrderValue)
-                .build();
+        return mapper.statisticsToStatisticsResponse(totalOrders, totalRevenue, avgOrderValue);
     }
 }
 

@@ -3,7 +3,9 @@ package com.food.ordering.system.mapper;
 import com.food.ordering.system.entity.CreditEntry;
 import com.food.ordering.system.entity.CreditEntryEntity;
 import com.food.ordering.system.valueobject.Money;
+import org.springframework.stereotype.Component;
 
+@Component
 public class CreditEntryDataAccessMapper {
     public CreditEntry creditEntryEntityToCreditEntry(CreditEntryEntity creditEntryEntity) {
         return CreditEntry.builder()

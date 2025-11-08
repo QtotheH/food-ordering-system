@@ -53,7 +53,7 @@ public class Order {
     /**
      * BUSINESS RULE: Total price must greater than zero and equal the sum of items
      */
-    private void validateTotalPrice() throws OrderDomainException {
+    private void validateTotalPrice(){
         // Validate the total price: must greater than zero
         if(price == null || !price.isGreaterThanZero())
             throw new OrderDomainException("Total price must greater than zero");
@@ -77,7 +77,7 @@ public class Order {
         }
     }
 
-    private void validateOrderItem(OrderItem orderItem) throws OrderDomainException{
+    private void validateOrderItem(OrderItem orderItem){
         // quantity is valid
         if(!orderItem.isQuantityValid())
             throw new OrderDomainException("Quantity is invalid");
@@ -89,12 +89,12 @@ public class Order {
             throw new OrderDomainException("Subtotal is invalid");
     }
 
-    public void initializeAndValidateOrder() throws OrderDomainException{
-        initializeOrder();
+    public void validateAndInitiateOrder(){
         validateOrder();
+        initializeOrder();
     }
 
-    private void validateRating(OrderRating orderRating) throws OrderDomainException{
+    private void validateRating(OrderRating orderRating){
         // check the order status: if the order status is APPROVED, allow to rate order
         if(orderStatus != OrderStatus.APPROVED)
             throw new OrderDomainException("Order is not in correct state for rate");
@@ -110,11 +110,52 @@ public class Order {
     /**
      * BUSINESS LOGIC: Mark order as PAID
      */
-//    public void pay() {
-//        if (orderStatus != OrderStatus.PENDING) {
-//            throw new OrderDomainException(
-//                    "Order is not in correct state for pay operation!");
-//        }
-//        orderStatus = OrderStatus.PAID;
-//    }
+    public void pay() {
+        if (orderStatus != OrderStatus.PENDING) {
+            throw new OrderDomainException("Order is not in correct state for pay operation!");
+        }
+        orderStatus = OrderStatus.PAID;
+    }
+
+    /**
+     * BUSINESS LOGIC: Mark order as CANCELLING
+     */
+    public void initCancel(List<String> failureMessages) {
+        if (orderStatus != OrderStatus.PAID) {
+            throw new OrderDomainException(
+                    "Order is not in correct state for cancel operation!");
+        }
+        orderStatus = OrderStatus.CANCELLING;
+        updateFailureMessages(failureMessages);
+    }
+
+    /**
+     * BUSINESS LOGIC: Mark order as CANCELLED
+     */
+    public void cancelOrder(List<String> failureMessages) {
+        if (orderStatus != OrderStatus.PENDING &&
+            orderStatus != OrderStatus.CANCELLING) {
+            throw new OrderDomainException(
+                    "Order is not in correct state for cancel operation!");
+        }
+        orderStatus = OrderStatus.CANCELLED;
+        updateFailureMessages(failureMessages);
+    }
+
+    /**
+     * BUSINESS LOGIC: Mark order as APPROVED
+     */
+    public void completedOrder(){
+        if (orderStatus != OrderStatus.PAID) {
+            throw new OrderDomainException("Order is not in correct state for complete operation!");
+        }
+        orderStatus = OrderStatus.APPROVED;
+    }
+
+
+    private void updateFailureMessages(List<String> failureMessages){
+        if(this.failureMessages == null)
+            this.failureMessages = failureMessages;
+        else this.failureMessages.addAll(failureMessages);
+    }
 }

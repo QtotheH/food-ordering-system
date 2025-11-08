@@ -2,15 +2,17 @@ package com.food.ordering.system.order.service.domain.rest;
 
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderCommand;
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderResponse;
+import com.food.ordering.system.order.service.domain.dto.history.OrderHistoryResponse;
+import com.food.ordering.system.order.service.domain.dto.statistics.StatisticsResponse;
 import com.food.ordering.system.order.service.domain.ports.input.OrderApplicationService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping(value = "/orders", produces = "application/vnd.api.v1+json")
@@ -40,4 +42,37 @@ public class OrderController {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+
+    @GetMapping
+    public ResponseEntity<List<OrderHistoryResponse>> getOrderHistoryByCustomerId(
+            @RequestParam UUID customerId) {
+
+        // Log request
+        log.info("Fetching order history for customer: {}", customerId);
+
+        List<OrderHistoryResponse> historyOrder =
+                orderApplicationService.getOrderHistoryByCustomerId(customerId);
+
+        // Log success
+        log.info("Found {} orders for customer: {}", historyOrder.size(), customerId);
+
+        // Return HTTP 200 OK
+        return ResponseEntity.ok(historyOrder);
+    }
+
+    @GetMapping("/statistics")
+    public ResponseEntity<StatisticsResponse> getOrderStatistics() {
+        // Delegate to use case (Input Port)
+        StatisticsResponse statistics =
+                orderApplicationService.getStatistics();
+
+        // Log success
+        log.info("Statistics fetched successfully: {}", statistics);
+
+        // Return HTTP 200 OK
+        return ResponseEntity.ok(statistics);
+    }
+
+
+
 }

@@ -1,10 +1,9 @@
 package com.food.ordering.system.restaurant.service.dataaccess.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -13,21 +12,21 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "restaurant", schema = "restaurant")
 @Entity
+@Table(name = "restaurant", schema = "restaurant_service")
 public class RestaurantEntity {
-
     @Id
     private UUID id;
-    private String name;
-    private Boolean active;
+
+    // Một nhà hàng có thể có nhiều món (1-n)
+    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ProductEntity> products;
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        RestaurantEntity that = (RestaurantEntity) o;
-        return id.equals(that.id);
+        if (!(o instanceof RestaurantEntity that)) return false;
+        return Objects.equals(id, that.id);
     }
 
     @Override
@@ -35,4 +34,3 @@ public class RestaurantEntity {
         return Objects.hash(id);
     }
 }
-

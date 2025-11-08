@@ -5,11 +5,13 @@ import com.food.ordering.system.entity.CreditHistoryEntity;
 import com.food.ordering.system.mapper.CreditHistoryDataAccessMapper;
 import com.food.ordering.system.ports.output.repository.CreditHistoryRepository;
 import com.food.ordering.system.repository.CreditHistoryJpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Repository
 public class CreditHistoryRepositoryImpl implements CreditHistoryRepository {
 
     private final CreditHistoryJpaRepository creditHistoryJpaRepository;

@@ -4,9 +4,10 @@ import com.food.ordering.system.order.service.domain.dto.Address;
 import com.food.ordering.system.order.service.domain.dto.Item;
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderCommand;
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderResponse;
-import com.food.ordering.system.order.service.domain.dto.history.HistoryOrderResponse;
+import com.food.ordering.system.order.service.domain.dto.history.OrderHistoryResponse;
 import com.food.ordering.system.order.service.domain.dto.rating.RateOrderResponse;
 import com.food.ordering.system.order.service.domain.dto.rating.Rating;
+import com.food.ordering.system.order.service.domain.dto.statistics.StatisticsResponse;
 import com.food.ordering.system.order.service.domain.entity.Order;
 import com.food.ordering.system.order.service.domain.entity.OrderItem;
 import com.food.ordering.system.order.service.domain.valueobject.DeliveryAddress;
@@ -15,6 +16,7 @@ import com.food.ordering.system.valueobject.Money;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -80,8 +82,8 @@ public class OrderDataMapper {
                 .build();
     }
 
-    public HistoryOrderResponse orderToHistoryOrderResponse(Order order){
-        return HistoryOrderResponse.builder()
+    public OrderHistoryResponse orderToHistoryOrderResponse(Order order){
+        return OrderHistoryResponse.builder()
                 .trackingId(order.getTrackingId())
                 .restaurantId(order.getRestaurantId())
                 .price(order.getPrice().getAmount())
@@ -107,11 +109,19 @@ public class OrderDataMapper {
                 .build();
     }
 
-    public RateOrderResponse toRateOrderResponse(Order order, String message){
+    public RateOrderResponse ratingToRateOrderResponse(Order order, String message){
         return RateOrderResponse.builder()
                 .trackingId(order.getTrackingId())
                 .rating(orderRatingToRating(order.getRating()))
                 .message(message)
+                .build();
+    }
+
+    public StatisticsResponse statisticsToStatisticsResponse(long totalOrders, BigDecimal totalRevenue, BigDecimal avgOrderValue){
+        return StatisticsResponse.builder()
+                .totalOrders(totalOrders)
+                .totalRevenue(totalRevenue)
+                .avgOrderValue(avgOrderValue)
                 .build();
     }
 }

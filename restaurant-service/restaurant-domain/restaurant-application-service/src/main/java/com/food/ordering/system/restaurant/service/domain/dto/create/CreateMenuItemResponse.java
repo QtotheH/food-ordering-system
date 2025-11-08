@@ -4,12 +4,13 @@ import lombok.Builder;
 import lombok.Getter;
 
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.UUID;
 
 @Builder
 @Getter
 public class CreateMenuItemResponse {
-    private String name;
-    private BigDecimal price;
-    private int quantity;
+    private final UUID restaurantId;
+    private final List<MenuItem> menuItems;
     private String message;
 }

@@ -5,10 +5,12 @@ import com.food.ordering.system.entity.CreditEntryEntity;
 import com.food.ordering.system.mapper.CreditEntryDataAccessMapper;
 import com.food.ordering.system.ports.output.repository.CreditEntryRepository;
 import com.food.ordering.system.repository.CreditEntryJpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 import java.util.UUID;
 
+@Repository
 public class CreditEntryRepositoryImpl implements CreditEntryRepository {
     private final CreditEntryDataAccessMapper mapper;
     private final CreditEntryJpaRepository creditEntryJpaRepository;

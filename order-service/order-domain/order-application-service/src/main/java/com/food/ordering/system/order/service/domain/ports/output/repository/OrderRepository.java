@@ -14,4 +14,5 @@ public interface OrderRepository {
     BigDecimal calculateTotalRevenue();
     BigDecimal calculateAvgOrderValue();
     Optional<Order> findByTrackingId(UUID trackingId);
+    Optional<Order> findById(UUID orderId);
 }
