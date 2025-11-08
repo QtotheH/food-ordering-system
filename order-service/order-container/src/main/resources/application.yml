@@ -70,8 +70,8 @@ spring:
   datasource:
     # container truy cập qua network nội bộ (service name)
     url: jdbc:postgresql://${ORDER_DB_HOST:postgres-order}:${ORDER_DB_PORT:5433}/${ORDER_DB:order_db}
-    username: ${PG_USER}
-    password: ${PG_PASSWORD}
+    username: ${ORDER_DB_USER}
+    password: ${ORDER_DB_PASS}
     driver-class-name: org.postgresql.Driver
 
   kafka:

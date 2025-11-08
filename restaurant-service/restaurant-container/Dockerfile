@@ -19,15 +19,15 @@ COPY restaurant-service/restaurant-messaging/pom.xml restaurant-service/restaura
 COPY restaurant-service/restaurant-container/pom.xml restaurant-service/restaurant-container/pom.xml
 
 # Tải toàn bộ dependencies về cache (để build sau nhanh hơn)
-RUN --mount=type=cache,target=/root/.m2 \
-    mvn -q -f pom.xml dependency:go-offline -DskipTests
+#RUN --mount=type=cache,target=/root/.m2 \
+#    mvn -q -f restaurant-service/restaurant-container/pom.xml dependency:go-offline -DskipTests
 
 # Copy toàn bộ source code (lúc này Maven đã cache đủ)
 COPY . .
 
 # Build toàn bộ dự án và install module common trước
 RUN --mount=type=cache,target=/root/.m2 \
-    mvn -q -DskipTests -f pom.xml clean install
+    mvn -q -DskipTests -pl restaurant-service/restaurant-container -am -f pom.xml clean package
 
 # ---------- Stage 2: Runtime ----------
 FROM eclipse-temurin:17-jre
