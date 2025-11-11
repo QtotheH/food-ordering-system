@@ -15,7 +15,6 @@ public class PaymentMessagingMapper {
                 .orderId(event.getPayload().getOrderId())
                 .customerId(event.getPayload().getCustomerId())
                 .price(event.getPayload().getPrice())
-                .orderStatus(event.getPayload().getOrderStatus())
                 .build();
     }
 

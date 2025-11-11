@@ -8,6 +8,7 @@ import com.food.ordering.system.order.service.domain.ports.output.publisher.Paym
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
 import com.food.ordering.system.order.service.domain.service.OrderDomainService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class OrderRejectedHandler {
@@ -21,6 +22,7 @@ public class OrderRejectedHandler {
         this.publisher = publisher;
     }
 
+    @Transactional
     public void handleOrderRejected(RestaurantResponse response){
         Order order = repository.findById(response.getOrderId())
                 .orElseThrow(() -> new OrderNotFoundException(

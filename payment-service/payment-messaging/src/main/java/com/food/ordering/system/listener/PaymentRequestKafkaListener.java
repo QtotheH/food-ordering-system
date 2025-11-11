@@ -23,9 +23,9 @@ public class PaymentRequestKafkaListener {
     @KafkaListener(topics = "${spring.kafka.topics.payment-request}", groupId = "payment-service")
     public void consume(PaymentRequestMessage paymentRequestEvent) {
         PaymentRequest paymentRequest = mapper.paymentRequestMessageToPaymentRequest(paymentRequestEvent);
-        if(paymentRequest.getOrderStatus() == OrderStatus.PENDING)
+        if(paymentRequestEvent.getPayload().getOrderStatus() == OrderStatus.PENDING)
             paymentRequestMessageListener.completePayment(paymentRequest);
-        else if(paymentRequest.getOrderStatus() == OrderStatus.CANCELLING)
+        else if(paymentRequestEvent.getPayload().getOrderStatus() == OrderStatus.CANCELLING)
             paymentRequestMessageListener.cancelPayment(paymentRequest);
         log.info(String.format("Received: " + paymentRequestEvent));
     }

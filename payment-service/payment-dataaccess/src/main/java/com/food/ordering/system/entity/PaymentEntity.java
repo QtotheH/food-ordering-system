@@ -3,6 +3,8 @@ package com.food.ordering.system.entity;
 import com.food.ordering.system.valueobject.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.ZonedDateTime;

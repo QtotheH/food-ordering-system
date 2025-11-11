@@ -6,6 +6,7 @@ import com.food.ordering.system.order.service.domain.exception.OrderNotFoundExce
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
 import com.food.ordering.system.order.service.domain.service.OrderDomainService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class OrderApprovedHandler {
@@ -18,6 +19,7 @@ public class OrderApprovedHandler {
         this.repository = repository;
     }
 
+    @Transactional
     public void handleOrderApproved(RestaurantResponse response){
         Order order = repository.findById(response.getOrderId())
                 .orElseThrow(() -> new OrderNotFoundException(

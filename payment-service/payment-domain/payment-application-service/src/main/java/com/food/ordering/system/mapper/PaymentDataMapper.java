@@ -2,6 +2,7 @@ package com.food.ordering.system.mapper;
 
 import com.food.ordering.system.dto.PaymentRequest;
 import com.food.ordering.system.entity.Payment;
+import com.food.ordering.system.valueobject.Money;
 import org.springframework.stereotype.Component;
 
 // DTO <-> Entity
@@ -11,7 +12,7 @@ public class PaymentDataMapper {
         return Payment.builder()
                 .orderId(paymentRequest.getOrderId())
                 .customerId(paymentRequest.getCustomerId())
-                .price(paymentRequest.getPrice())
+                .price(new Money(paymentRequest.getPrice()))
                 .build();
     }
 }

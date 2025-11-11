@@ -4,6 +4,7 @@ import com.food.ordering.system.kafka.message.RestaurantApproveMessage;
 import com.food.ordering.system.mapper.RestaurantMessagingMapper;
 import com.food.ordering.system.restaurant.service.domain.dto.message.OrderApprovalRequest;
 import com.food.ordering.system.restaurant.service.domain.ports.input.listener.RestaurantApproveMessageListener;
+import com.food.ordering.system.valueobject.OrderStatus;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
@@ -23,6 +24,7 @@ public class RestaurantApproveKafkaListener {
     public void consume(RestaurantApproveMessage message) {
         OrderApprovalRequest command = mapper.restaurantApproveMessageToOrderApprovalCommand(message);
         log.info(String.format("Received: " + command));
-        listener.approveOrder(command);
+        if(message.getPayload().getOrderStatus() == OrderStatus.PAID)
+            listener.approveOrder(command);
     }
 }

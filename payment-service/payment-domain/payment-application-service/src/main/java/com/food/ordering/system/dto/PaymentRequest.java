@@ -5,6 +5,7 @@ import com.food.ordering.system.valueobject.OrderStatus;
 import lombok.Builder;
 import lombok.Getter;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Getter
@@ -12,6 +13,5 @@ import java.util.UUID;
 public class PaymentRequest {
     private UUID orderId;
     private UUID customerId;
-    private Money price;
-    private OrderStatus orderStatus;
+    private BigDecimal price;
 }

@@ -1,14 +1,11 @@
 package com.food.ordering.system.order.service.messaging.listener;
 
-import com.food.ordering.system.kafka.message.PaymentResponsePayload;
 import com.food.ordering.system.kafka.message.RestaurantResponseMessage;
 import com.food.ordering.system.kafka.message.RestaurantResponsePayload;
-import com.food.ordering.system.order.service.domain.dto.message.PaymentResponse;
 import com.food.ordering.system.order.service.domain.dto.message.RestaurantResponse;
 import com.food.ordering.system.order.service.domain.ports.input.listener.RestaurantResponseMessageListener;
 import com.food.ordering.system.order.service.messaging.mapper.OrderMessagingMapper;
 import com.food.ordering.system.valueobject.OrderApprovalStatus;
-import com.food.ordering.system.valueobject.PaymentStatus;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;

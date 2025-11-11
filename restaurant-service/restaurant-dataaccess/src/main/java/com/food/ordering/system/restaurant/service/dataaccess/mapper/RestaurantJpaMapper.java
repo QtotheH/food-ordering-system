@@ -15,6 +15,7 @@ public class RestaurantJpaMapper {
     public Restaurant restaurantEntityToRestaurant(RestaurantEntity restaurantEntity){
         return Restaurant.builder()
                 .id(restaurantEntity.getId())
+                .name(restaurantEntity.getName())
                 .products(productEntitiesToProducts(restaurantEntity.getProducts()))
                 .build();
     }
@@ -22,6 +23,7 @@ public class RestaurantJpaMapper {
     public RestaurantEntity restaurantToRestaurantEntity(Restaurant restaurant){
         RestaurantEntity restaurantEntity = RestaurantEntity.builder()
                 .id(restaurant.getId())
+                .name(restaurant.getName())
                 .products(productsToProductEntities(restaurant.getProducts()))
                 .build();
 

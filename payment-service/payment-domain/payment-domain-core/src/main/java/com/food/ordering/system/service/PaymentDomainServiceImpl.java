@@ -1,18 +1,22 @@
 package com.food.ordering.system.service;
 
 import com.food.ordering.system.entity.CreditEntry;
+import com.food.ordering.system.entity.CreditHistory;
 import com.food.ordering.system.entity.Payment;
 import com.food.ordering.system.event.PaymentCancelledEvent;
 import com.food.ordering.system.event.PaymentCompletedEvent;
 import com.food.ordering.system.event.PaymentEvent;
 import com.food.ordering.system.event.PaymentFailedEvent;
+import com.food.ordering.system.exception.PaymentDomainException;
 import com.food.ordering.system.valueobject.PaymentStatus;
+import com.food.ordering.system.valueobject.TransactionType;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,15 +25,11 @@ import java.util.Optional;
 public class PaymentDomainServiceImpl implements PaymentDomainService{
 
     @Override
-    public PaymentEvent validateAndInitiatePayment(Payment payment, Optional<CreditEntry> creditEntry, List<String> failureMessages) {
+    public PaymentEvent validateAndInitiatePayment(Payment payment, Optional<CreditEntry> creditEntry, CreditHistory creditHistory) {
         payment.initiatePayment();
-        // check if creditEntry exists
-        if(creditEntry.isEmpty()){
-            failureMessages.add("Could not find credit entry for customer: " + payment.getCustomerId());
-        } else{
-            payment.validatePayment(failureMessages);
-            validateAndSubtractCreditEntry(payment, creditEntry, failureMessages);
-        }
+        List<String> failureMessages = new ArrayList<>();
+        payment.validatePayment(failureMessages);
+        validateAndSubtractCreditEntry(payment, creditEntry, creditHistory, failureMessages);
 
         // Nếu không xảy ra lỗi nào
         if(failureMessages.isEmpty()) {
@@ -50,39 +50,35 @@ public class PaymentDomainServiceImpl implements PaymentDomainService{
     }
 
     @Override
-    public PaymentEvent validateAndCancelPayment(Payment payment, CreditEntry creditEntry, List<String> failureMessages) {
-        payment.validatePayment(failureMessages);
-
-        // Cộng lại số tiền đã trừ
-        addCreditEntry(payment, creditEntry);
-
-        if(failureMessages.isEmpty()) {
-            log.info("Payment is cancelled for order id {}", payment.getOrderId());
-            return new PaymentCancelledEvent(payment,
-                    ZonedDateTime.now());
-        } else {
-            log.info("Payment cancellation is failed for order id {}",
-                    payment.getOrderId());
-            payment.setPaymentStatus(PaymentStatus.FAILED);
-            return new PaymentFailedEvent(payment,
-                    ZonedDateTime.now(), failureMessages);
-        }
+    public PaymentEvent validateAndCancelPayment(Payment payment, CreditEntry creditEntry, CreditHistory creditHistory) {
+        // check if order is already paid (payment is existed) and payment's price is valid
+        log.info("Payment is cancelled for order id {}", payment.getOrderId());
+        addCreditEntry(payment, creditEntry, creditHistory);
+        payment.setPaymentStatus(PaymentStatus.CANCELLED);
+        return new PaymentCancelledEvent(payment,
+                ZonedDateTime.now());
     }
 
     // Validate: Kiểm tra xem số tiền cần thanh toán có > số dư hiện tại hay không?
-    private void validateAndSubtractCreditEntry(Payment payment, Optional<CreditEntry> creditEntry, List<String> failureMessages) {
-        if(creditEntry.isPresent() &&
-            payment.getPrice().isGreaterThan(creditEntry.get().getTotalCreditAmount())){
+    private void validateAndSubtractCreditEntry(Payment payment, Optional<CreditEntry> creditEntry, CreditHistory creditHistory, List<String> failureMessages) {
+        if(creditEntry.isEmpty()){
+            log.error("Cannot find credit entry with customerId: {}", payment.getCustomerId());
+            failureMessages.add("Cannot find credit entry with customerId: " + payment.getCustomerId());
+        }else if(payment.getPrice().isGreaterThan(creditEntry.get().getTotalCreditAmount())){
             log.error("Customer with id: {} doesn't have enough money in " +
                     "credit for payment", payment.getCustomerId());
             failureMessages.add("Customer with id: " + payment.getCustomerId() + "doesn't have enough money in credit for payment");
-        }else{
+        }
+        if(failureMessages.isEmpty()){
             creditEntry.get().subtractCreditAmount(payment.getPrice());
+            creditHistory.initiateCreditHistory(payment.getCustomerId(), payment.getPrice(), TransactionType.DEBIT);
         }
     }
 
-    private void addCreditEntry(Payment payment, CreditEntry creditEntry) {
+    private void addCreditEntry(Payment payment, CreditEntry creditEntry, CreditHistory creditHistory) {
+        // if payment record and creditEntry are exist
         creditEntry.addCreditAmount(payment.getPrice());
+        creditHistory.initiateCreditHistory(payment.getCustomerId(), payment.getPrice(), TransactionType.CREDIT);
     }
 }
 

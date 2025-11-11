@@ -5,7 +5,6 @@ import com.food.ordering.system.valueobject.OrderStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 import java.util.UUID;
@@ -26,10 +25,6 @@ public class OrderApprovalEntity {
 
     @Column(name = "order_id", nullable = false, unique = true)
     private UUID orderId;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "order_status", nullable = false)
-    private OrderStatus orderStatus;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "approval_status", nullable = false)
