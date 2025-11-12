@@ -8,16 +8,12 @@ import com.food.ordering.system.restaurant.service.domain.event.OrderApprovedEve
 import com.food.ordering.system.restaurant.service.domain.event.OrderRejectedEvent;
 import com.food.ordering.system.restaurant.service.domain.valueobject.OrderItem;
 import com.food.ordering.system.valueobject.OrderApprovalStatus;
-import com.food.ordering.system.valueobject.PaymentStatus;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.ZonedDateTime;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j

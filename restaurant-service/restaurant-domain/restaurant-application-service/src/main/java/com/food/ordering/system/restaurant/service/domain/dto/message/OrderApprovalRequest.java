@@ -13,6 +13,5 @@ import java.util.UUID;
 public class OrderApprovalRequest {
     private UUID restaurantId;
     private UUID orderId;
-    private OrderStatus orderStatus;
     private List<Item> items;
 }

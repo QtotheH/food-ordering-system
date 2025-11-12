@@ -26,6 +26,8 @@ public class KafkaProducerConfig {
         config.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, true);
         config.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
         config.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, JsonSerializer.class.getName());
+        config.put("spring.json.add.type.headers", true);
+
         return new DefaultKafkaProducerFactory<>(config);
     }
 

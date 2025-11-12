@@ -2,18 +2,25 @@ package com.food.ordering.system.entity;
 
 import com.food.ordering.system.valueobject.Money;
 import com.food.ordering.system.valueobject.TransactionType;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.UUID;
 
-@Builder
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class CreditHistory {
     private UUID creditHistoryId;
-    private final UUID customerId;
-    private final Money amount;
-    private final TransactionType transactionType;
+    private UUID customerId;
+    private Money amount;
+    private TransactionType transactionType;
+
+    public void initiateCreditHistory(UUID customerId, Money amount, TransactionType transactionType){
+        creditHistoryId = UUID.randomUUID();
+        this.customerId = customerId;
+        this.amount = amount;
+        this.transactionType = transactionType;
+    }
 }

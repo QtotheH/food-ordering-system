@@ -6,6 +6,7 @@ import com.food.ordering.system.order.service.domain.exception.OrderNotFoundExce
 import com.food.ordering.system.order.service.domain.mapper.OrderDataMapper;
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -21,6 +22,7 @@ public class HistoryOrderHandler {
         this.repository = repository;
     }
 
+    @Transactional
     public List<OrderHistoryResponse> getOrderByCustomerId(UUID customerId){
         List<Order> orders = repository.getOrderByCustomerId(customerId);
         if(orders.isEmpty())

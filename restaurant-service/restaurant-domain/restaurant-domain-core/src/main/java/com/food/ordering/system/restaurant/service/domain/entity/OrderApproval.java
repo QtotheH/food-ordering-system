@@ -2,7 +2,6 @@ package com.food.ordering.system.restaurant.service.domain.entity;
 
 import com.food.ordering.system.valueobject.OrderApprovalStatus;
 import com.food.ordering.system.restaurant.service.domain.valueobject.OrderItem;
-import com.food.ordering.system.valueobject.Money;
 import com.food.ordering.system.valueobject.OrderStatus;
 import lombok.Builder;
 import lombok.Getter;
@@ -22,7 +21,6 @@ public class OrderApproval {
     // immutable
     private final UUID restaurantId;
     private final UUID orderId;
-    private final OrderStatus orderStatus;
 
     // not save in database
     private final List<OrderItem> items;

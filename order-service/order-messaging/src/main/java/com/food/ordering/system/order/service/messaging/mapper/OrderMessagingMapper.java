@@ -20,7 +20,7 @@ public class OrderMessagingMapper {
         PaymentRequestPayload payload = PaymentRequestPayload.builder()
                 .orderId(order.getOrderId())
                 .customerId(order.getCustomerId())
-                .price(order.getPrice())
+                .price(order.getPrice().getAmount())
                 .orderStatus(order.getOrderStatus())
                 .build();
         return new PaymentRequestMessage(payload);

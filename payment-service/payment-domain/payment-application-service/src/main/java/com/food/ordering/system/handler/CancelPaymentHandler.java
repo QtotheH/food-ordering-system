@@ -17,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @Slf4j
@@ -51,26 +53,19 @@ public class CancelPaymentHandler {
                                 payment.getCustomerId())
                 );;
 
-        List<String> failureMessage = new ArrayList<>();
-
+        CreditHistory creditHistory = new CreditHistory();
         PaymentEvent paymentEvent =
                 paymentDomainService.validateAndCancelPayment(payment,
-                        creditEntry, failureMessage);
+                        creditEntry, creditHistory);
 
-        persistDbObjects(payment, failureMessage, creditEntry, TransactionType.CREDIT);
+        persistDbObjects(payment, creditEntry, creditHistory);
 
         return paymentEvent;
     }
 
-    private void persistDbObjects(Payment payment, List<String> failureMessages, CreditEntry creditEntry, TransactionType transactionType) {
+    private void persistDbObjects(Payment payment, CreditEntry creditEntry, CreditHistory creditHistory) {
         paymentRepository.save(payment);
-        if(failureMessages.isEmpty()){
-            creditEntryRepository.save(creditEntry);
-            creditHistoryRepository.save(CreditHistory.builder()
-                    .customerId(payment.getCustomerId())
-                    .amount(payment.getPrice())
-                    .transactionType(transactionType)
-                    .build());
-        }
+        creditEntryRepository.save(creditEntry);
+        creditHistoryRepository.save(creditHistory);
     }
 }

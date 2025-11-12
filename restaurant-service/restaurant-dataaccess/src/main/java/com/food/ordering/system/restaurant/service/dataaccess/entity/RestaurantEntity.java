@@ -18,6 +18,9 @@ public class RestaurantEntity {
     @Id
     private UUID id;
 
+    @Column(nullable = false)
+    private String name;
+
     // Một nhà hàng có thể có nhiều món (1-n)
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ProductEntity> products;

@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 // Nhận PaymentRequest từ input port (impl) -> Map từ PaymentRequest (DTO)
 // sang Payment (enitity) -> Gọi PaymentDomainService để xử lý logic -> Lưu
@@ -47,26 +48,21 @@ public class CompletePaymentHandler {
         // DTO -> Entity
         Payment payment = mapper.paymentRequestToPayment(paymentRequest);
 
-        List<String> failureMessages = new ArrayList<>();
-        Optional<CreditEntry> creditEntry = creditEntryRepository.findByCustomerId(payment.getCustomerId());
-
-        PaymentEvent paymentEvent = paymentDomainService.validateAndInitiatePayment(payment, creditEntry, failureMessages);
+        Optional<CreditEntry> creditEntry = creditEntryRepository.findByCustomerId(paymentRequest.getCustomerId());
+        CreditHistory creditHistory = new CreditHistory();
+        PaymentEvent paymentEvent = paymentDomainService.validateAndInitiatePayment(payment, creditEntry, creditHistory);
 
         // persist to database
-        persistDbObjects(payment, creditEntry, TransactionType.DEBIT, failureMessages);
+        persistDbObjects(payment, creditEntry, creditHistory, paymentEvent.getFailureMessage());
 
         return paymentEvent;
     }
 
-    private void persistDbObjects(Payment payment, Optional<CreditEntry> creditEntry, TransactionType transactionType, List<String> failureMessages) {
+    private void persistDbObjects(Payment payment, Optional<CreditEntry> creditEntry, CreditHistory creditHistory, List<String> failureMessages) {
         paymentRepository.save(payment);
-        if(creditEntry.isPresent() && !failureMessages.isEmpty()) {
+        if(creditEntry.isPresent() && failureMessages.isEmpty()) {
             creditEntryRepository.save(creditEntry.get());
-            creditHistoryRepository.save(CreditHistory.builder()
-                    .customerId(payment.getCustomerId())
-                    .amount(payment.getPrice())
-                    .transactionType(transactionType)
-                    .build());
+            creditHistoryRepository.save(creditHistory);
         }
     }
 

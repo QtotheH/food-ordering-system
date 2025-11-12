@@ -21,7 +21,6 @@ public class RestaurantDataMapper {
         return OrderApproval.builder()
                 .orderId(request.getOrderId())
                 .restaurantId(request.getRestaurantId())
-                .orderStatus(request.getOrderStatus())
                 .items(itemsToOrderItem(request.getItems()))
                 .build();
     }

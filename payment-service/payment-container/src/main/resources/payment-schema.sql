@@ -20,6 +20,9 @@ CREATE TYPE transaction_type AS ENUM (
     'DEBIT'
 );
 
+CREATE CAST (varchar AS payment_status) WITH INOUT AS IMPLICIT;
+CREATE CAST (varchar AS transaction_type) WITH INOUT AS IMPLICIT;
+
 -- ===========================================
 -- Table: credit_entry
 -- ===========================================

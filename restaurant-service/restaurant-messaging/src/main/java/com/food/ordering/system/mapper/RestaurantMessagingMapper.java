@@ -37,7 +37,7 @@ public class RestaurantMessagingMapper {
     public RestaurantResponseMessage orderApprovalEventToRestaurantResponseMessage(OrderApprovalEvent event){
         OrderApproval orderApproval = event.getOrderApproval();
         RestaurantResponsePayload payload = RestaurantResponsePayload.builder()
-                .orderApprovalId(orderApproval.getOrderId())
+                .orderApprovalId(orderApproval.getId())
                 .orderId(orderApproval.getOrderId())
                 .orderApprovalStatus(orderApproval.getOrderApprovalStatus())
                 .failureMessages(event.getFailureMessages())

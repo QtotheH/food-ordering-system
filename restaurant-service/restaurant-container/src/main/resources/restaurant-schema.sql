@@ -8,22 +8,9 @@ CREATE SCHEMA IF NOT EXISTS restaurant_service
     AUTHORIZATION postgres;
 
 -- =====================================================
--- ENUM: order_status
--- =====================================================
-CREATE TYPE order_status AS ENUM(
- 'PENDING',
- 'PAID',
- 'APPROVED',
- 'CANCELLING',
- 'CANCELLED'
-);
-CREATE CAST (varchar AS order_status) WITH INOUT AS IMPLICIT;
-
--- =====================================================
 -- ENUM: order_approval_status
 -- =====================================================
 CREATE TYPE order_approval_status AS ENUM(
- 'PENDING',
  'APPROVED',
  'REJECTED'
 );
@@ -34,6 +21,7 @@ CREATE CAST (varchar AS order_approval_status) WITH INOUT AS IMPLICIT;
 -- =====================================================
 CREATE TABLE IF NOT EXISTS restaurant_service.restaurant (
     id UUID NOT NULL,
+    name VARCHAR(255) NOT NULL,
     CONSTRAINT restaurant_pkey PRIMARY KEY (id)
 );
 
@@ -59,9 +47,7 @@ CREATE TABLE IF NOT EXISTS restaurant_service.order_approval (
     id UUID NOT NULL,
     restaurant_id UUID NOT NULL,
     order_id UUID NOT NULL UNIQUE,
-    order_status order_status NOT NULL,
     approval_status order_approval_status NOT NULL,
-    price NUMERIC(10,2) NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL,
     CONSTRAINT order_approval_pkey PRIMARY KEY (id)
 );

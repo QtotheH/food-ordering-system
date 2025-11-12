@@ -24,7 +24,7 @@ spring:
 
   datasource:
     # PostgreSQL trong Docker (đã map ra host:5433)
-    url: jdbc:postgresql://127.0.0.1:5432/restaurant_db
+    url: jdbc:postgresql://127.0.0.1:5435/restaurant_db
     username: postgres
     password: thaovy03072004.
     driver-class-name: org.postgresql.Driver

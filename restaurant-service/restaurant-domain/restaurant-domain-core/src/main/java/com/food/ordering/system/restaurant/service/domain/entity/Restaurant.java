@@ -15,6 +15,7 @@ public class Restaurant {
     private UUID id;
 
     // immutable
+    private final String name;
     private final List<Product> products;
 
     public void initializeAndValidateProduct(List<Product> products){

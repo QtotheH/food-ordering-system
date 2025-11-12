@@ -9,7 +9,6 @@ public class OrderApprovalJpaMapper {
     public OrderApprovalEntity orderApprovalToOrderApprovalEntity(OrderApproval orderApproval) {
         return OrderApprovalEntity.builder()
                 .restaurantId(orderApproval.getRestaurantId())
-                .orderStatus(orderApproval.getOrderStatus())
                 .orderApprovalStatus(orderApproval.getOrderApprovalStatus())
                 .createdAt(orderApproval.getCreatedAt())
                 .id(orderApproval.getId())
@@ -23,7 +22,6 @@ public class OrderApprovalJpaMapper {
                 .restaurantId(orderApprovalEntity.getRestaurantId())
                 .orderId(orderApprovalEntity.getOrderId())
                 .orderApprovalStatus(orderApprovalEntity.getOrderApprovalStatus())
-                .orderStatus(orderApprovalEntity.getOrderStatus())
                 .createdAt(orderApprovalEntity.getCreatedAt())
                 .build();
     }
