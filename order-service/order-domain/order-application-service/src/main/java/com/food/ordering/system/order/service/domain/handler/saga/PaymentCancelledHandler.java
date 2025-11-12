@@ -1,6 +1,6 @@
-package com.food.ordering.system.order.service.domain.handler;
+package com.food.ordering.system.order.service.domain.handler.saga;
 
-import com.food.ordering.system.order.service.domain.dto.message.RestaurantResponse;
+import com.food.ordering.system.order.service.domain.dto.message.PaymentResponse;
 import com.food.ordering.system.order.service.domain.entity.Order;
 import com.food.ordering.system.order.service.domain.exception.OrderNotFoundException;
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
@@ -9,23 +9,24 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class OrderApprovedHandler {
-    private final OrderDomainService service;
+public class PaymentCancelledHandler {
     private final OrderRepository repository;
+    private final OrderDomainService service;
 
-
-    public OrderApprovedHandler(OrderDomainService service, OrderRepository repository) {
-        this.service = service;
+    public PaymentCancelledHandler(OrderRepository repository, OrderDomainService service) {
         this.repository = repository;
+        this.service = service;
     }
 
     @Transactional
-    public void handleOrderApproved(RestaurantResponse response){
+    public void handleOrderPaymentCancelled(PaymentResponse response){
+        // find order by order id
         Order order = repository.findById(response.getOrderId())
                 .orElseThrow(() -> new OrderNotFoundException(
                         "Order not found for id: " + response.getOrderId()));
 
-        service.completedOrder(order);
+        // domain service: check and update order status, then return OrderPaidEvent
+        service.cancelOrder(order, response.getFailureMessage());
         repository.save(order);
     }
 }

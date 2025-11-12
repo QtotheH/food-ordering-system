@@ -1,4 +1,4 @@
-package com.food.ordering.system.order.service.domain.handler;
+package com.food.ordering.system.order.service.domain.handler.saga;
 
 import com.food.ordering.system.order.service.domain.dto.message.RestaurantResponse;
 import com.food.ordering.system.order.service.domain.entity.Order;
