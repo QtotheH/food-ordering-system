@@ -3,6 +3,8 @@ package com.food.ordering.system.order.service.domain.rest;
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderCommand;
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderResponse;
 import com.food.ordering.system.order.service.domain.dto.history.OrderHistoryResponse;
+import com.food.ordering.system.order.service.domain.dto.rating.RateOrderCommand;
+import com.food.ordering.system.order.service.domain.dto.rating.RateOrderResponse;
 import com.food.ordering.system.order.service.domain.dto.statistics.StatisticsResponse;
 import com.food.ordering.system.order.service.domain.ports.input.OrderApplicationService;
 import jakarta.validation.Valid;
@@ -73,6 +75,19 @@ public class OrderController {
         return ResponseEntity.ok(statistics);
     }
 
-
+    @PostMapping
+    public ResponseEntity<RateOrderResponse> rateOrder(
+            @Valid @RequestBody RateOrderCommand rateOrderCommand) {
+// Log request
+        log.info("Rating order with tracking id: {}",
+                rateOrderCommand.getTrackingId());
+// Delegate to use case (Input Port)
+        RateOrderResponse response =
+                orderApplicationService.rateOrder(rateOrderCommand);
+// Return HTTP 201 Rated
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+    }
 
 }

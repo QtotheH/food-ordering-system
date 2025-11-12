@@ -4,6 +4,7 @@ import com.food.ordering.system.order.service.domain.entity.Order;
 import com.food.ordering.system.order.service.domain.event.OrderCancellingEvent;
 import com.food.ordering.system.order.service.domain.event.OrderCreatedEvent;
 import com.food.ordering.system.order.service.domain.event.OrderPaidEvent;
+import com.food.ordering.system.order.service.domain.valueobject.OrderRating;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +14,11 @@ import java.util.List;
 @Slf4j
 @Service
 public class OrderDomainServiceImpl implements OrderDomainService{
+    @Override
+    public void validateAndInitiateOrderRating(Order order, OrderRating rating){
+        order.validateAndInitializeRating(rating);
+    }
+
     @Override
     public OrderCreatedEvent validateAndInitiateOrder(Order order){
         order.validateAndInitiateOrder();
