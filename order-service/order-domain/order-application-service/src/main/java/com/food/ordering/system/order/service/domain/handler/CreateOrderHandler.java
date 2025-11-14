@@ -5,8 +5,9 @@ import com.food.ordering.system.order.service.domain.dto.create.CreateOrderRespo
 import com.food.ordering.system.order.service.domain.entity.Order;
 import com.food.ordering.system.order.service.domain.event.OrderCreatedEvent;
 import com.food.ordering.system.order.service.domain.mapper.OrderDataMapper;
-import com.food.ordering.system.order.service.domain.ports.output.publisher.PaymentRequestMessagePublisher;
+import com.food.ordering.system.order.service.domain.outbox.model.PaymentEventMessage;
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
+import com.food.ordering.system.order.service.domain.ports.output.repository.PaymentOutboxRepository;
 import com.food.ordering.system.order.service.domain.service.OrderDomainService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,13 +17,13 @@ public class CreateOrderHandler {
     private final OrderDataMapper mapper;
     private final OrderDomainService service;
     private final OrderRepository repository;
-    private final PaymentRequestMessagePublisher publisher;
+    private final PaymentOutboxRepository outboxRepository;
 
-    public CreateOrderHandler(OrderDataMapper mapper, OrderDomainService service, OrderRepository repos, PaymentRequestMessagePublisher publisher) {
+    public CreateOrderHandler(OrderDataMapper mapper, OrderDomainService service, OrderRepository repos, PaymentOutboxRepository outboxRepository) {
         this.mapper = mapper;
         this.service = service;
         this.repository = repos;
-        this.publisher = publisher;
+        this.outboxRepository = outboxRepository;
     }
 
     @Transactional
@@ -32,12 +33,10 @@ public class CreateOrderHandler {
 
         // Business Logic
         OrderCreatedEvent event = service.validateAndInitiateOrder(order);
-
+        PaymentEventMessage message = mapper.orderEventToPaymentEventMessage(event);
         // Save to database
         repository.save(order);
-
-        // Publish message
-        publisher.publish(event);
+        outboxRepository.save(message);
 
         // Return Response DTO
         return mapper.orderToCreateOrderResponse(order, "Create order successfully!");

@@ -1,6 +1,7 @@
 package com.food.ordering.system.order.service.domain.handler;
 
 import com.food.ordering.system.order.service.domain.dto.message.PaymentResponse;
+import com.food.ordering.system.order.service.domain.handler.saga.PaymentCancelledHandler;
 import com.food.ordering.system.order.service.domain.handler.saga.PaymentCompletedHandler;
 import com.food.ordering.system.order.service.domain.handler.saga.PaymentFailedHandler;
 import com.food.ordering.system.order.service.domain.ports.input.listener.PaymentResponseMessageListener;
@@ -10,10 +11,12 @@ import org.springframework.stereotype.Service;
 public class PaymentResponseMessageListenerImpl implements PaymentResponseMessageListener {
     private final PaymentCompletedHandler paymentCompletedHandler;
     private final PaymentFailedHandler paymentFailedHandler;
+    private final PaymentCancelledHandler paymentCancelledHandler;
 
-    public PaymentResponseMessageListenerImpl(PaymentCompletedHandler paymentCompletedHandler, PaymentFailedHandler paymentFailedHandler) {
+    public PaymentResponseMessageListenerImpl(PaymentCompletedHandler paymentCompletedHandler, PaymentFailedHandler paymentFailedHandler, PaymentCancelledHandler paymentCancelledHandler) {
         this.paymentCompletedHandler = paymentCompletedHandler;
         this.paymentFailedHandler = paymentFailedHandler;
+        this.paymentCancelledHandler = paymentCancelledHandler;
     }
 
     @Override
@@ -27,8 +30,8 @@ public class PaymentResponseMessageListenerImpl implements PaymentResponseMessag
     }
 
     @Override
-    public void paymentCancelled(PaymentResponse paymentResponse) {
-
+    public void paymentCancelled(PaymentResponse response) {
+        paymentCancelledHandler.handleOrderPaymentCancelled(response);
     }
 }
 

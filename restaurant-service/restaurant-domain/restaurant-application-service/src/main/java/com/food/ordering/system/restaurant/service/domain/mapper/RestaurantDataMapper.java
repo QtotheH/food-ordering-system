@@ -1,5 +1,7 @@
 package com.food.ordering.system.restaurant.service.domain.mapper;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.food.ordering.system.restaurant.service.domain.dto.create.CreateMenuItemResponse;
 import com.food.ordering.system.restaurant.service.domain.dto.create.MenuItem;
 import com.food.ordering.system.restaurant.service.domain.dto.message.Item;
@@ -7,6 +9,9 @@ import com.food.ordering.system.restaurant.service.domain.dto.message.OrderAppro
 import com.food.ordering.system.restaurant.service.domain.entity.OrderApproval;
 import com.food.ordering.system.restaurant.service.domain.entity.Product;
 import com.food.ordering.system.restaurant.service.domain.entity.Restaurant;
+import com.food.ordering.system.restaurant.service.domain.event.OrderApprovalEvent;
+import com.food.ordering.system.restaurant.service.domain.outbox.model.RestaurantResponseEventMessage;
+import com.food.ordering.system.restaurant.service.domain.outbox.model.RestaurantResponseEventPayload;
 import com.food.ordering.system.restaurant.service.domain.valueobject.OrderItem;
 import com.food.ordering.system.valueobject.Money;
 import org.springframework.stereotype.Component;
@@ -17,6 +22,12 @@ import java.util.stream.Collectors;
 
 @Component
 public class RestaurantDataMapper {
+    private final ObjectMapper objectMapper;
+
+    public RestaurantDataMapper(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
+
     public OrderApproval orderApprovalRequestToOrderApproval(OrderApprovalRequest request){
         return OrderApproval.builder()
                 .orderId(request.getOrderId())
@@ -60,5 +71,28 @@ public class RestaurantDataMapper {
                         .quantity(product.getQuantity())
                         .build()
         ).collect(Collectors.toList());
+    }
+
+    public RestaurantResponseEventMessage orderApprovalEventToRestaurantResponseEventMessage(OrderApprovalEvent event){
+        OrderApproval orderApproval = event.getOrderApproval();
+        RestaurantResponseEventPayload payload = RestaurantResponseEventPayload.builder()
+                .orderApprovalId(orderApproval.getId())
+                .orderApprovalStatus(orderApproval.getOrderApprovalStatus())
+                .orderId(orderApproval.getOrderId())
+                .failureMessages(event.getFailureMessages())
+                .build();
+        return RestaurantResponseEventMessage.builder()
+                .eventId(event.getEventId())
+                .payload(createdRestaurantResponserPayload(payload))
+                .createdAt(event.getCreatedAt())
+                .build();
+    }
+
+    private String createdRestaurantResponserPayload(RestaurantResponseEventPayload payload){
+        try{
+            return objectMapper.writeValueAsString(payload);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

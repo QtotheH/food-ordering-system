@@ -26,52 +26,62 @@ CREATE CAST (varchar AS transaction_type) WITH INOUT AS IMPLICIT;
 -- ===========================================
 -- Table: credit_entry
 -- ===========================================
-CREATE TABLE "payment_service".credit_entry (
-                                                id UUID NOT NULL,
-                                                customer_id UUID NOT NULL,
-                                                total_credit_amount NUMERIC(19,2) NOT NULL CHECK (total_credit_amount >= 0),
-                                                CONSTRAINT credit_entry_pkey PRIMARY KEY (id)
+CREATE TABLE payment_service.credit_entry (
+    id UUID NOT NULL,
+    customer_id UUID NOT NULL,
+    total_credit_amount NUMERIC(19,2) NOT NULL CHECK (total_credit_amount >= 0),
+    CONSTRAINT credit_entry_pkey PRIMARY KEY (id)
 );
 
 -- ===========================================
 -- Table: credit_history
 -- ===========================================
-CREATE TABLE "payment_service".credit_history (
-                                                  id UUID NOT NULL,
-                                                  customer_id UUID NOT NULL,
-                                                  amount NUMERIC(19,2) NOT NULL CHECK (amount >= 0),
-                                                  type transaction_type NOT NULL,
-                                                  CONSTRAINT credit_history_pkey PRIMARY KEY (id)
+CREATE TABLE payment_service.credit_history (
+  id UUID NOT NULL,
+  customer_id UUID NOT NULL,
+  amount NUMERIC(19,2) NOT NULL CHECK (amount >= 0),
+  type transaction_type NOT NULL,
+  CONSTRAINT credit_history_pkey PRIMARY KEY (id)
 );
 
 -- ===========================================
 -- Table: payments
 -- ===========================================
-CREATE TABLE "payment_service".payments (
-                                            id UUID NOT NULL,
-                                            customer_id UUID NOT NULL,
-                                            order_id UUID NOT NULL,
-                                            price NUMERIC(19,2) NOT NULL CHECK (price >= 0),
-                                            status payment_status NOT NULL,
-                                            created_at TIMESTAMP WITH TIME ZONE NOT NULL,
-                                            CONSTRAINT payments_pkey PRIMARY KEY (id)
+CREATE TABLE payment_service.payments (
+    id UUID NOT NULL,
+    customer_id UUID NOT NULL,
+    order_id UUID NOT NULL,
+    price NUMERIC(19,2) NOT NULL CHECK (price >= 0),
+    status payment_status NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    CONSTRAINT payments_pkey PRIMARY KEY (id)
 );
 
+-- Tạo bảng order_outbox
+CREATE TABLE payment_service.order_outbox (
+    event_id UUID PRIMARY KEY,
+    payload TEXT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    processed BOOLEAN NOT NULL
+);
 
 -- ===========================================
 -- Indexes for performance
 -- ===========================================
 CREATE INDEX idx_credit_entry_customer_id
-    ON "payment_service".credit_entry (customer_id);
+    ON payment_service.credit_entry (customer_id);
 
 CREATE INDEX idx_credit_history_customer_id
-    ON "payment_service".credit_history (customer_id);
+    ON payment_service.credit_history (customer_id);
 
 CREATE INDEX idx_payments_customer_id
-    ON "payment_service".payments (customer_id);
+    ON payment_service.payments (customer_id);
 
 CREATE INDEX idx_payments_order_id
-    ON "payment_service".payments (order_id);
+    ON payment_service.payments (order_id);
 
 CREATE INDEX idx_payments_created_at
-    ON "payment_service".payments (created_at);
+    ON payment_service.payments (created_at);
+
+CREATE INDEX IF NOT EXISTS idx_order_outbox_processed_created_at
+    ON payment_service.order_outbox (processed, created_at);

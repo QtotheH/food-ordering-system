@@ -1,31 +1,47 @@
 package com.food.ordering.system.mapper;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.food.ordering.system.dto.PaymentRequest;
-import com.food.ordering.system.entity.Payment;
-import com.food.ordering.system.event.PaymentEvent;
 import com.food.ordering.system.kafka.message.PaymentRequestMessage;
 import com.food.ordering.system.kafka.message.PaymentResponseMessage;
-import com.food.ordering.system.kafka.message.PaymentResponsePayload;
+import com.food.ordering.system.outbox.model.PaymentResponseEventMessage;
+import com.food.ordering.system.outbox.model.PaymentResponseEventPayload;
 import org.springframework.stereotype.Component;
 
 @Component
 public class PaymentMessagingMapper {
+    private final ObjectMapper objectMapper;
+
+    public PaymentMessagingMapper(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
+
     public PaymentRequest paymentRequestMessageToPaymentRequest(PaymentRequestMessage event){
         return PaymentRequest.builder()
-                .orderId(event.getPayload().getOrderId())
-                .customerId(event.getPayload().getCustomerId())
-                .price(event.getPayload().getPrice())
+                .orderId(event.getOrderId())
+                .customerId(event.getCustomerId())
+                .price(event.getPrice())
                 .build();
     }
 
-    public PaymentResponseMessage paymentEventToPaymentResponseMessage(PaymentEvent paymentEvent){
-        Payment payment = paymentEvent.getPayment();
-        PaymentResponsePayload payload = PaymentResponsePayload.builder()
-                .paymentId(payment.getPaymentId())
-                .orderId(payment.getOrderId())
-                .paymentStatus(payment.getPaymentStatus())
-                .failureMessages(paymentEvent.getFailureMessage())
+    public PaymentResponseMessage paymentResponseEventMessageToPaymentResponseMessage(PaymentResponseEventMessage message){
+        PaymentResponseEventPayload payload = toPaymentResponsePayload(message.getPayload());
+        return PaymentResponseMessage.builder()
+                .eventId(message.getEventId())
+                .createdAt(message.getCreatedAt())
+                .paymentId(payload.getPaymentId())
+                .orderId(payload.getOrderId())
+                .paymentStatus(payload.getPaymentStatus())
+                .failureMessages(payload.getFailureMessages())
                 .build();
-        return new PaymentResponseMessage(payload);
+    }
+
+    private PaymentResponseEventPayload toPaymentResponsePayload(String payloadString) {
+        try {
+            return objectMapper.readValue(payloadString, PaymentResponseEventPayload.class);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

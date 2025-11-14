@@ -5,8 +5,8 @@ import com.food.ordering.system.order.service.domain.entity.Order;
 import java.time.ZonedDateTime;
 
 public class OrderCancellingEvent extends OrderEvent{
-    public OrderCancellingEvent(Order order, ZonedDateTime createdAt){
-        super(order, createdAt);
+    public OrderCancellingEvent(Order order){
+        super(order);
     }
 
 }

@@ -1,8 +1,8 @@
 package com.food.ordering.system.order.service.messaging.publisher;
 
-import com.food.ordering.system.kafka.message.BaseMessage;
 import com.food.ordering.system.kafka.message.RestaurantApproveMessage;
 import com.food.ordering.system.order.service.domain.event.OrderPaidEvent;
+import com.food.ordering.system.order.service.domain.outbox.model.RestaurantEventMessage;
 import com.food.ordering.system.order.service.domain.ports.output.publisher.RestaurantApproveMessagePublisher;
 import com.food.ordering.system.order.service.messaging.mapper.OrderMessagingMapper;
 import lombok.extern.slf4j.Slf4j;
@@ -19,15 +19,16 @@ public class RestaurantApproveKafkaPublisherImpl implements RestaurantApproveMes
 
     private final OrderMessagingMapper mapper;
 
-    @Autowired
-    KafkaTemplate<String, BaseMessage> kafkaTemplate;
+    KafkaTemplate<String, Object> kafkaTemplate;
 
-    public RestaurantApproveKafkaPublisherImpl(OrderMessagingMapper mapper) {
+    public RestaurantApproveKafkaPublisherImpl(OrderMessagingMapper mapper,
+                                               KafkaTemplate<String, Object> kafkaTemplate) {
         this.mapper = mapper;
+        this.kafkaTemplate = kafkaTemplate;
     }
 
-    public void publish(OrderPaidEvent event) {
-        RestaurantApproveMessage message = mapper.orderPaidEventToRestaurantApproveMessage(event);
+    public void publish(RestaurantEventMessage eventMessage) {
+        RestaurantApproveMessage message = mapper.restaurantEventMessageToRestaurantApproveMessage(eventMessage);
         var future = kafkaTemplate.send(topicName, message);
         future.whenComplete((sendResult, exception) -> {
             if (exception != null) {

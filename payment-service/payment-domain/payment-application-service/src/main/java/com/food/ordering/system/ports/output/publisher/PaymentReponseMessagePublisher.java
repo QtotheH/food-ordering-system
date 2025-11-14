@@ -1,7 +1,7 @@
 package com.food.ordering.system.ports.output.publisher;
 
-import com.food.ordering.system.event.PaymentEvent;
+import com.food.ordering.system.outbox.model.PaymentResponseEventMessage;
 
 public interface PaymentReponseMessagePublisher {
-    public void publish(PaymentEvent paymentEvent);
+    void publish(PaymentResponseEventMessage eventMessage);
 }

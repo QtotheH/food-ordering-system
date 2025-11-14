@@ -1,16 +1,15 @@
-package com.food.ordering.system.kafka.message;
+package com.food.ordering.system.outbox.model;
 
 import com.food.ordering.system.valueobject.PaymentStatus;
-import lombok.*;
+import lombok.Builder;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.UUID;
 
 @Getter
-@NoArgsConstructor
-@AllArgsConstructor
 @Builder
-public class PaymentResponsePayload {
+public class PaymentResponseEventPayload {
     private UUID paymentId;
     private UUID orderId;
     private PaymentStatus paymentStatus;

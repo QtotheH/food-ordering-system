@@ -1,12 +1,17 @@
 package com.food.ordering.system.order.service.messaging.mapper;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.food.ordering.system.kafka.message.*;
 import com.food.ordering.system.order.service.domain.dto.message.PaymentResponse;
 import com.food.ordering.system.order.service.domain.dto.message.RestaurantResponse;
 import com.food.ordering.system.order.service.domain.entity.Order;
 import com.food.ordering.system.order.service.domain.entity.OrderItem;
-import com.food.ordering.system.order.service.domain.event.OrderEvent;
 import com.food.ordering.system.order.service.domain.event.OrderPaidEvent;
+import com.food.ordering.system.order.service.domain.outbox.model.PaymentEventMessage;
+import com.food.ordering.system.order.service.domain.outbox.model.PaymentEventPayload;
+import com.food.ordering.system.order.service.domain.outbox.model.RestaurantEventMessage;
+import com.food.ordering.system.order.service.domain.outbox.model.RestaurantEventPayload;
 import com.food.ordering.system.valueobject.ItemMessage;
 import org.springframework.stereotype.Component;
 
@@ -15,54 +20,67 @@ import java.util.stream.Collectors;
 
 @Component
 public class OrderMessagingMapper {
-    public PaymentRequestMessage orderEventToPaymentRequestMessage(OrderEvent event){
-        Order order = event.getOrder();
-        PaymentRequestPayload payload = PaymentRequestPayload.builder()
-                .orderId(order.getOrderId())
-                .customerId(order.getCustomerId())
-                .price(order.getPrice().getAmount())
-                .orderStatus(order.getOrderStatus())
+    private final ObjectMapper objectMapper;
+
+    public OrderMessagingMapper(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
+
+    public PaymentRequestMessage paymentEventMessageToPaymentRequestMessage(PaymentEventMessage message){
+        PaymentEventPayload payload = toPaymentPayload(message.getPayload());
+        return PaymentRequestMessage.builder()
+                .eventId(message.getEventId())
+                .createdAt(message.getCreatedAt())
+                .orderId(payload.getOrderId())
+                .price(payload.getPrice())
+                .customerId(payload.getCustomerId())
+                .orderStatus(payload.getOrderStatus())
                 .build();
-        return new PaymentRequestMessage(payload);
     }
 
     // Mapping: kafka message <-> dto message
     public PaymentResponse paymentResponseMessageToPaymentResponse(PaymentResponseMessage message){
-        PaymentResponsePayload payload = message.getPayload();
         return PaymentResponse.builder()
-                .paymentId(payload.getPaymentId())
+                .paymentId(message.getPaymentId())
+                .orderId(message.getOrderId())
+                .failureMessage(message.getFailureMessages())
+                .build();
+    }
+
+    public RestaurantApproveMessage restaurantEventMessageToRestaurantApproveMessage(RestaurantEventMessage message){
+        RestaurantEventPayload payload = toRestaurantPayload(message.getPayload());
+        return RestaurantApproveMessage.builder()
+                .eventId(message.getEventId())
+                .createdAt(message.getCreatedAt())
+                .restaurantId(payload.getRestaurantId())
                 .orderId(payload.getOrderId())
-                .failureMessage(payload.getFailureMessages())
+                .items(payload.getItems())
+                .orderStatus(payload.getOrderStatus())
                 .build();
-    }
-
-    public RestaurantApproveMessage orderPaidEventToRestaurantApproveMessage(OrderPaidEvent event){
-        Order order = event.getOrder();
-        RestaurantApprovePayload payload = RestaurantApprovePayload.builder()
-                .restaurantId(order.getRestaurantId())
-                .orderStatus(order.getOrderStatus())
-                .orderId(order.getOrderId())
-                .items(orderItemsToItemsMessage(order.getItems()))
-                .build();
-        return new RestaurantApproveMessage(payload);
-    }
-
-    private List<ItemMessage> orderItemsToItemsMessage(List<OrderItem> orderItems){
-        return orderItems.stream().map(
-                orderItem -> ItemMessage.builder()
-                        .productId(orderItem.getProductId())
-                        .quantity(orderItem.getQuantity())
-                        .build()
-        ).collect(Collectors.toList());
     }
 
     public RestaurantResponse retaurantResponseMessageToRestaurantResponse(RestaurantResponseMessage message){
-        RestaurantResponsePayload payload = message.getPayload();
         return RestaurantResponse.builder()
-                .orderApprovalId(payload.getOrderApprovalId())
-                .orderApprovalStatus(payload.getOrderApprovalStatus())
-                .orderId(payload.getOrderId())
-                .failureMessages(payload.getFailureMessages())
+                .orderApprovalId(message.getOrderApprovalId())
+                .orderApprovalStatus(message.getOrderApprovalStatus())
+                .orderId(message.getOrderId())
+                .failureMessages(message.getFailureMessages())
                 .build();
+    }
+
+    private PaymentEventPayload toPaymentPayload(String payloadString) {
+        try {
+            return objectMapper.readValue(payloadString, PaymentEventPayload.class);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private RestaurantEventPayload toRestaurantPayload(String payloadString) {
+        try {
+            return objectMapper.readValue(payloadString, RestaurantEventPayload.class);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

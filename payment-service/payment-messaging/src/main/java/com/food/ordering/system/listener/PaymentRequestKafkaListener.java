@@ -21,12 +21,12 @@ public class PaymentRequestKafkaListener {
     }
 
     @KafkaListener(topics = "${spring.kafka.topics.payment-request}", groupId = "payment-service")
-    public void consume(PaymentRequestMessage paymentRequestEvent) {
-        PaymentRequest paymentRequest = mapper.paymentRequestMessageToPaymentRequest(paymentRequestEvent);
-        if(paymentRequestEvent.getPayload().getOrderStatus() == OrderStatus.PENDING)
+    public void consume(PaymentRequestMessage message) {
+        PaymentRequest paymentRequest = mapper.paymentRequestMessageToPaymentRequest(message);
+        if(message.getOrderStatus() == OrderStatus.PENDING)
             paymentRequestMessageListener.completePayment(paymentRequest);
-        else if(paymentRequestEvent.getPayload().getOrderStatus() == OrderStatus.CANCELLING)
+        else if(message.getOrderStatus() == OrderStatus.CANCELLING)
             paymentRequestMessageListener.cancelPayment(paymentRequest);
-        log.info(String.format("Received: " + paymentRequestEvent));
+        log.info(String.format("Received: " + message));
     }
 }

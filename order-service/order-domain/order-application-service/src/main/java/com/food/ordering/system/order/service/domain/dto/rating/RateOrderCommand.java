@@ -11,5 +11,6 @@ import java.util.UUID;
 public class RateOrderCommand {
     @NotNull
     private final UUID trackingId;
+    @NotNull
     private final Rating rating;
 }

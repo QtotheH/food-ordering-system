@@ -1,19 +1,15 @@
-package com.food.ordering.system.kafka.message;
+package com.food.ordering.system.restaurant.service.domain.outbox.model;
 
 import com.food.ordering.system.valueobject.OrderApprovalStatus;
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 
 import java.util.List;
 import java.util.UUID;
 
 @Getter
-@NoArgsConstructor
-@AllArgsConstructor
 @Builder
-public class RestaurantResponsePayload {
+public class RestaurantResponseEventPayload {
     private UUID orderApprovalId;
     private UUID orderId;
     private OrderApprovalStatus orderApprovalStatus;

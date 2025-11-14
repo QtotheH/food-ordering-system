@@ -1,9 +1,8 @@
 package com.food.ordering.system.publisher;
 
-import com.food.ordering.system.event.PaymentEvent;
-import com.food.ordering.system.kafka.message.BaseMessage;
 import com.food.ordering.system.kafka.message.PaymentResponseMessage;
 import com.food.ordering.system.mapper.PaymentMessagingMapper;
+import com.food.ordering.system.outbox.model.PaymentResponseEventMessage;
 import com.food.ordering.system.ports.output.publisher.PaymentReponseMessagePublisher;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,16 +18,17 @@ public class PaymentResponseKafkaPublisherImpl implements PaymentReponseMessageP
 
     private final PaymentMessagingMapper mapper;
 
-    @Autowired
-    KafkaTemplate<String, BaseMessage> kafkaTemplate;
+    KafkaTemplate<String, Object> kafkaTemplate;
 
-    public PaymentResponseKafkaPublisherImpl(PaymentMessagingMapper mapper) {
+    public PaymentResponseKafkaPublisherImpl(PaymentMessagingMapper mapper,
+                                             KafkaTemplate<String, Object> kafkaTemplate) {
         this.mapper = mapper;
+        this.kafkaTemplate = kafkaTemplate;
     }
 
-    public void publish(PaymentEvent paymentEvent) {
+    public void publish(PaymentResponseEventMessage eventMessage) {
         // Map event domain -> event message kafka
-        PaymentResponseMessage message = mapper.paymentEventToPaymentResponseMessage(paymentEvent);
+        PaymentResponseMessage message = mapper.paymentResponseEventMessageToPaymentResponseMessage(eventMessage);
         var future = kafkaTemplate.send(topicName, message);
         future.whenComplete((sendResult, exception) -> {
             if (exception != null) {

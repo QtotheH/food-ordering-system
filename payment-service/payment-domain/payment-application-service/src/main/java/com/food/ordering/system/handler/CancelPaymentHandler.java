@@ -6,37 +6,43 @@ import com.food.ordering.system.entity.CreditHistory;
 import com.food.ordering.system.entity.Payment;
 import com.food.ordering.system.event.PaymentEvent;
 import com.food.ordering.system.exception.PaymentNotFoundException;
+import com.food.ordering.system.mapper.PaymentDataMapper;
+import com.food.ordering.system.outbox.model.PaymentResponseEventMessage;
 import com.food.ordering.system.ports.output.repository.CreditEntryRepository;
 import com.food.ordering.system.ports.output.repository.CreditHistoryRepository;
+import com.food.ordering.system.ports.output.repository.OrderOutboxRepository;
 import com.food.ordering.system.ports.output.repository.PaymentRepository;
 import com.food.ordering.system.service.PaymentDomainService;
-import com.food.ordering.system.valueobject.TransactionType;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
 @Service
 @Slf4j
 public class CancelPaymentHandler {
-    private final PaymentDomainService paymentDomainService;
+    private final PaymentDataMapper mapper;
+    private final PaymentDomainService service;
     private final PaymentRepository paymentRepository;
     private final CreditEntryRepository creditEntryRepository;
     private final CreditHistoryRepository creditHistoryRepository;
+    private final OrderOutboxRepository outboxRepository;
 
-    public CancelPaymentHandler(PaymentDomainService paymentDomainService, PaymentRepository paymentRepository, CreditEntryRepository creditEntryRepository, CreditHistoryRepository creditHistoryRepository) {
-        this.paymentDomainService = paymentDomainService;
+    public CancelPaymentHandler(PaymentDataMapper mapper,
+                                PaymentDomainService service,
+                                PaymentRepository paymentRepository,
+                                CreditEntryRepository creditEntryRepository,
+                                CreditHistoryRepository creditHistoryRepository,
+                                OrderOutboxRepository outboxRepository) {
+        this.mapper = mapper;
+        this.service = service;
         this.paymentRepository = paymentRepository;
         this.creditEntryRepository = creditEntryRepository;
         this.creditHistoryRepository = creditHistoryRepository;
+        this.outboxRepository = outboxRepository;
     }
 
     @Transactional
-    public PaymentEvent cancelPayment(PaymentRequest paymentRequest) {
+    public void cancelPayment(PaymentRequest paymentRequest) {
         log.info("Receive payment rollback event for order id: {}",
                 paymentRequest.getOrderId());
 
@@ -54,13 +60,13 @@ public class CancelPaymentHandler {
                 );;
 
         CreditHistory creditHistory = new CreditHistory();
-        PaymentEvent paymentEvent =
-                paymentDomainService.validateAndCancelPayment(payment,
+        PaymentEvent event =
+                service.validateAndCancelPayment(payment,
                         creditEntry, creditHistory);
+        PaymentResponseEventMessage message = mapper.paymentEventToPaymentResponseEventMessage(event);
 
         persistDbObjects(payment, creditEntry, creditHistory);
-
-        return paymentEvent;
+        outboxRepository.save(message);
     }
 
     private void persistDbObjects(Payment payment, CreditEntry creditEntry, CreditHistory creditHistory) {

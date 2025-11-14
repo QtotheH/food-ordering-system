@@ -1,8 +1,7 @@
 package com.food.ordering.system.order.service.messaging.publisher;
 
-import com.food.ordering.system.kafka.message.BaseMessage;
 import com.food.ordering.system.kafka.message.PaymentRequestMessage;
-import com.food.ordering.system.order.service.domain.event.OrderEvent;
+import com.food.ordering.system.order.service.domain.outbox.model.PaymentEventMessage;
 import com.food.ordering.system.order.service.domain.ports.output.publisher.PaymentRequestMessagePublisher;
 import com.food.ordering.system.order.service.messaging.mapper.OrderMessagingMapper;
 import lombok.extern.slf4j.Slf4j;
@@ -19,16 +18,17 @@ public class PaymentRequestKafkaPublisherImpl implements PaymentRequestMessagePu
 
     private final OrderMessagingMapper mapper;
 
-    @Autowired
-    KafkaTemplate<String, BaseMessage> kafkaTemplate;
+    KafkaTemplate<String, Object> kafkaTemplate;
 
-    public PaymentRequestKafkaPublisherImpl(OrderMessagingMapper mapper) {
+    public PaymentRequestKafkaPublisherImpl(OrderMessagingMapper mapper,
+                                            KafkaTemplate<String, Object> kafkaTemplate) {
         this.mapper = mapper;
+        this.kafkaTemplate = kafkaTemplate;
     }
 
-    public void publish(OrderEvent event) {
-        PaymentRequestMessage message = mapper.orderEventToPaymentRequestMessage(event);
-        var future = kafkaTemplate.send(topicName, message);
+    public void publish(PaymentEventMessage eventMessage) {
+        PaymentRequestMessage kafkaMessage = mapper.paymentEventMessageToPaymentRequestMessage(eventMessage);
+        var future = kafkaTemplate.send(topicName, kafkaMessage);
         future.whenComplete((sendResult, exception) -> {
             if (exception != null) {
                 future.completeExceptionally(exception);
@@ -36,7 +36,7 @@ public class PaymentRequestKafkaPublisherImpl implements PaymentRequestMessagePu
                 future.complete(sendResult);
             }
 
-            log.info(String.format("Payment request send to Kafka topic : %s, Object: ", topicName)+ message);
+            log.info(String.format("Payment request send to Kafka topic : %s, Object: ", topicName)+ eventMessage);
         });
     }
 }

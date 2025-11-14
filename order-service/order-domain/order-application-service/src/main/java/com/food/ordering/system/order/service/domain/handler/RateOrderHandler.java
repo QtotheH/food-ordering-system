@@ -7,6 +7,7 @@ import com.food.ordering.system.order.service.domain.exception.OrderDomainExcept
 import com.food.ordering.system.order.service.domain.exception.OrderNotFoundException;
 import com.food.ordering.system.order.service.domain.mapper.OrderDataMapper;
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
+import com.food.ordering.system.order.service.domain.service.OrderDomainService;
 import com.food.ordering.system.order.service.domain.valueobject.OrderRating;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,10 +16,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class RateOrderHandler {
     private final OrderDataMapper mapper;
     private final OrderRepository repository;
+    private final OrderDomainService service;
 
-    public RateOrderHandler(OrderDataMapper mapper, OrderRepository repository) {
+    public RateOrderHandler(OrderDataMapper mapper, OrderRepository repository, OrderDomainService service) {
         this.mapper = mapper;
         this.repository = repository;
+        this.service = service;
     }
 
     @Transactional
@@ -32,7 +35,7 @@ public class RateOrderHandler {
         // Business Logic
         OrderRating orderRating = mapper.ratingToOrderRating(command.getRating());
 
-        order.validateAndInitializeRating(orderRating);
+        service.validateAndInitiateOrderRating(order, orderRating);
 
         Order orderSaved = repository.save(order);
 

@@ -37,24 +37,24 @@ public class RestaurantController {
                 .body(response);
     }
 
-//    @PutMapping("/menuitem/{id}")
-//    public ResponseEntity<UpdateMenuItemResponse> updateMenuItem(
-//            @PathVariable("id") UUID id,
-//            @Valid @RequestBody UpdateMenuItemCommand updateMenuItemCommand) {
-//
-//        if (id != updateMenuItemCommand.getId()) {
-//            log.error("Mismatch between path ID: {} and body ID: {}", id, updateMenuItemCommand.getId());
-//            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-//        }
-//
-//        log.info("Update menu item with id: {} for restaurant: {}",
-//                updateMenuItemCommand.getId(),
-//                updateMenuItemCommand.getRestaurantId());
-//
-//        UpdateMenuItemResponse response = restaurantApplicationService.updateMenuItem(updateMenuItemCommand);
-//
-//        return ResponseEntity
-//                .status(HttpStatus.OK)
-//                .body(response);
-//    }
+    @PutMapping("/menu_item/{id}")
+    public ResponseEntity<UpdateMenuItemResponse> updateMenuItem(
+            @PathVariable("id") UUID id,
+            @Valid @RequestBody UpdateMenuItemCommand updateMenuItemCommand) {
+
+        if (id != updateMenuItemCommand.getId()) {
+            log.error("Mismatch between path ID: {} and body ID: {}", id, updateMenuItemCommand.getId());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+
+        log.info("Update menu item with id: {} for restaurant: {}",
+                updateMenuItemCommand.getId(),
+                updateMenuItemCommand.getRestaurantId());
+
+        UpdateMenuItemResponse response = restaurantApplicationService.updateMenuItem(updateMenuItemCommand);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(response);
+    }
 }
