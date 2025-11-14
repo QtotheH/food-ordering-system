@@ -52,6 +52,14 @@ CREATE TABLE IF NOT EXISTS restaurant_service.order_approval (
     CONSTRAINT order_approval_pkey PRIMARY KEY (id)
 );
 
+-- Tạo bảng order_outbox
+CREATE TABLE restaurant_service.order_outbox (
+    event_id UUID PRIMARY KEY,
+    payload TEXT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    processed BOOLEAN NOT NULL
+);
+
 -- =====================================================
 -- INDEXES for performance
 -- =====================================================
@@ -63,3 +71,6 @@ CREATE INDEX IF NOT EXISTS idx_order_approval_order_id
 
 CREATE INDEX IF NOT EXISTS idx_product_restaurant_id
     ON restaurant_service.product (restaurant_id);
+
+CREATE INDEX IF NOT EXISTS idx_order_outbox_processed_created_at
+    ON restaurant_service.order_outbox (processed, created_at);

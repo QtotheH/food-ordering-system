@@ -1,9 +1,9 @@
 package com.food.ordering.system.publisher;
 
-import com.food.ordering.system.kafka.message.BaseMessage;
 import com.food.ordering.system.kafka.message.RestaurantResponseMessage;
 import com.food.ordering.system.mapper.RestaurantMessagingMapper;
 import com.food.ordering.system.restaurant.service.domain.event.OrderApprovalEvent;
+import com.food.ordering.system.restaurant.service.domain.outbox.model.RestaurantResponseEventMessage;
 import com.food.ordering.system.restaurant.service.domain.ports.output.publisher.RestaurantResponseMessagePublisher;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,16 +19,17 @@ public class RestaurantResponseKafkaPublisher implements RestaurantResponseMessa
 
     private final RestaurantMessagingMapper mapper;
 
-    @Autowired
-    KafkaTemplate<String, BaseMessage> kafkaTemplate;
+    KafkaTemplate<String, Object> kafkaTemplate;
 
-    public RestaurantResponseKafkaPublisher(RestaurantMessagingMapper mapper) {
+    public RestaurantResponseKafkaPublisher(RestaurantMessagingMapper mapper,
+                                            KafkaTemplate<String, Object> kafkaTemplate) {
         this.mapper = mapper;
+        this.kafkaTemplate = kafkaTemplate;
     }
 
-    public void publish(OrderApprovalEvent event) {
+    public void publish(RestaurantResponseEventMessage eventMessage) {
         // Map event domain -> event message kafka
-        RestaurantResponseMessage message = mapper.orderApprovalEventToRestaurantResponseMessage(event);
+        RestaurantResponseMessage message = mapper.restaurantResponseEventMessageToRestaurantResponseMessage(eventMessage);
         var future = kafkaTemplate.send(topicName, message);
         future.whenComplete((sendResult, exception) -> {
             if (exception != null) {

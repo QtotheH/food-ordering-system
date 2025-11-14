@@ -1,7 +1,6 @@
 package com.food.ordering.system.order.service.messaging.listener;
 
 import com.food.ordering.system.kafka.message.RestaurantResponseMessage;
-import com.food.ordering.system.kafka.message.RestaurantResponsePayload;
 import com.food.ordering.system.order.service.domain.dto.message.RestaurantResponse;
 import com.food.ordering.system.order.service.domain.ports.input.listener.RestaurantResponseMessageListener;
 import com.food.ordering.system.order.service.messaging.mapper.OrderMessagingMapper;
@@ -23,11 +22,10 @@ public class RestaurantResponseKafkaListener {
 
     @KafkaListener(topics = "${spring.kafka.topics.restaurant-response}", groupId = "order-service")
     public void consume(RestaurantResponseMessage message) {
-        RestaurantResponsePayload payload = message.getPayload();
         RestaurantResponse response = mapper.retaurantResponseMessageToRestaurantResponse(message);
         log.info(String.format("Received: " + response));
 
-        if(payload.getOrderApprovalStatus() == OrderApprovalStatus.APPROVED)
+        if(message.getOrderApprovalStatus() == OrderApprovalStatus.APPROVED)
             listener.orderApproved(response);
         else listener.orderRejected(response);
     }

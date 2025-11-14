@@ -24,7 +24,7 @@ public class RestaurantApproveKafkaListener {
     public void consume(RestaurantApproveMessage message) {
         OrderApprovalRequest command = mapper.restaurantApproveMessageToOrderApprovalCommand(message);
         log.info(String.format("Received: " + command));
-        if(message.getPayload().getOrderStatus() == OrderStatus.PAID)
+        if(message.getOrderStatus() == OrderStatus.PAID)
             listener.approveOrder(command);
     }
 }

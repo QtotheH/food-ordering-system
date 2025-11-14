@@ -75,7 +75,7 @@ public class OrderController {
         return ResponseEntity.ok(statistics);
     }
 
-    @PostMapping
+    @PostMapping("/rate")
     public ResponseEntity<RateOrderResponse> rateOrder(
             @Valid @RequestBody RateOrderCommand rateOrderCommand) {
 // Log request

@@ -22,13 +22,13 @@ public class OrderDomainServiceImpl implements OrderDomainService{
     @Override
     public OrderCreatedEvent validateAndInitiateOrder(Order order){
         order.validateAndInitiateOrder();
-        return new OrderCreatedEvent(order, ZonedDateTime.now());
+        return new OrderCreatedEvent(order);
     }
 
     @Override
     public OrderPaidEvent payOrder(Order order){
         order.pay();
-        return new OrderPaidEvent(order, ZonedDateTime.now());
+        return new OrderPaidEvent(order);
     }
 
     @Override
@@ -44,6 +44,6 @@ public class OrderDomainServiceImpl implements OrderDomainService{
     @Override
     public OrderCancellingEvent initCancelOrder(Order order, List<String> failureMessages) {
         order.initCancel(failureMessages);
-        return new OrderCancellingEvent(order, ZonedDateTime.now());
+        return new OrderCancellingEvent(order);
     }
 }

@@ -1,5 +1,7 @@
 package com.food.ordering.system.order.service.domain.mapper;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.food.ordering.system.order.service.domain.dto.Address;
 import com.food.ordering.system.order.service.domain.dto.Item;
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderCommand;
@@ -10,8 +12,15 @@ import com.food.ordering.system.order.service.domain.dto.rating.Rating;
 import com.food.ordering.system.order.service.domain.dto.statistics.StatisticsResponse;
 import com.food.ordering.system.order.service.domain.entity.Order;
 import com.food.ordering.system.order.service.domain.entity.OrderItem;
+import com.food.ordering.system.order.service.domain.event.OrderEvent;
+import com.food.ordering.system.order.service.domain.event.OrderPaidEvent;
+import com.food.ordering.system.order.service.domain.outbox.model.PaymentEventMessage;
+import com.food.ordering.system.order.service.domain.outbox.model.PaymentEventPayload;
+import com.food.ordering.system.order.service.domain.outbox.model.RestaurantEventMessage;
+import com.food.ordering.system.order.service.domain.outbox.model.RestaurantEventPayload;
 import com.food.ordering.system.order.service.domain.valueobject.DeliveryAddress;
 import com.food.ordering.system.order.service.domain.valueobject.OrderRating;
+import com.food.ordering.system.valueobject.ItemMessage;
 import com.food.ordering.system.valueobject.Money;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
@@ -23,6 +32,12 @@ import java.util.stream.Collectors;
 @Service
 // Mapping: DTO <-> Domain Entity
 public class OrderDataMapper {
+    private final ObjectMapper objectMapper;
+
+    public OrderDataMapper(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
+
     public Order createOrderCommandToOrder(CreateOrderCommand command) {
         return Order.builder()
                 .customerId(command.getCustomerId())
@@ -123,6 +138,61 @@ public class OrderDataMapper {
                 .totalRevenue(totalRevenue)
                 .avgOrderValue(avgOrderValue)
                 .build();
+    }
+
+    public PaymentEventMessage orderEventToPaymentEventMessage(OrderEvent event){
+        Order order = event.getOrder();
+        PaymentEventPayload payload = PaymentEventPayload.builder()
+                .orderId(order.getOrderId())
+                .customerId(order.getCustomerId())
+                .orderStatus(order.getOrderStatus())
+                .price(order.getPrice().getAmount())
+                .build();
+        return PaymentEventMessage.builder()
+                .eventId(event.getEventId())
+                .payload(createdPaymentPayload(payload))
+                .createdAt(event.getCreatedAt())
+                .build();
+    }
+
+    public RestaurantEventMessage orderEventToRestaurantEventMessage(OrderPaidEvent event){
+        Order order = event.getOrder();
+        RestaurantEventPayload payload = RestaurantEventPayload.builder()
+                .restaurantId(order.getRestaurantId())
+                .orderId(order.getOrderId())
+                .orderStatus(order.getOrderStatus())
+                .items(orderItemsToItemMessages(order.getItems()))
+                .build();
+        return RestaurantEventMessage.builder()
+                .eventId(event.getEventId())
+                .payload(createdRestaurantPayload(payload))
+                .createdAt(event.getCreatedAt())
+                .build();
+    }
+
+    private List<ItemMessage> orderItemsToItemMessages(List<OrderItem> orderItems){
+        return orderItems.stream().map(
+                orderItem -> ItemMessage.builder()
+                        .productId(orderItem.getProductId())
+                        .quantity(orderItem.getQuantity())
+                        .build())
+                .collect(Collectors.toList());
+    }
+
+    private String createdPaymentPayload(PaymentEventPayload payload){
+        try{
+            return objectMapper.writeValueAsString(payload);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private String createdRestaurantPayload(RestaurantEventPayload payload){
+        try{
+            return objectMapper.writeValueAsString(payload);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
 

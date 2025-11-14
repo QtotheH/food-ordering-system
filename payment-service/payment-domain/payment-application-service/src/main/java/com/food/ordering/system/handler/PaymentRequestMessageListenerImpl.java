@@ -9,25 +9,21 @@ import org.springframework.stereotype.Service;
 @Service
 public class PaymentRequestMessageListenerImpl implements PaymentRequestMessageListener {
     private final CompletePaymentHandler completePaymentHandler;
-    private final PaymentReponseMessagePublisher publisher;
     private final CancelPaymentHandler cancelPaymentHandler;
 
-    public PaymentRequestMessageListenerImpl(CompletePaymentHandler completePaymentHandler, PaymentReponseMessagePublisher publisher, CancelPaymentHandler cancelPaymentHandler) {
+    public PaymentRequestMessageListenerImpl(CompletePaymentHandler completePaymentHandler, CancelPaymentHandler cancelPaymentHandler) {
         this.completePaymentHandler = completePaymentHandler;
-        this.publisher = publisher;
         this.cancelPaymentHandler = cancelPaymentHandler;
     }
 
     @Override
     public void completePayment(PaymentRequest paymentRequest) {
-        PaymentEvent paymentEvent = completePaymentHandler.completePayment(paymentRequest);
-        publisher.publish(paymentEvent);
+        completePaymentHandler.completePayment(paymentRequest);
     }
 
     @Override
     public void cancelPayment(PaymentRequest paymentRequest) {
-        PaymentEvent paymentEvent = cancelPaymentHandler.cancelPayment(paymentRequest);
-        publisher.publish(paymentEvent);
+        cancelPaymentHandler.cancelPayment(paymentRequest);
     }
 }
 
