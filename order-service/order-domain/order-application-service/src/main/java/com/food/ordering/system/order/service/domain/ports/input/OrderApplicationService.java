@@ -19,10 +19,5 @@ public interface OrderApplicationService {
     StatisticsResponse getStatistics();
     // UseCase: Rate order
     RateOrderResponse rateOrder(RateOrderCommand command);
-
-//    //UseCase:Trackorder
-//    TrackOrderResponsetrackOrder(TrackOrderQueryquery);
-//    //UseCase:Cancelorder
-//    CancelOrderResponsecancelOrder(CancelOrderCommandcommand);
 }
 

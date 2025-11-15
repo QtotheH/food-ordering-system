@@ -22,7 +22,7 @@ public interface OrderJpaRepository extends JpaRepository<OrderEntity, UUID> {
     @Query("SELECT SUM(o.price) FROM OrderEntity o WHERE o.orderStatus='APPROVED'")
     BigDecimal calculateTotalRevenue();
 
-    @Query("SELECT AVG(price) FROM OrderEntity")
+    @Query("SELECT AVG(o.price) FROM OrderEntity o WHERE o.orderStatus='APPROVED'")
     BigDecimal calculateAvgOrderValue();
 
     @Modifying

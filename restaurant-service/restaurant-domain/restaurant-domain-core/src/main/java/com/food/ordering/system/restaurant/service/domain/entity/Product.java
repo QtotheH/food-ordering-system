@@ -30,7 +30,7 @@ public class Product {
         this.price = price;
     }
 
-    public boolean isNameValid() { return name.isBlank(); }
+    public boolean isNameValid() { return !name.isBlank(); }
 
     public boolean isQuantityValid(){
         return quantity > 0;
