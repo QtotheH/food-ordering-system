@@ -4,6 +4,7 @@ import com.food.ordering.system.restaurant.service.domain.dto.create.CreateMenuI
 import com.food.ordering.system.restaurant.service.domain.dto.create.CreateMenuItemResponse;
 import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemCommand;
 import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemResponse;
+import com.food.ordering.system.restaurant.service.domain.exception.RestaurantDomainException;
 import com.food.ordering.system.restaurant.service.domain.ports.input.RestaurantApplicationService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -42,9 +43,9 @@ public class RestaurantController {
             @PathVariable("id") UUID id,
             @Valid @RequestBody UpdateMenuItemCommand updateMenuItemCommand) {
 
-        if (id != updateMenuItemCommand.getId()) {
+        if (!id.equals(updateMenuItemCommand.getId())) {
             log.error("Mismatch between path ID: {} and body ID: {}", id, updateMenuItemCommand.getId());
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+            throw new RestaurantDomainException("Mismatch between path ID: "+ id +" and body ID: "+ updateMenuItemCommand.getId());
         }
 
         log.info("Update menu item with id: {} for restaurant: {}",

@@ -62,6 +62,7 @@ public class RestaurantDataMapper {
         return CreateMenuItemResponse.builder()
                 .restaurantId(restaurant.getId())
                 .menuItems(productsToMenuItems(restaurant.getProducts()))
+                .message(message)
                 .build();
     }
 

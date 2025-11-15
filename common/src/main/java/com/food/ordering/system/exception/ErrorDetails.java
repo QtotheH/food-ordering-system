@@ -1,10 +1,11 @@
 package com.food.ordering.system.exception;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
+import lombok.Data;
 
 import java.time.ZonedDateTime;
 
+@Data
 @AllArgsConstructor
 public class ErrorDetails {
     private ZonedDateTime timestamp;

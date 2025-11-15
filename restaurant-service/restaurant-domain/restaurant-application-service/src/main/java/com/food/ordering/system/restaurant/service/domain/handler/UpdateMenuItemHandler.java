@@ -8,6 +8,7 @@ import com.food.ordering.system.restaurant.service.domain.exception.RestaurantNo
 import com.food.ordering.system.restaurant.service.domain.mapper.RestaurantDataMapper;
 import com.food.ordering.system.restaurant.service.domain.ports.output.repository.RestaurantRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UpdateMenuItemHandler {
@@ -19,6 +20,7 @@ public class UpdateMenuItemHandler {
         this.repository = repository;
     }
 
+    @Transactional
     public UpdateMenuItemResponse updateMenuItem(UpdateMenuItemCommand command) {
         Restaurant restaurant = repository.findRestaurantById(command.getRestaurantId())
                 .orElseThrow(
