@@ -6,7 +6,6 @@ import com.food.ordering.system.order.service.domain.event.OrderCancellingEvent;
 import com.food.ordering.system.order.service.domain.exception.OrderNotFoundException;
 import com.food.ordering.system.order.service.domain.mapper.OrderDataMapper;
 import com.food.ordering.system.order.service.domain.outbox.model.PaymentEventMessage;
-import com.food.ordering.system.order.service.domain.ports.output.publisher.PaymentRequestMessagePublisher;
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
 import com.food.ordering.system.order.service.domain.ports.output.repository.PaymentOutboxRepository;
 import com.food.ordering.system.order.service.domain.service.OrderDomainService;

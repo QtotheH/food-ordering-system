@@ -6,6 +6,8 @@ import com.food.ordering.system.restaurant.service.domain.dto.create.CreateMenuI
 import com.food.ordering.system.restaurant.service.domain.dto.create.MenuItem;
 import com.food.ordering.system.restaurant.service.domain.dto.message.Item;
 import com.food.ordering.system.restaurant.service.domain.dto.message.OrderApprovalRequest;
+import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemCommand;
+import com.food.ordering.system.restaurant.service.domain.dto.update.UpdateMenuItemResponse;
 import com.food.ordering.system.restaurant.service.domain.entity.OrderApproval;
 import com.food.ordering.system.restaurant.service.domain.entity.Product;
 import com.food.ordering.system.restaurant.service.domain.entity.Restaurant;
@@ -94,5 +96,24 @@ public class RestaurantDataMapper {
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public Product updateMenuItemCommandToProduct(UpdateMenuItemCommand command){
+        return Product.builder()
+                .restaurantId(command.getRestaurantId())
+                .id(command.getId())
+                .name(command.getName())
+                .price(new Money(command.getPrice()))
+                .quantity(command.getQuantity())
+                .build();
+    }
+
+    public UpdateMenuItemResponse menuItemToUpdateMenuItemResponse(Product product, String message){
+        return UpdateMenuItemResponse.builder()
+                .name(product.getName())
+                .price(product.getPrice().getAmount())
+                .quantity(product.getQuantity())
+                .message(message)
+                .build();
     }
 }
