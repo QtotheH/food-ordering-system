@@ -2,6 +2,7 @@ package com.food.ordering.system.restaurant.service.domain.entity;
 
 
 import com.food.ordering.system.restaurant.service.domain.exception.RestaurantDomainException;
+import com.food.ordering.system.restaurant.service.domain.exception.RestaurantNotFoundException;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -21,12 +22,37 @@ public class Restaurant {
     public void initializeAndValidateProduct(List<Product> products){
         for(Product product : products) {
             product.initializeProduct();
-            // quantity is valid
-            if(!product.isQuantityValid())
-                throw new RestaurantDomainException("Quantity is invalid");
-            // price is valid
-            if(!product.isPriceValid())
-                throw new RestaurantDomainException("Product price is invalid");
+            validateProduct(product);
         }
+    }
+
+    public void updateMenuItem(Product product){
+        // find product update in productList
+        Product targetProduct = products.stream()
+                .filter(item -> item.getId().equals(product.getId()))
+                .findAny()
+                .orElseThrow(
+                        () -> new RestaurantNotFoundException("Cannot find product with id : "+ product.getId())
+                );
+        targetProduct.updateProduct(
+                product.getName(),
+                product.getQuantity(),
+                product.getPrice()
+        );
+
+        // validate product
+        validateProduct(targetProduct);
+    }
+
+    private void validateProduct(Product product){
+        // name is valid
+        if(!product.isNameValid())
+            throw new RestaurantDomainException("Name must not be empty");
+        // quantity is valid
+        if(!product.isQuantityValid())
+            throw new RestaurantDomainException("Quantity must be greater than 0");
+        // price is valid
+        if(!product.isPriceValid())
+            throw new RestaurantDomainException("Product price must be greater than 0");
     }
 }

@@ -15,14 +15,22 @@ public class Product {
     private Money price;
     @Setter
     private int quantity;
+    private String name;
 
     // immutual
-    private final String name;
     private final UUID restaurantId;
 
     public void initializeProduct(){
         id = UUID.randomUUID();
     }
+
+    public void updateProduct(String name, int quantity, Money price){
+        this.name = name;
+        this.quantity = quantity;
+        this.price = price;
+    }
+
+    public boolean isNameValid() { return name.isBlank(); }
 
     public boolean isQuantityValid(){
         return quantity > 0;

@@ -3,7 +3,6 @@ package com.food.ordering.system.order.service.domain.handler;
 import com.food.ordering.system.order.service.domain.dto.rating.RateOrderCommand;
 import com.food.ordering.system.order.service.domain.dto.rating.RateOrderResponse;
 import com.food.ordering.system.order.service.domain.entity.Order;
-import com.food.ordering.system.order.service.domain.exception.OrderDomainException;
 import com.food.ordering.system.order.service.domain.exception.OrderNotFoundException;
 import com.food.ordering.system.order.service.domain.mapper.OrderDataMapper;
 import com.food.ordering.system.order.service.domain.ports.output.repository.OrderRepository;
