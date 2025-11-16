@@ -19,7 +19,7 @@ spring:
 
   datasource:
     # container truy cập qua network nội bộ (service name)
-    url: jdbc:postgresql://${PAYMENT_DB_HOST:postgres-payment}:${PAYMENT_DB_PORT:5434}/${PAYMENT_DB:payment_db}
+    url: jdbc:postgresql://${PAYMENT_DB_HOST}:${PAYMENT_DB_PORT}/${PAYMENT_DB_NAME}
     username: ${PAYMENT_DB_USER}
     password: ${PAYMENT_DB_PASS}
     driver-class-name: org.postgresql.Driver

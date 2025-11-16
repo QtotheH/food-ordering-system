@@ -19,7 +19,7 @@ spring:
 
   datasource:
     # container truy cập qua network nội bộ (service name)
-    url: jdbc:postgresql://${RESTAURANT_DB_HOST:postgres-restaurant}:${RESTAURANT_DB_PORT:5435}/${RESTAURANT_DB:restaurant_db}
+    url: jdbc:postgresql://${RESTAURANT_DB_HOST}:${RESTAURANT_DB_PORT}/${RESTAURANT_DB_NAME}
     username: ${RESTAURANT_DB_USER}
     password: ${RESTAURANT_DB_PASS}
     driver-class-name: org.postgresql.Driver
