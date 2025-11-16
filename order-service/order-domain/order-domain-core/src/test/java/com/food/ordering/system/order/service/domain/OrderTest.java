@@ -530,4 +530,162 @@ public class OrderTest {
 
         assertEquals("Order is not in correct state for cancel operation!", exception.getMessage());
     }
+
+    // Test case 19: Đánh dấu trạng thái đơn hàng = CANCELLED thành công khi order status = PENDING
+    @Test
+    @DisplayName("cancelOrder - Success: when orderStatus is PENDING")
+    public void cancelOrder_WhenOrderStatusIsPending_Success() {
+        Order order = createOrderWithStatus(OrderStatus.PENDING);
+        List<String> failureMessages = List.of("Cancelling order");
+
+        order.cancelOrder(failureMessages);
+
+        assertEquals(OrderStatus.CANCELLED, order.getOrderStatus());
+    }
+
+    // Test case 20: Đánh dấu trạng thái đơn hàng = CANCELLED thành công khi order status = CANCELLING
+    @Test
+    @DisplayName("cancelOrder - Success: when orderStatus is CANCELLING")
+    public void cancelOrder_WhenOrderStatusIsCancelling_Success() {
+        Order order = createOrderWithStatus(OrderStatus.CANCELLING);
+        List<String> failureMessages = List.of("Cancelling order");
+
+        order.cancelOrder(failureMessages);
+
+        assertEquals(OrderStatus.CANCELLED, order.getOrderStatus());
+    }
+
+    // Test case 21: Đánh dấu trạng thái đơn hàng = CANCELLED thất bại khi order status = PAID
+    @Test
+    @DisplayName("cancelOrder - Throw Exception when trying to cancel order with orderStatus is PAID")
+    public void cancelOrder_WhenOrderStatusIsPaid() {
+        Order order = createOrderWithStatus(OrderStatus.PAID);
+        List<String> failureMessages = List.of("Cancelling order");
+
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.cancelOrder(failureMessages) ,
+                "Should throw OrderDomainException when trying to cancel order with orderStatus is PAID"
+
+        );
+
+        assertEquals("Order is not in correct state for cancel operation!", exception.getMessage());
+    }
+
+    // Test case 22: Đánh dấu trạng thái đơn hàng = CANCELLED thất bại khi order status = APPROVED
+    @Test
+    @DisplayName("cancelOrder - Throw Exception when trying to cancel order with orderStatus is APPROVED")
+    public void cancelOrder_WhenOrderStatusIsApproved() {
+        Order order = createOrderWithStatus(OrderStatus.APPROVED);
+        List<String> failureMessages = List.of("Cancelling order");
+
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.cancelOrder(failureMessages) ,
+                "Should throw OrderDomainException when trying to cancel order with orderStatus is APPROVED"
+
+        );
+
+        assertEquals("Order is not in correct state for cancel operation!", exception.getMessage());
+    }
+
+    // Test case 23: Đánh dấu trạng thái đơn hàng = CANCELLED thất bại khi order status = CANCELLED
+    @Test
+    @DisplayName("cancelOrder - Throw Exception when trying to cancel order with orderStatus is CANCELLED")
+    public void cancelOrder_WhenOrderStatusIsCancelled() {
+        Order order = createOrderWithStatus(OrderStatus.CANCELLED);
+        List<String> failureMessages = List.of("Cancelling order");
+
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.cancelOrder(failureMessages) ,
+                "Should throw OrderDomainException when trying to cancel order with orderStatus is CANCELLED"
+
+        );
+
+        assertEquals("Order is not in correct state for cancel operation!", exception.getMessage());
+    }
+
+    // Test case 24: Đánh dấu trạng thái đơn hàng = APPROVED thành công khi order status = PAID
+    @Test
+    @DisplayName("completedOrder - Success: when orderStatus is PAID")
+    public void completedOrder_WhenOrderStatusIsPaid_Success() {
+        Order order = createOrderWithStatus(OrderStatus.PAID);
+
+        order.completedOrder();
+
+        assertEquals(OrderStatus.APPROVED, order.getOrderStatus());
+    }
+
+    // Test case 25: Đánh dấu trạng thái đơn hàng = APPROVED thất bại khi order status = PENDING
+    @Test
+    @DisplayName("completedOrder - Throw Exception when trying to complete order with orderStatus is PENDING")
+    public void completedOrder_WhenOrderStatusIsPending() {
+        Order order = createOrderWithStatus(OrderStatus.PENDING);
+
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.completedOrder() ,
+                "Should throw OrderDomainException when trying to complete order with orderStatus is PENDING"
+
+        );
+
+        assertEquals("Order is not in correct state for complete operation!", exception.getMessage());
+    }
+
+    // Test case 26: Đánh dấu trạng thái đơn hàng = APPROVED thất bại khi order status = CANCELLING
+    @Test
+    @DisplayName("completedOrder - Throw Exception when trying to complete order with orderStatus is CANCELLING")
+    public void completedOrder_WhenOrderStatusIsCancelling() {
+        Order order = createOrderWithStatus(OrderStatus.CANCELLING);
+
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.completedOrder() ,
+                "Should throw OrderDomainException when trying to complete order with orderStatus is CANCELLING"
+
+        );
+
+        assertEquals("Order is not in correct state for complete operation!", exception.getMessage());
+    }
+
+    // Test case 27: Đánh dấu trạng thái đơn hàng = APPROVED thất bại khi order status = CANCELLED
+    @Test
+    @DisplayName("completedOrder - Throw Exception when trying to complete order with orderStatus is CANCELLED")
+    public void completedOrder_WhenOrderStatusIsCancelled() {
+        Order order = createOrderWithStatus(OrderStatus.CANCELLED);
+
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.completedOrder() ,
+                "Should throw OrderDomainException when trying to complete order with orderStatus is CANCELLED"
+
+        );
+
+        assertEquals("Order is not in correct state for complete operation!", exception.getMessage());
+    }
+
+
+    // Test case 28: Đánh dấu trạng thái đơn hàng = APPROVED thất bại khi order status = APPROVED
+    @Test
+    @DisplayName("completedOrder - Throw Exception when trying to complete order with orderStatus is APPROVED")
+    public void completedOrder_WhenOrderStatusIsApproved() {
+        Order order = createOrderWithStatus(OrderStatus.APPROVED);
+
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.completedOrder() ,
+                "Should throw OrderDomainException when trying to complete order with orderStatus is APPROVED"
+
+        );
+
+        assertEquals("Order is not in correct state for complete operation!", exception.getMessage());
+    }
 }

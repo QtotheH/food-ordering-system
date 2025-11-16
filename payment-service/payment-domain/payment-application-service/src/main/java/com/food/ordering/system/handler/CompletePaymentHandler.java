@@ -12,6 +12,7 @@ import com.food.ordering.system.ports.output.repository.CreditHistoryRepository;
 import com.food.ordering.system.ports.output.repository.OrderOutboxRepository;
 import com.food.ordering.system.ports.output.repository.PaymentRepository;
 import com.food.ordering.system.service.PaymentDomainService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

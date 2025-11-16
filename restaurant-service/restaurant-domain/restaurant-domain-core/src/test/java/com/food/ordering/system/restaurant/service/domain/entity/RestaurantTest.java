@@ -7,6 +7,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -37,7 +38,7 @@ class RestaurantTest {
 
         Restaurant restaurant = Restaurant.builder()
                 .name("AHihi Restaurant")
-                .products(List.of(p1, p2))
+                .products(new ArrayList<>(List.of(p1, p2)))
                 .build();
 
         assertDoesNotThrow(() ->
