@@ -10,12 +10,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class OrderApprovedHandler {
-    private final OrderDomainService service;
     private final OrderRepository repository;
 
 
-    public OrderApprovedHandler(OrderDomainService service, OrderRepository repository) {
-        this.service = service;
+    public OrderApprovedHandler(OrderRepository repository) {
         this.repository = repository;
     }
 
@@ -25,7 +23,7 @@ public class OrderApprovedHandler {
                 .orElseThrow(() -> new OrderNotFoundException(
                         "Order not found for id: " + response.getOrderId()));
 
-        service.completedOrder(order);
+        order.completedOrder();
         repository.save(order);
     }
 }
