@@ -3,6 +3,8 @@ package com.food.ordering.system.order.service.dataaccess.entity;
 import com.food.ordering.system.valueobject.OrderStatus;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.PostgreSQLEnumJdbcType;
 
 import java.math.BigDecimal;
 import java.time.ZonedDateTime;
@@ -33,7 +35,7 @@ public class OrderEntity {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
-    @Enumerated(EnumType.STRING)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "order_status", nullable = false, columnDefinition = "order_status")
     private OrderStatus orderStatus;
 

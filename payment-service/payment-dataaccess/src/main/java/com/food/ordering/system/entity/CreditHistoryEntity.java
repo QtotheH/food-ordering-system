@@ -3,6 +3,8 @@ package com.food.ordering.system.entity;
 import com.food.ordering.system.valueobject.TransactionType;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.PostgreSQLEnumJdbcType;
 
 import java.math.BigDecimal;
 import java.util.Objects;
@@ -26,7 +28,7 @@ public class CreditHistoryEntity {
     @Column(name = "amount", nullable = false)
     private BigDecimal amount;
 
-    @Enumerated(EnumType.STRING)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "type", nullable = false)
     private TransactionType type;
 

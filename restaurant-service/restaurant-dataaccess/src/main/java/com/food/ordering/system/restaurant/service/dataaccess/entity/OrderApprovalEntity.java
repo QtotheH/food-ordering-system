@@ -4,6 +4,8 @@ import com.food.ordering.system.valueobject.OrderApprovalStatus;
 import com.food.ordering.system.valueobject.OrderStatus;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.PostgreSQLEnumJdbcType;
 
 import java.time.ZonedDateTime;
 import java.util.Objects;
@@ -26,7 +28,7 @@ public class OrderApprovalEntity {
     @Column(name = "order_id", nullable = false, unique = true)
     private UUID orderId;
 
-    @Enumerated(EnumType.STRING)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "approval_status", nullable = false)
     private OrderApprovalStatus orderApprovalStatus;
 
