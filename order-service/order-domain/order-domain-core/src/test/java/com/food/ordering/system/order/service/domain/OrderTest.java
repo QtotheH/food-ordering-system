@@ -24,7 +24,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-@DisplayName("Order Initialize and Validate Test")
+@DisplayName("Order Domain Entity Unit Tests")
 public class OrderTest {
     @Mock
     OrderItem orderItem1;
