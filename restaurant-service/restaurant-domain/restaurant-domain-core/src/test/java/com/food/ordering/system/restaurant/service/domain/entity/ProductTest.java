@@ -20,8 +20,8 @@ class ProductTest {
     // ======================= isNameValid() ==========================
 
     @Test
-    @DisplayName("isNameValid: rỗng -> false ; có ký tự -> true")
-    void isNameValid_cases() {
+    @DisplayName("isNameValid: product name rỗng")
+    void isNameValid_caseFalse() {
         Product emptyName = Product.builder()
                 .id(UUID.randomUUID())
                 .name("   ") // Blank
@@ -30,6 +30,12 @@ class ProductTest {
                 .restaurantId(UUID.randomUUID())
                 .build();
 
+        assertFalse(emptyName.isNameValid());
+    }
+
+    @Test
+    @DisplayName("isNameValid: product name rỗng")
+    void isNameValid_caseTrue() {
         Product validName = Product.builder()
                 .id(UUID.randomUUID())
                 .name("Phở bò")
@@ -38,30 +44,14 @@ class ProductTest {
                 .restaurantId(UUID.randomUUID())
                 .build();
 
-        assertFalse(emptyName.isNameValid());
         assertTrue(validName.isNameValid());
     }
 
     // ======================= isQuantityValid() ======================
 
     @Test
-    @DisplayName("isQuantityValid: quantity <= 0 -> false, > 0 -> true")
-    void isQuantityValid_cases() {
-        Product zero = Product.builder()
-                .id(UUID.randomUUID())
-                .name("Gỏi cuốn")
-                .quantity(0)
-                .price(money("10000"))
-                .restaurantId(UUID.randomUUID())
-                .build();
-
-        Product negative = Product.builder()
-                .id(UUID.randomUUID())
-                .name("Gỏi")
-                .quantity(-3)
-                .price(money("10000"))
-                .restaurantId(UUID.randomUUID())
-                .build();
+    @DisplayName("isQuantityValid: Quantity hợp lệ")
+    void isQuantityValid_caseTrue() {
 
         Product positive = Product.builder()
                 .id(UUID.randomUUID())
@@ -71,39 +61,41 @@ class ProductTest {
                 .restaurantId(UUID.randomUUID())
                 .build();
 
-        assertFalse(zero.isQuantityValid());
-        assertFalse(negative.isQuantityValid());
         assertTrue(positive.isQuantityValid());
+    }
+    @Test
+    @DisplayName("isQuantityValid: quantity < 0")
+    void isQuantityValid_casesQuantityLessThanZero() {
+
+        Product negative = Product.builder()
+                .id(UUID.randomUUID())
+                .name("Gỏi")
+                .quantity(-3)
+                .price(money("10000"))
+                .restaurantId(UUID.randomUUID())
+                .build();
+
+        assertFalse(negative.isQuantityValid());
+    }
+    @Test
+    @DisplayName("isQuantityValid: quantity = 0")
+    void isQuantityValid_casesQuantityEqualToZero() {
+        Product zero = Product.builder()
+                .id(UUID.randomUUID())
+                .name("Gỏi cuốn")
+                .quantity(0)
+                .price(money("10000"))
+                .restaurantId(UUID.randomUUID())
+                .build();
+
+        assertFalse(zero.isQuantityValid());
     }
 
     // ======================= isPriceValid() =========================
 
     @Test
-    @DisplayName("isPriceValid: null -> false, <= 0 -> false, > 0 -> true")
-    void isPriceValid_cases() {
-        Product nullPrice = Product.builder()
-                .id(UUID.randomUUID())
-                .name("Mì")
-                .quantity(3)
-                .price(null)
-                .restaurantId(UUID.randomUUID())
-                .build();
-
-        Product zeroPrice = Product.builder()
-                .id(UUID.randomUUID())
-                .name("Mì")
-                .quantity(3)
-                .price(money("0"))
-                .restaurantId(UUID.randomUUID())
-                .build();
-
-        Product negativePrice = Product.builder()
-                .id(UUID.randomUUID())
-                .name("Mì")
-                .quantity(3)
-                .price(money("-5000"))
-                .restaurantId(UUID.randomUUID())
-                .build();
+    @DisplayName("isPriceValid: Price hợp lệ")
+    void isPriceValid_casesTrue() {
 
         Product positivePrice = Product.builder()
                 .id(UUID.randomUUID())
@@ -113,9 +105,50 @@ class ProductTest {
                 .restaurantId(UUID.randomUUID())
                 .build();
 
-        assertFalse(nullPrice.isPriceValid());
-        assertFalse(zeroPrice.isPriceValid());
-        assertFalse(negativePrice.isPriceValid());
         assertTrue(positivePrice.isPriceValid());
     }
-}
+
+    @Test
+    @DisplayName("isPriceValid: nullPrice")
+    void isPriceValid_casesnullPrice() {
+        Product nullPrice = Product.builder()
+                .id(UUID.randomUUID())
+                .name("Mì")
+                .quantity(3)
+                .price(null)
+                .restaurantId(UUID.randomUUID())
+                .build();
+
+
+        assertFalse(nullPrice.isPriceValid());
+    }
+
+    @Test
+    @DisplayName("isPriceValid: zeroPrice")
+    void isPriceValid_caseszeroPrice() {
+
+        Product zeroPrice = Product.builder()
+                .id(UUID.randomUUID())
+                .name("Mì")
+                .quantity(3)
+                .price(money("0"))
+                .restaurantId(UUID.randomUUID())
+                .build();
+
+        assertFalse(zeroPrice.isPriceValid());
+    }
+
+    @Test
+    @DisplayName("isPriceValid: negativePrice")
+    void isPriceValid_casesnegativePrice() {
+
+        Product negativePrice = Product.builder()
+                .id(UUID.randomUUID())
+                .name("Mì")
+                .quantity(3)
+                .price(money("-5000"))
+                .restaurantId(UUID.randomUUID())
+                .build();
+
+        assertFalse(negativePrice.isPriceValid());
+    }}
