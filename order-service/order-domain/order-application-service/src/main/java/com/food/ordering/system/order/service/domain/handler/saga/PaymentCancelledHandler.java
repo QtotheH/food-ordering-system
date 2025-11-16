@@ -11,11 +11,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class PaymentCancelledHandler {
     private final OrderRepository repository;
-    private final OrderDomainService service;
 
-    public PaymentCancelledHandler(OrderRepository repository, OrderDomainService service) {
+    public PaymentCancelledHandler(OrderRepository repository) {
         this.repository = repository;
-        this.service = service;
     }
 
     @Transactional
@@ -25,8 +23,7 @@ public class PaymentCancelledHandler {
                 .orElseThrow(() -> new OrderNotFoundException(
                         "Order not found for id: " + response.getOrderId()));
 
-        // domain service: check and update order status, then return OrderPaidEvent
-        service.cancelOrder(order, response.getFailureMessage());
+        order.cancelOrder(response.getFailureMessage());
         repository.save(order);
     }
 }

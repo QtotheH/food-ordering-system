@@ -15,12 +15,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class RateOrderHandler {
     private final OrderDataMapper mapper;
     private final OrderRepository repository;
-    private final OrderDomainService service;
 
-    public RateOrderHandler(OrderDataMapper mapper, OrderRepository repository, OrderDomainService service) {
+    public RateOrderHandler(OrderDataMapper mapper, OrderRepository repository) {
         this.mapper = mapper;
         this.repository = repository;
-        this.service = service;
     }
 
     @Transactional
@@ -34,7 +32,7 @@ public class RateOrderHandler {
         // Business Logic
         OrderRating orderRating = mapper.ratingToOrderRating(command.getRating());
 
-        service.validateAndInitiateOrderRating(order, orderRating);
+        order.validateAndInitializeRating(orderRating);
 
         Order orderSaved = repository.save(order);
 

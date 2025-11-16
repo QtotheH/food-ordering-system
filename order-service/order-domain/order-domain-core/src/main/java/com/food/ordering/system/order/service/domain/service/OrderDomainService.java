@@ -13,10 +13,6 @@ import java.util.List;
 @Slf4j
 @Service
 public class OrderDomainService{
-    public void validateAndInitiateOrderRating(Order order, OrderRating rating){
-        order.validateAndInitializeRating(rating);
-    }
-
     public OrderCreatedEvent validateAndInitiateOrder(Order order){
         order.validateAndInitiateOrder();
         return new OrderCreatedEvent(order);
@@ -25,14 +21,6 @@ public class OrderDomainService{
     public OrderPaidEvent payOrder(Order order){
         order.pay();
         return new OrderPaidEvent(order);
-    }
-
-    public void cancelOrder(Order order, List<String> failureMessages){
-        order.cancelOrder(failureMessages);
-    }
-
-    public void completedOrder(Order order) {
-        order.completedOrder();
     }
 
     public OrderCancellingEvent initCancelOrder(Order order, List<String> failureMessages) {
