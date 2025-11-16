@@ -4,6 +4,7 @@ import com.food.ordering.system.order.service.domain.entity.Order;
 import com.food.ordering.system.order.service.domain.entity.OrderItem;
 import com.food.ordering.system.order.service.domain.exception.OrderDomainException;
 import com.food.ordering.system.order.service.domain.valueobject.DeliveryAddress;
+import com.food.ordering.system.order.service.domain.valueobject.OrderRating;
 import com.food.ordering.system.valueobject.Money;
 import com.food.ordering.system.valueobject.OrderStatus;
 import org.junit.jupiter.api.BeforeEach;
@@ -629,7 +630,7 @@ public class OrderTest {
 
         OrderDomainException exception = assertThrows(
                 OrderDomainException.class,
-                () -> order.completedOrder() ,
+                order::completedOrder,
                 "Should throw OrderDomainException when trying to complete order with orderStatus is PENDING"
 
         );
@@ -646,7 +647,7 @@ public class OrderTest {
 
         OrderDomainException exception = assertThrows(
                 OrderDomainException.class,
-                () -> order.completedOrder() ,
+                order::completedOrder,
                 "Should throw OrderDomainException when trying to complete order with orderStatus is CANCELLING"
 
         );
@@ -663,7 +664,7 @@ public class OrderTest {
 
         OrderDomainException exception = assertThrows(
                 OrderDomainException.class,
-                () -> order.completedOrder() ,
+                order::completedOrder,
                 "Should throw OrderDomainException when trying to complete order with orderStatus is CANCELLED"
 
         );
@@ -681,11 +682,177 @@ public class OrderTest {
 
         OrderDomainException exception = assertThrows(
                 OrderDomainException.class,
-                () -> order.completedOrder() ,
+                order::completedOrder,
                 "Should throw OrderDomainException when trying to complete order with orderStatus is APPROVED"
 
         );
 
         assertEquals("Order is not in correct state for complete operation!", exception.getMessage());
     }
+
+    /* Test case 29: Kiểm tra và khởi tạo đánh giá đơn hàng thành công khi order status = APPROVED và rating hợp lệ */
+    @Test
+    @DisplayName("validateAndInitializeRating - Success: when order status = APPROVED & valid rating")
+    public void validateAndInitializeRatingTest_WhenOrserStatusIsApprovedAndValidRating_Success() {
+        Order order = createOrderWithStatus(OrderStatus.APPROVED);
+        OrderRating validRating = OrderRating.builder()
+                .star(4)
+                .comment("Ok")
+                .build();
+
+        order.validateAndInitializeRating(validRating);
+
+        assertNotNull(order.getRating());
+        assertEquals(validRating, order.getRating());
+        assertEquals(4, order.getRating().getStar());
+    }
+
+    /* Test case 30: Kiểm tra và khởi tạo đánh giá đơn hàng thành công khi order status = APPROVED và rating = 1 */
+    @Test
+    @DisplayName("validateAndInitializeRating - Success: when order status = APPROVED & minimum rating (star = 1)")
+    public void validateAndInitializeRatingTest_WhenOrserStatusIsApprovedAndMinimumRating_Success() {
+        Order order = createOrderWithStatus(OrderStatus.APPROVED);
+        OrderRating validRating = OrderRating.builder()
+                .star(1)
+                .comment("Poor service!")
+                .build();
+
+        order.validateAndInitializeRating(validRating);
+
+        assertNotNull(order.getRating());
+        assertEquals(validRating, order.getRating());
+        assertEquals(1, order.getRating().getStar());
+    }
+
+    /* Test case 31: Kiểm tra và khởi tạo đánh giá đơn hàng thành công khi order status = APPROVED và rating = 5 */
+    @Test
+    @DisplayName("validateAndInitializeRating - Success: when order status = APPROVED & maximum rating (star = 5)")
+    public void validateAndInitializeRatingTest_WhenOrserStatusIsApprovedAndMaximumRating_Success() {
+        Order order = createOrderWithStatus(OrderStatus.APPROVED);
+        OrderRating validRating = OrderRating.builder()
+                .star(5)
+                .comment("Good service!")
+                .build();
+
+        order.validateAndInitializeRating(validRating);
+
+        assertNotNull(order.getRating());
+        assertEquals(validRating, order.getRating());
+        assertEquals(5, order.getRating().getStar());
+    }
+
+    /* Test case 32: Kiểm tra và khởi tạo đánh giá đơn hàng thất bại khi order status = PENDING */
+    @Test
+    @DisplayName("validateAndInitializeRating - Throw exception when order status is PENDING")
+    public void validateAndInitializeRatingTest_WhenOrserStatusIsPending() {
+        Order order = createOrderWithStatus(OrderStatus.PENDING);
+        OrderRating validRating = OrderRating.builder()
+                .star(5)
+                .comment("Good")
+                .build();
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.validateAndInitializeRating(validRating)
+        );
+
+        assertEquals("Order is not in correct state for rate", exception.getMessage());
+        assertNull(order.getRating());
+    }
+
+    /* Test case 33: Kiểm tra và khởi tạo đánh giá đơn hàng thất bại khi order status = PAID */
+    @Test
+    @DisplayName("validateAndInitializeRating - Throw exception when order status is PAID")
+    public void validateAndInitializeRatingTest_WhenOrserStatusIsPaid() {
+        Order order = createOrderWithStatus(OrderStatus.PAID);
+        OrderRating validRating = OrderRating.builder()
+                .star(5)
+                .comment("Good")
+                .build();
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.validateAndInitializeRating(validRating)
+        );
+
+        assertEquals("Order is not in correct state for rate", exception.getMessage());
+        assertNull(order.getRating());
+    }
+
+    /* Test case 34: Kiểm tra và khởi tạo đánh giá đơn hàng thất bại khi order status = CANCELLING */
+    @Test
+    @DisplayName("validateAndInitializeRating - Throw exception when order status is CANCELLING")
+    public void validateAndInitializeRatingTest_WhenOrserStatusIsCancelling() {
+        Order order = createOrderWithStatus(OrderStatus.CANCELLING);
+        OrderRating validRating = OrderRating.builder()
+                .star(5)
+                .comment("Good")
+                .build();
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.validateAndInitializeRating(validRating)
+        );
+
+        assertEquals("Order is not in correct state for rate", exception.getMessage());
+        assertNull(order.getRating());
+    }
+
+    /* Test case 35: Kiểm tra và khởi tạo đánh giá đơn hàng thất bại khi order status = CANCELLED */
+    @Test
+    @DisplayName("validateAndInitializeRating - Throw exception when order status is CANCELLED")
+    public void validateAndInitializeRatingTest_WhenOrserStatusIsCancelled() {
+        Order order = createOrderWithStatus(OrderStatus.CANCELLED);
+        OrderRating validRating = OrderRating.builder()
+                .star(5)
+                .comment("Good")
+                .build();
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.validateAndInitializeRating(validRating)
+        );
+
+        assertEquals("Order is not in correct state for rate", exception.getMessage());
+        assertNull(order.getRating());
+    }
+
+    /* Test case 36: Kiểm tra và khởi tạo đánh giá đơn hàng thất bại khi rating < 1 */
+    @Test
+    @DisplayName("validateAndInitializeRating - Throw exception when rating star is less than 1")
+    public void validateAndInitializeRatingTest_WhenRatingStarLessThan1() {
+        Order order = createOrderWithStatus(OrderStatus.APPROVED);
+        OrderRating validRating = OrderRating.builder()
+                .star(0)
+                .comment("Bad service")
+                .build();
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.validateAndInitializeRating(validRating)
+        );
+
+        assertEquals("You can only rate from 1 to 5 star", exception.getMessage());
+        assertNull(order.getRating());
+    }
+
+    /* Test case 37: Kiểm tra và khởi tạo đánh giá đơn hàng thất bại khi rating > 5 */
+    @Test
+    @DisplayName("validateAndInitializeRating - Throw exception when rating star is greater than 5")
+    public void validateAndInitializeRatingTest_WhenRatingStarGreaterThan5() {
+        Order order = createOrderWithStatus(OrderStatus.APPROVED);
+        OrderRating validRating = OrderRating.builder()
+                .star(6)
+                .comment("Very good service")
+                .build();
+
+        OrderDomainException exception = assertThrows(
+                OrderDomainException.class,
+                () -> order.validateAndInitializeRating(validRating)
+        );
+
+        assertEquals("You can only rate from 1 to 5 star", exception.getMessage());
+        assertNull(order.getRating());
+    }
+
 }
