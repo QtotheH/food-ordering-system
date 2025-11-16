@@ -95,7 +95,7 @@ public class Order {
     }
 
     private void validateRating(OrderRating orderRating){
-        // check the order status: if the order status is APPROVED, allow to rate order
+        // check the order status: if the order status is APROVPED, allow to rate order
         if(orderStatus != OrderStatus.APPROVED)
             throw new OrderDomainException("Order is not in correct state for rate");
         // validate the rating

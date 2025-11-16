@@ -24,6 +24,8 @@ public class Restaurant {
             product.initializeProduct();
             validateProduct(product);
         }
+        this.products.clear();       // nếu dùng mutable list
+        this.products.addAll(products);
     }
 
     public void updateMenuItem(Product product){
