@@ -45,7 +45,7 @@ public class OrderController {
                 .body(response);
     }
 
-    @GetMapping
+    @GetMapping()
     public ResponseEntity<List<OrderHistoryResponse>> getOrderHistoryByCustomerId(
             @RequestParam UUID customerId) {
 

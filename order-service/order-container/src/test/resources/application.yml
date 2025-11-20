@@ -1,0 +1,28 @@
+# File cấu hình giả cho môi trường test
+spring:
+  application:
+    name: order-service
+
+  # Cấu hình Kafka Topic
+  kafka:
+    topics:
+      payment-request: payment-request-topic
+      payment-response: payment-response-topic
+      restaurant-approve: restaurant-approval-request-topic
+      restaurant-response: restaurant-approval-response-topic
+
+  # Cấu hình Datasource (Giữ nguyên hoặc để trống như bước trước để Testcontainers điền vào)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_db_test # Giá trị giả, sẽ bị đè bởi Testcontainers
+    username: test
+    password: test
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: create-drop # Tự tạo bảng khi chạy test full flow
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
