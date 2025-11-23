@@ -7,7 +7,7 @@ volumes:
   pg_restaurant_data:
 
 services:
-  # -------------- Infra: ZooKeeper + Kafka ----------------
+  # -------------- ZooKeeper + Kafka ----------------
   zookeeper:
     image: confluentinc/cp-zookeeper:7.6.1
     networks:
@@ -28,16 +28,15 @@ services:
       zookeeper:
         condition: service_healthy
     ports:
-      - "9092:9092"     # internal for containers (advertised as broker:9092)
-      - "29092:29092"   # external for host IDE (advertised as 127.0.0.1:29092)
+      - "9092:9092"     # internal for containers
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
 
-      # 2 listener: nội bộ & external
-      KAFKA_LISTENERS: INTERNAL://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092
-      KAFKA_ADVERTISED_LISTENERS: INTERNAL://broker:9092,EXTERNAL://127.0.0.1:29092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+      # 2 listener
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://broker:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
 
       # single-node tweaks
@@ -53,7 +52,7 @@ services:
     hostname: broker
     networks: [ app-net ]
 
-  # -------------- Databases per service (best practice) --------------
+  # -------------- Databases --------------
   postgres-order:
     image: postgres:16
     environment:
@@ -121,7 +120,7 @@ services:
       kafka:
         condition: service_healthy
     environment:
-      # profile docker: dùng hostnames nội bộ (service name) thay vì 127.0.0.1
+      # profile docker
       SPRING_PROFILES_ACTIVE: docker
 
       # DB (docker profile)
@@ -134,7 +133,6 @@ services:
       # Kafka (docker profile)
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
     networks: [app-net]
-    # uncomment nếu muốn publish port HTTP ra host
     ports:
       - "8081:8080"
 
