@@ -3,14 +3,12 @@ package com.food.ordering.system.restaurant.service.domain.entity;
 
 import com.food.ordering.system.restaurant.service.domain.exception.RestaurantDomainException;
 import com.food.ordering.system.restaurant.service.domain.exception.RestaurantNotFoundException;
-import lombok.Builder;
 import lombok.Getter;
 
 import java.util.List;
 import java.util.UUID;
 
 @Getter
-@Builder
 public class Restaurant {
     // mutable
     private UUID id;
@@ -18,6 +16,12 @@ public class Restaurant {
     // immutable
     private final String name;
     private final List<Product> products;
+
+    private Restaurant(Builder builder) {
+        this.id = builder.id;
+        this.name = builder.name;
+        this.products = builder.products;
+    }
 
     public void initializeAndValidateProduct(List<Product> products){
         for(Product product : products) {
@@ -54,5 +58,37 @@ public class Restaurant {
         // price is valid
         if(!product.isPriceValid())
             throw new RestaurantDomainException("Product price must be greater than 0");
+    }
+
+    /* ================= BUILDER ================= */
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+
+        private UUID id;
+        private String name;
+        private List<Product> products;
+
+        public Builder id(UUID id) {
+            this.id = id;
+            return this;
+        }
+
+        public Builder name(String name) {
+            this.name = name;
+            return this;
+        }
+
+        public Builder products(List<Product> products) {
+            this.products = products;
+            return this;
+        }
+
+        public Restaurant build() {
+            return new Restaurant(this);
+        }
     }
 }
