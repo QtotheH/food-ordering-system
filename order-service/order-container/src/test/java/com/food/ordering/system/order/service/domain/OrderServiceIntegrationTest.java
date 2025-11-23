@@ -8,6 +8,8 @@ import com.food.ordering.system.order.service.domain.dto.Address;
 import com.food.ordering.system.order.service.domain.dto.Item;
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderCommand;
 import com.food.ordering.system.order.service.domain.dto.create.CreateOrderResponse;
+import com.food.ordering.system.order.service.domain.dto.rating.RateOrderCommand;
+import com.food.ordering.system.order.service.domain.dto.rating.Rating;
 import com.food.ordering.system.valueobject.OrderStatus;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -137,6 +139,40 @@ public class OrderServiceIntegrationTest {
     }
 
     @Test
+    void shouldReturnBadRequest_WhenCreateOrderWithInvalidPrice() throws Exception {
+        //---Arrange ---
+        Item item = Item.builder()
+                .productId(UUID.randomUUID())
+                .quantity(1)
+                .price(new BigDecimal("-100.00"))
+                .subTotal(new BigDecimal("-100.00"))
+                .build();
+
+        CreateOrderCommand invalidCommand = CreateOrderCommand.builder()
+                .customerId(UUID.randomUUID())
+                .restaurantId(UUID.randomUUID())
+                .price(new BigDecimal("-100.00"))
+                .address(Address.builder()
+                        .street("Street")
+                        .postalCode("10000")
+                        .city("City")
+                        .build())
+                .items(List.of(item))
+                .build();
+
+        String jsonRequest = objectMapper.writeValueAsString(invalidCommand);
+
+        //---Act---
+        mockMvc.perform(post("/orders")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(jsonRequest))
+                //---Assert---
+                .andExpect(status().isBadRequest()) // Mong đợi 400 Bad Request
+                // Kiểm tra xem message lỗi có nhắc đến field bị sai không
+                .andExpect(jsonPath("$.message").exists());
+    }
+
+    @Test
     void shouldGetOrderHistoryByCustomerIdSuccessfully() throws Exception {
         //---Arrange---
         UUID customerId = UUID.randomUUID();
@@ -208,7 +244,76 @@ public class OrderServiceIntegrationTest {
 
     @Test
     void shouldRateOrderSuccessfully() throws Exception {
+        //---Arrange---
+        UUID customerId = UUID.randomUUID();
+        UUID trackingId = UUID.randomUUID();
 
+        // Tạo và lưu một đơn hàng (chưa có rating)
+        OrderEntity order = createOrderEntity(customerId, new BigDecimal("100.00"), OrderStatus.APPROVED);
+        order.setTrackingId(trackingId); // Gán đúng trackingId mình muốn test
+        orderJpaRepository.saveAndFlush(order);
+
+        Rating ratingDto = Rating.builder()
+                .star(5)
+                .comment("Amazing food!")
+                .build();
+
+        RateOrderCommand rateOrderCommand = RateOrderCommand.builder()
+                .trackingId(trackingId)
+                .rating(ratingDto)
+                .build();
+
+        //---Act---
+        String jsonRequest = objectMapper.writeValueAsString(rateOrderCommand);
+
+        mockMvc.perform(post("/orders/rate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(jsonRequest))
+
+                //---Assert---
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.trackingId").value(trackingId.toString()))
+                .andExpect(jsonPath("$.rating.star").value(5))
+                .andExpect(jsonPath("$.message").value("Rating successfully"));
+
+        // Kiểm tra xem rating đã thực sự được lưu vào DB chưa
+        Optional<OrderEntity> orderInDbOpt = orderJpaRepository.findByTrackingId(trackingId);
+        assertThat(orderInDbOpt).isPresent();
+        OrderEntity orderInDb = orderInDbOpt.get();
+
+        // Kiểm tra Rating Entity
+        assertThat(orderInDb.getRating()).isNotNull();
+        assertThat(orderInDb.getRating().getStar()).isEqualTo(5);
+        assertThat(orderInDb.getRating().getComment()).isEqualTo("Amazing food!");
+
+        // Kiểm tra khóa chính (ID rating phải trùng ID order)
+        assertThat(orderInDb.getRating().getId()).isEqualTo(orderInDb.getId());
+    }
+
+    @Test
+    void shouldReturnNotFound_WhenRateNonExistentOrder() throws Exception {
+        //---Arrange---
+        UUID nonExistentTrackingId = UUID.randomUUID(); // ID ngẫu nhiên chưa lưu DB
+
+        Rating ratingDto = Rating.builder()
+                .star(5)
+                .comment("Fake review")
+                .build();
+
+        RateOrderCommand command = RateOrderCommand.builder()
+                .trackingId(nonExistentTrackingId)
+                .rating(ratingDto)
+                .build();
+
+        String jsonRequest = objectMapper.writeValueAsString(command);
+
+        //---Act---
+        mockMvc.perform(post("/orders/rate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(jsonRequest))
+                //---Assert---
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value("Cannot find order with tracking_id" + nonExistentTrackingId));
     }
 
     // Helper method để tạo Order nhanh
