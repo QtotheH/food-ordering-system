@@ -1,0 +1,27 @@
+# File cấu hình giả cho môi trường test
+spring:
+  application:
+    name: restaurant-service
+
+  # Cấu hình Kafka Topic
+  kafka:
+    topics:
+      # Restaurant Service thường lắng nghe Request và trả về Response
+      restaurant-approve: restaurant-approval-request-topic
+      restaurant-response: restaurant-approval-response-topic
+
+  # Cấu hình Datasource (Testcontainers sẽ tự động đè giá trị thật vào đây)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/restaurant_db_test
+    username: test
+    password: test
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: create-drop # Tự tạo bảng khi chạy test
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
