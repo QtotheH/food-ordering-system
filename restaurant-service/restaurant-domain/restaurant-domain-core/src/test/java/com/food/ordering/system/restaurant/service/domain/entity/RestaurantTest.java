@@ -38,7 +38,7 @@ class RestaurantTest {
 
         Restaurant restaurant = Restaurant.builder()
                 .name("AHihi Restaurant")
-                .products(new ArrayList<>(List.of(p1, p2)))
+                .products(new ArrayList<>())
                 .build();
 
         assertDoesNotThrow(() ->

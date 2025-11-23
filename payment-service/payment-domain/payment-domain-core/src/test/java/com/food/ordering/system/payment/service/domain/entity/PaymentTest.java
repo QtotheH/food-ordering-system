@@ -13,7 +13,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@ExtendWith(MockitoExtension.class)   // ✅ Bắt buộc phải có
+@ExtendWith(MockitoExtension.class)   // Bắt buộc phải có
 @DisplayName("Payment.validatePayment() tests")
 public class PaymentTest {
     @Test
