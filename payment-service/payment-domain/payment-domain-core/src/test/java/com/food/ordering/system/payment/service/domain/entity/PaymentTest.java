@@ -1,6 +1,6 @@
 package com.food.ordering.system.payment.service.domain.entity;
 
-import com.food.ordering.system.entity.Payment;
+import com.food.ordering.system.payment.service.domain.entity.Payment;
 import com.food.ordering.system.valueobject.Money;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -14,7 +14,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@ExtendWith(MockitoExtension.class)   // ✅ Bắt buộc phải có
+@ExtendWith(MockitoExtension.class)   // Bắt buộc phải có
 @DisplayName("Payment.validatePayment() tests")
 public class PaymentTest {
     @Test
