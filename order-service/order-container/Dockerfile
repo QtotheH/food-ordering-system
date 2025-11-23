@@ -18,11 +18,7 @@ COPY order-service/order-dataaccess/pom.xml order-service/order-dataaccess/pom.x
 COPY order-service/order-messaging/pom.xml order-service/order-messaging/pom.xml
 COPY order-service/order-container/pom.xml order-service/order-container/pom.xml
 
-# Tải toàn bộ dependencies về cache (để build sau nhanh hơn)
-#RUN --mount=type=cache,target=/root/.m2 \
-#    mvn -q -f order-service/order-container/pom.xml dependency:go-offline -DskipTests
-
-# Copy toàn bộ source code (lúc này Maven đã cache đủ)
+# Copy toàn bộ source code
 COPY . .
 
 # Build toàn bộ dự án và install module common trước

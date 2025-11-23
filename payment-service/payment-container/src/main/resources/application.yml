@@ -18,7 +18,7 @@ spring:
       on-profile: docker
 
   datasource:
-    # container truy cập qua network nội bộ (service name)
+    # container truy cập qua network nội bộ
     url: jdbc:postgresql://${PAYMENT_DB_HOST}:${PAYMENT_DB_PORT}/${PAYMENT_DB_NAME}
     username: ${PAYMENT_DB_USER}
     password: ${PAYMENT_DB_PASS}

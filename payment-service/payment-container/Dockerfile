@@ -2,7 +2,7 @@
 FROM maven:3.9.9-eclipse-temurin-17 AS builder
 WORKDIR /build
 
-# Copy root pom.xml (parent của mọi module)
+# Copy root pom.xml
 COPY pom.xml .
 
 # Cài parent POM để Maven nhận diện project
@@ -18,11 +18,7 @@ COPY payment-service/payment-dataaccess/pom.xml payment-service/payment-dataacce
 COPY payment-service/payment-messaging/pom.xml payment-service/payment-messaging/pom.xml
 COPY payment-service/payment-container/pom.xml payment-service/payment-container/pom.xml
 
-# Tải toàn bộ dependencies về cache (để build sau nhanh hơn)
-#RUN --mount=type=cache,target=/root/.m2 \
-#    mvn -q -f payment-service/payment-container/pom.xml dependency:go-offline -DskipTests
-
-# Copy toàn bộ source code (lúc này Maven đã cache đủ)
+# Copy toàn bộ source code
 COPY . .
 
 # Build toàn bộ dự án và install module common trước
