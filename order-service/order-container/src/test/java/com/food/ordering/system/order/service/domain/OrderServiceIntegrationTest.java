@@ -1,6 +1,7 @@
 package com.food.ordering.system.order.service.domain;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.food.ordering.system.order.service.container.OrderServiceApplication;
 import com.food.ordering.system.order.service.dataaccess.entity.OrderAddressEntity;
 import com.food.ordering.system.order.service.dataaccess.entity.OrderEntity;
 import com.food.ordering.system.order.service.dataaccess.repository.OrderJpaRepository;
@@ -41,7 +42,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        classes = OrderServiceApplication.class
+)
 @AutoConfigureMockMvc // Tự động cấu hình MockMvc để gọi API
 @Testcontainers
 public class OrderServiceIntegrationTest {

@@ -1,6 +1,7 @@
 package com.food.ordering.system.restaurant.service.domain;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.food.ordering.system.restaurant.service.container.RestaurantServiceApplication;
 import com.food.ordering.system.restaurant.service.dataaccess.entity.ProductEntity;
 import com.food.ordering.system.restaurant.service.dataaccess.entity.RestaurantEntity;
 import com.food.ordering.system.restaurant.service.dataaccess.repository.RestaurantJpaRepository;
@@ -36,7 +37,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        classes = RestaurantServiceApplication.class
+)
 @AutoConfigureMockMvc
 @Testcontainers
 @Transactional
