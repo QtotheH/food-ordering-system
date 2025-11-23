@@ -9,13 +9,11 @@ import com.food.ordering.system.restaurant.service.domain.event.OrderRejectedEve
 import com.food.ordering.system.restaurant.service.domain.valueobject.OrderItem;
 import com.food.ordering.system.valueobject.OrderApprovalStatus;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
 
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Optional;
 
-@Service
 @Slf4j
 public class RestaurantDomainService{
     public OrderApprovalEvent validateAndInitiateOrderApproval(OrderApproval orderApproval,

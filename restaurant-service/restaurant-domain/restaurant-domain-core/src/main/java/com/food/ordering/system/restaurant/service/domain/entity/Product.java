@@ -1,14 +1,12 @@
 package com.food.ordering.system.restaurant.service.domain.entity;
 
 import com.food.ordering.system.valueobject.Money;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.UUID;
 
 @Getter
-@Builder
 public class Product {
     // mutual
     private UUID id;
@@ -19,6 +17,14 @@ public class Product {
 
     // immutual
     private final UUID restaurantId;
+
+    private Product(Builder builder) {
+        this.id = builder.id;
+        this.price = builder.price;
+        this.quantity = builder.quantity;
+        this.name = builder.name;
+        this.restaurantId = builder.restaurantId;
+    }
 
     public void initializeProduct(){
         id = UUID.randomUUID();
@@ -38,5 +44,49 @@ public class Product {
 
     public boolean isPriceValid(){
         return price != null && price.isGreaterThanZero();
+    }
+
+    /* ================= BUILDER ================= */
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+
+        private UUID id;
+        private Money price;
+        private int quantity;
+        private String name;
+        private UUID restaurantId;
+
+        public Builder id(UUID id) {
+            this.id = id;
+            return this;
+        }
+
+        public Builder price(Money price) {
+            this.price = price;
+            return this;
+        }
+
+        public Builder quantity(int quantity) {
+            this.quantity = quantity;
+            return this;
+        }
+
+        public Builder name(String name) {
+            this.name = name;
+            return this;
+        }
+
+        public Builder restaurantId(UUID restaurantId) {
+            this.restaurantId = restaurantId;
+            return this;
+        }
+
+        public Product build() {
+            return new Product(this);
+        }
     }
 }

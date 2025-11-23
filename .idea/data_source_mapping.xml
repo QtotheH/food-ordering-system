@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/1801b1a6-40ff-4e5e-8f81-e26ebc24cd76/console.sql" value="1801b1a6-40ff-4e5e-8f81-e26ebc24cd76" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/1801b1a6-40ff-4e5e-8f81-e26ebc24cd76/console_1.sql" value="1801b1a6-40ff-4e5e-8f81-e26ebc24cd76" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/1801b1a6-40ff-4e5e-8f81-e26ebc24cd76/console_2.sql" value="1801b1a6-40ff-4e5e-8f81-e26ebc24cd76" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/cf20aa6f-4b79-4a70-9e21-7a6b3d7caf61/console.sql" value="cf20aa6f-4b79-4a70-9e21-7a6b3d7caf61" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/cf20aa6f-4b79-4a70-9e21-7a6b3d7caf61/console_1.sql" value="cf20aa6f-4b79-4a70-9e21-7a6b3d7caf61" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/cf20aa6f-4b79-4a70-9e21-7a6b3d7caf61/console_2.sql" value="cf20aa6f-4b79-4a70-9e21-7a6b3d7caf61" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/cf20aa6f-4b79-4a70-9e21-7a6b3d7caf61/console_3.sql" value="cf20aa6f-4b79-4a70-9e21-7a6b3d7caf61" />
+  </component>
+</project>

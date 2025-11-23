@@ -5,7 +5,6 @@ import com.food.ordering.system.order.service.domain.valueobject.DeliveryAddress
 import com.food.ordering.system.order.service.domain.valueobject.OrderRating;
 import com.food.ordering.system.valueobject.Money;
 import com.food.ordering.system.valueobject.OrderStatus;
-import lombok.Builder;
 import lombok.Getter;
 
 import java.time.ZonedDateTime;
@@ -13,7 +12,6 @@ import java.util.List;
 import java.util.UUID;
 
 @Getter
-@Builder
 public class Order {
     // Immutable fields - set once in the constructor
     private final UUID customerId;
@@ -29,6 +27,21 @@ public class Order {
     private List<String> failureMessages;
     private ZonedDateTime createdAt;
 
+    private Order(Builder builder) {
+        this.customerId = builder.customerId;
+        this.restaurantId = builder.restaurantId;
+        this.deliveryAddress = builder.deliveryAddress;
+        this.price = builder.price;
+        this.items = builder.items;
+        this.rating = builder.rating;
+        this.orderId = builder.orderId;
+        this.trackingId = builder.trackingId;
+        this.orderStatus = builder.orderStatus;
+        this.failureMessages = builder.failureMessages;
+        this.createdAt = builder.createdAt;
+    }
+
+    /* ================= BUSINESS LOGIC ================= */
     /**
      * BUSINESS LOGIC: Initialize Order
      */
@@ -94,6 +107,7 @@ public class Order {
         initializeOrder();
     }
 
+    /* ================= RATING ================= */
     private void validateRating(OrderRating orderRating){
         // check the order status: if the order status is APROVPED, allow to rate order
         if(orderStatus != OrderStatus.APPROVED)
@@ -107,6 +121,8 @@ public class Order {
         validateRating(orderRating);
         rating = orderRating;
     }
+
+    /* ================= STATE TRANSITIONS ================= */
     /**
      * BUSINESS LOGIC: Mark order as PAID
      */
@@ -158,4 +174,91 @@ public class Order {
             this.failureMessages = failureMessages;
         else this.failureMessages.addAll(failureMessages);
     }
+
+    /* ================= BUILDER ================= */
+    public static Builder builder(){
+        return new Builder();
+    }
+
+    public static class Builder{
+        private UUID customerId;
+        private UUID restaurantId;
+        private DeliveryAddress deliveryAddress;
+        private Money price;
+        private List<OrderItem> items;
+        private OrderRating rating;
+        private UUID orderId;
+        private UUID trackingId;
+        private OrderStatus orderStatus;
+        private List<String> failureMessages;
+        private ZonedDateTime createdAt;
+
+        public Builder customerId(UUID customerId){
+            this.customerId = customerId;
+            return this;
+        }
+
+        public Builder restaurantId(UUID restaurantId){
+            this.restaurantId = restaurantId;
+            return this;
+        }
+
+        public Builder deliveryAddress(DeliveryAddress deliveryAddress){
+            this.deliveryAddress = deliveryAddress;
+            return this;
+        }
+
+        public Builder price(Money price) {
+            this.price = price;
+            return this;
+        }
+
+
+        public Builder items(List<OrderItem> items) {
+            this.items = items;
+            return this;
+        }
+
+
+        public Builder rating(OrderRating rating) {
+            this.rating = rating;
+            return this;
+        }
+
+
+        public Builder failureMessages(List<String> failureMessages) {
+            this.failureMessages = failureMessages;
+            return this;
+        }
+
+
+        public Builder orderStatus(OrderStatus orderStatus) {
+            this.orderStatus = orderStatus;
+            return this;
+        }
+
+
+        public Builder orderId(UUID orderId) {
+            this.orderId = orderId;
+            return this;
+        }
+
+
+        public Builder trackingId(UUID trackingId) {
+            this.trackingId = trackingId;
+            return this;
+        }
+
+
+        public Builder createdAt(ZonedDateTime createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+
+        public Order build(){
+            return new Order(this);
+        }
+
+    }
+
 }

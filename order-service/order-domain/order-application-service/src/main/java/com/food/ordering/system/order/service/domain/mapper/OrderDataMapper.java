@@ -57,7 +57,8 @@ public class OrderDataMapper {
                                         .quantity(orderItem.getQuantity())
                                         .price(new Money(orderItem.getPrice()))
                                         .subTotal(new Money(orderItem.getSubTotal()))
-                                        .build())
+                                        .build()
+                )
                 .collect(Collectors.toList());
     }
 
