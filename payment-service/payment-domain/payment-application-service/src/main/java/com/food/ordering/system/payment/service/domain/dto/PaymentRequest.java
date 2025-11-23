@@ -1,7 +1,5 @@
 package com.food.ordering.system.payment.service.domain.dto;
 
-import com.food.ordering.system.valueobject.Money;
-import com.food.ordering.system.valueobject.OrderStatus;
 import lombok.Builder;
 import lombok.Getter;
 

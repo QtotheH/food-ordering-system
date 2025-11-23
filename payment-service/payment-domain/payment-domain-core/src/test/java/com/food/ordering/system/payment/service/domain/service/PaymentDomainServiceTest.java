@@ -1,16 +1,16 @@
 package com.food.ordering.system.payment.service.domain.service;
 
-import com.food.ordering.system.entity.CreditEntry;
-import com.food.ordering.system.entity.CreditHistory;
-import com.food.ordering.system.entity.Payment;
-import com.food.ordering.system.event.PaymentCancelledEvent;
-import com.food.ordering.system.event.PaymentCompletedEvent;
-import com.food.ordering.system.event.PaymentEvent;
-import com.food.ordering.system.event.PaymentFailedEvent;
-import com.food.ordering.system.service.PaymentDomainService;
+
+import com.food.ordering.system.payment.service.domain.entity.CreditEntry;
+import com.food.ordering.system.payment.service.domain.entity.CreditHistory;
+import com.food.ordering.system.payment.service.domain.entity.Payment;
+import com.food.ordering.system.payment.service.domain.event.PaymentCancelledEvent;
+import com.food.ordering.system.payment.service.domain.event.PaymentCompletedEvent;
+import com.food.ordering.system.payment.service.domain.event.PaymentEvent;
+import com.food.ordering.system.payment.service.domain.event.PaymentFailedEvent;
+import com.food.ordering.system.payment.service.domain.valueobject.TransactionType;
 import com.food.ordering.system.valueobject.Money;
 import com.food.ordering.system.valueobject.PaymentStatus;
-import com.food.ordering.system.valueobject.TransactionType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

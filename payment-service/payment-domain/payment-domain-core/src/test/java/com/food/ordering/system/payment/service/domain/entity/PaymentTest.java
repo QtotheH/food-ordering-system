@@ -1,6 +1,5 @@
 package com.food.ordering.system.payment.service.domain.entity;
 
-import com.food.ordering.system.entity.Payment;
 import com.food.ordering.system.valueobject.Money;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
