@@ -1,0 +1,262 @@
+{
+	"info": {
+		"_postman_id": "46e939e1-7d1d-4cbd-9ca7-3d1d846be794",
+		"name": "food-ordering-system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "49277874",
+		"_collection_link": "https://takunkenjo-6044196.postman.co/workspace/Anh-Em-c%E1%BB%A7a-Tr%E1%BB%8Dng's-Workspace~6c83fe59-656f-45d7-8908-c44282b329d0/collection/49277874-46e939e1-7d1d-4cbd-9ca7-3d1d846be794?action=share&source=collection_link&creator=49277874"
+	},
+	"item": [
+		{
+			"name": "create order",
+			"item": [
+				{
+					"name": "create order successfully",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"customerId\":\"a548e8f1-3572-4fef-92d6-84bf471fef74\",\r\n \"restaurantId\":\"a1f1c5e0-1111-4a1f-8888-111111111111\",\r\n \"price\":76.00,\r\n \"items\": [\r\n {\r\n \"productId\":\"22222222-bbbb-4f1f-8888-bbbbbbbbbbbb\",\r\n \"quantity\":4,\r\n \"price\":10.00,\r\n \"subTotal\":40.00\r\n },\r\n {\r\n \"productId\":\"11111111-aaaa-4f1f-8888-aaaaaaaaaaaa\",\r\n \"quantity\":3,\r\n \"price\":12.00,\r\n \"subTotal\":36.00\r\n }\r\n ],\r\n \"address\":{\r\n \"street\":\"123MainStreet\",\r\n \"postalCode\":\"1000AB\",\r\n \"city\":\"Amsterdam\"\r\n }\r\n }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "create order with insufficient balance",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"customerId\":\"d215b5f8-0249-4dc5-89a3-51fd148cfb41\",\r\n \"restaurantId\":\"b2e2d6f1-2222-4b2e-9999-222222222222\",\r\n \"price\":200.00,\r\n \"items\": [\r\n {\r\n \"productId\":\"33333333-cccc-4b2e-9999-cccccccccccc\",\r\n \"quantity\":4,\r\n \"price\":50.00,\r\n \"subTotal\":200.00\r\n }\r\n ],\r\n \"address\":{\r\n \"street\":\"123MainStreet\",\r\n \"postalCode\":\"1000AB\",\r\n \"city\":\"Amsterdam\"\r\n }\r\n }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "create order with insufficient food",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"customerId\":\"f437d7f0-2461-4fed-91c5-73af360efd63\",\r\n \"restaurantId\":\"a1f1c5e0-1111-4a1f-8888-111111111111\",\r\n \"price\":120.00,\r\n \"items\": [\r\n{\r\n \"productId\":\"11111111-aaaa-4f1f-8888-aaaaaaaaaaaa\",\r\n \"quantity\":10,\r\n \"price\":12.00,\r\n \"subTotal\":120.00\r\n }\r\n ],\r\n \"address\":{\r\n \"street\":\"123MainStreet\",\r\n \"postalCode\":\"1000AB\",\r\n \"city\":\"Amsterdam\"\r\n }\r\n }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/orders"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "rate order",
+			"item": [
+				{
+					"name": "rate order failed",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": \"be48620a-35f6-46c1-aec9-7dc04ffcb020\",\r\n  \"star\": 5,\r\n  \"comment\": \"good\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/orders/rate"
+					},
+					"response": []
+				},
+				{
+					"name": "rate order successfully",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": \"dfa54076-d744-456e-b22c-45fc69cf6ffc\",\r\n  \"star\": 5,\r\n  \"comment\": \"good\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/orders"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "get statistics",
+			"item": [
+				{
+					"name": "get statistic",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8081/orders/statistics"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "get order history by customer",
+			"item": [
+				{
+					"name": "get order history by customer successfully",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/orders?customerId=a548e8f1-3572-4fef-92d6-84bf471fef74",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"orders"
+							],
+							"query": [
+								{
+									"key": "customerId",
+									"value": "a548e8f1-3572-4fef-92d6-84bf471fef74"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get order history by customer failed",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/orders?customerId=e326c6f9-1350-4edc-90b4-62fe259dfc52",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"orders"
+							],
+							"query": [
+								{
+									"key": "customerId",
+									"value": "e326c6f9-1350-4edc-90b4-62fe259dfc52"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "create menu",
+			"item": [
+				{
+					"name": "create menu successfully",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"restaurantId\": \"b2e2d6f1-2222-4b2e-9999-222222222222\",\r\n  \"menuItems\": [\r\n    {\r\n      \"name\": \"Pizza Hải Sản\",\r\n      \"price\": 15.00,\r\n      \"quantity\": 50\r\n    },\r\n    {\r\n      \"name\": \"Coca Cola\",\r\n      \"price\": 15.00,\r\n      \"quantity\": 100\r\n    }\r\n  ]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8083/restaurants/menu_item\n"
+					},
+					"response": []
+				},
+				{
+					"name": "create menu failed",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"restaurantId\": \"03c68ef5-65e1-4137-af94-d872f2c5e6c1\",\r\n  \"menuItems\": [\r\n    {\r\n      \"name\": \"Pizza Hải Sản\",\r\n      \"price\": 15.00,\r\n      \"quantity\": 50\r\n    },\r\n    {\r\n      \"name\": \"Coca Cola\",\r\n      \"price\": 15.00,\r\n      \"quantity\": 100\r\n    }\r\n  ]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "POST http://localhost:8083/restaurants/menu_item\n"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "update menu",
+			"item": [
+				{
+					"name": "update menu successfully",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": \"44444444-dddd-4b2e-9999-dddddddddddd\",\r\n  \"restaurantId\": \"b2e2d6f1-2222-4b2e-9999-222222222222\",\r\n  \"name\": \"Tuna Sushi\",\r\n  \"quantity\": 80,\r\n  \"price\": 18.00\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8083/restaurants/menu_item/\n44444444-dddd-4b2e-9999-dddddddddddd"
+					},
+					"response": []
+				},
+				{
+					"name": "update menu failed",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": \"44444444-dddd-4b2e-9999-ddddddddddff\",\r\n  \"restaurantId\": \"b2e2d6f1-2222-4b2e-9999-222222222222\",\r\n  \"name\": \"Tuna Sushi\",\r\n  \"quantity\": 80,\r\n  \"price\": 18.00\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8083/restaurants/menu_item/\n44444444-dddd-4b2e-9999-ddddddddddff"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
